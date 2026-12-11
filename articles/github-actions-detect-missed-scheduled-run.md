@@ -1,5 +1,5 @@
 ---
-title: "GitHub Actions の定期実行が「そもそも動かなかった日」を検知する — ジョブ内ガードの死角と dead man's switch"
+title: "GitHub Actions の定期実行が「動かなかった日」を検知する dead man's switch"
 emoji: "🪦"
 type: "tech"
 topics: ["githubactions", "cron", "ci", "automation", "devops"]

@@ -1,5 +1,5 @@
 ---
-title: "GitHub Actions から別のリポジトリに push できない（Permission denied to github-actions[bot]）— GITHUB_TOKEN の範囲と直し方"
+title: "GitHub Actions から別リポジトリに push できない — GITHUB_TOKEN の範囲と直し方"
 emoji: "🔑"
 type: "tech"
 topics: ["githubactions", "github", "cicd", "git", "automation"]
