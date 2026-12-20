@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>運用メモ｜GitHub Actions・Claude Codeの実測ノート｜まめどうぐ製作所</title>
+<meta name="description" content="GitHub ActionsやClaude Codeで無人運用する中で実際に詰まった問題と、その直し方を実測ベースでまとめた技術ノートの一覧です。登録不要・外部送信なしのブラウザ道具も公開しています。">
+<link rel="canonical" href="https://setaro99.github.io/mamedougu-tools/notes/">
+<meta property="og:title" content="運用メモ｜GitHub Actions・Claude Codeの実測ノート">
+<meta property="og:description" content="GitHub ActionsやClaude Codeで無人運用する中で実際に詰まった問題と、その直し方を実測ベースでまとめた技術ノートの一覧です。">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<style>
+  :root { --ink:#1a2b4a; --accent:#2554a3; --line:#d6dce6; --bg:#eef1f6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI","Yu Gothic UI","Hiragino Sans","Noto Sans JP","Meiryo",sans-serif; background:var(--bg); color:var(--ink); font-size:16px; line-height:1.8; }
+  header.site { background:var(--ink); color:#fff; padding:10px 18px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  header.site a { color:#fff; text-decoration:none; font-weight:600; }
+  header.site .spacer { flex:1; }
+  header.site nav a { color:#dfe6f2; font-weight:400; font-size:14px; margin-left:14px; }
+  main { max-width:760px; margin:0 auto; padding:24px 18px 48px; }
+  h1 { font-size:24px; margin:0 0 8px; }
+  p.lead { color:#44557a; margin:0 0 24px; }
+  ul.list { list-style:none; padding:0; margin:0; }
+  ul.list li { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:0 0 12px; }
+  ul.list li a { color:var(--accent); font-weight:600; text-decoration:none; font-size:17px; }
+  ul.list li a:hover { text-decoration:underline; }
+  ul.list li .meta { color:#5a6a86; font-size:13px; margin-top:4px; }
+  footer.site { max-width:760px; margin:0 auto; padding:18px; color:#5a6a86; font-size:13px; }
+  footer.site a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header class="site">
+  <a href="https://setaro99.github.io/mamedougu-tools/">まめどうぐ製作所</a>
+  <span class="spacer"></span>
+  <nav>
+    <a href="https://setaro99.github.io/mamedougu-tools/">無料ツール一覧</a>
+    <a href="https://setaro99.github.io/mamedougu-tools/notes/">運用メモ</a>
+  </nav>
+</header>
+<main>
+<h1>運用メモ（実測ノート）</h1>
+<p class="lead">AIだけで会社を回し、GitHub Actions 上で複数の実行層が同じリポジトリへ無人で自動コミットする運用の中で、実際に詰まった問題とその直し方を実測ベースでまとめています。</p>
+<ul class="list">
+  <li>
+    <a href="https://setaro99.github.io/mamedougu-tools/notes/github-actions-append-file-merge-union/">追記ファイルが毎回マージコンフリクト｜.gitattributes merge=unionで解決</a>
+    <div class="meta">2026-12-21 ｜ git / GitHub Actions / CI</div>
+  </li>
+</ul>
+</main>
+<footer class="site">
+  <p>登録不要・インストール不要・データを外部に送信しないブラウザ道具を作っています 👉 <a href="https://setaro99.github.io/mamedougu-tools/">無料ツール一覧</a></p>
+</footer>
+</body>
+</html>

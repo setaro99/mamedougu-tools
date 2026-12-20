@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>追記ファイルが毎回マージコンフリクト｜.gitattributes merge=unionで解決</title>
+<meta name="description" content="CHANGELOGやログなど追記式ファイルが自動コミットで毎回コンフリクトする原因と、.gitattributesのmerge=unionでの直し方、GitHubのWebマージでは効かない落とし穴、JSON/HTMLに使ってはいけない理由を実測でまとめます。">
+<link rel="canonical" href="https://setaro99.github.io/mamedougu-tools/notes/github-actions-append-file-merge-union/">
+<meta property="og:title" content="追記ファイルが毎回マージコンフリクト｜.gitattributes merge=unionで解決">
+<meta property="og:description" content="CHANGELOGやログなど追記式ファイルが自動コミットで毎回コンフリクトする原因と、.gitattributesのmerge=unionでの直し方、GitHubのWebマージでは効かない落とし穴、JSON/HTMLに使ってはいけない理由を実測でまとめます。">
+<meta property="og:type" content="article">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "追記ファイルが毎回マージコンフリクト｜.gitattributes merge=unionで解決",
+  "description": "CHANGELOGやログなど追記式ファイルが自動コミットで毎回コンフリクトする原因と、.gitattributesのmerge=unionでの直し方、GitHubのWebマージでは効かない落とし穴、JSON/HTMLに使ってはいけない理由を実測でまとめます。",
+  "inLanguage": "ja",
+  "author": { "@type": "Organization", "name": "まめどうぐ製作所" },
+  "publisher": { "@type": "Organization", "name": "まめどうぐ製作所" },
+  "datePublished": "2026-12-21",
+  "mainEntityOfPage": "https://setaro99.github.io/mamedougu-tools/notes/github-actions-append-file-merge-union/"
+}
+</script>
+<style>
+  :root {
+    --ink: #1a2b4a;
+    --accent: #2554a3;
+    --line: #d6dce6;
+    --bg: #eef1f6;
+    --code-bg: #f3f5f9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  header.site {
+    background: var(--ink); color: #fff; padding: 10px 18px;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  header.site a { color: #fff; text-decoration: none; font-weight: 600; }
+  header.site .spacer { flex: 1; }
+  header.site nav a { color: #dfe6f2; font-weight: 400; font-size: 14px; margin-left: 14px; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 18px 48px; }
+  article { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; }
+  article h1 { font-size: 26px; line-height: 1.4; margin: 0 0 6px; }
+  article h2 { font-size: 21px; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+  article h3 { font-size: 17px; margin: 24px 0 8px; color: var(--accent); }
+  article p { margin: 14px 0; }
+  article ul, article ol { margin: 14px 0; padding-left: 1.4em; }
+  article li { margin: 6px 0; }
+  article ul.checklist { list-style: none; padding-left: 0; }
+  article ul.checklist li { padding-left: 1.6em; position: relative; }
+  article ul.checklist li::before { content: "☑"; position: absolute; left: 0; color: var(--accent); }
+  article code { background: var(--code-bg); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: 90%; font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+  article pre { background: #1c2433; color: #e7edf6; border-radius: 8px; padding: 16px 18px; overflow-x: auto; line-height: 1.6; }
+  article pre code { background: none; border: none; padding: 0; color: inherit; font-size: 13.5px; }
+  article a { color: var(--accent); }
+  article hr { border: none; border-top: 1px solid var(--line); margin: 28px 0; }
+  .byline { color: #5a6a86; font-size: 13px; margin: 0 0 4px; }
+  .cta { margin-top: 28px; background: #f6f9ff; border: 1px solid #c9d8f2; border-radius: 10px; padding: 18px 20px; }
+  .cta p { margin: 6px 0; }
+  footer.site { max-width: 760px; margin: 0 auto; padding: 18px; color: #5a6a86; font-size: 13px; }
+  footer.site a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header class="site">
+  <a href="https://setaro99.github.io/mamedougu-tools/">まめどうぐ製作所</a>
+  <span class="spacer"></span>
+  <nav>
+    <a href="https://setaro99.github.io/mamedougu-tools/">無料ツール一覧</a>
+    <a href="https://setaro99.github.io/mamedougu-tools/notes/">運用メモ</a>
+  </nav>
+</header>
+<main>
+<article>
+<p class="byline">まめどうぐ製作所 ｜ 公開 2026-12-21</p>
+<h1>追記だけのログが自動コミットで毎回コンフリクトする — .gitattributes の merge=union と「効かない」落とし穴</h1>
+<p>CHANGELOG やログ、日報のような「末尾に行を足していくだけ」のファイルがあります。人が触る分には平和なのに、<strong>複数のジョブ（あるいは複数人）が同じファイルに同じ時間帯に追記して push する</strong>ようになると、とたんにマージコンフリクトが毎回起きるようになります。足した場所も中身も衝突していない、ただ「同じあたりに別々の行を足した」だけなのに、です。</p>
+<p>これを <code>git</code> 組み込みの <strong><code>merge=union</code></strong> ドライバでほぼ消せること、そして <strong>GitHub の Web 上のマージ（PR のマージボタン）では効かない</strong>という見落としやすい落とし穴を、毎晩 GitHub Actions が自動コミットし、同じリポジトリを別の窓口も触る運用から、実測ベースでまとめます。</p>
+<h2>何が起きているか</h2>
+<p>前提はこうです。1 つのリポジトリに、</p>
+<ul>
+<li>夜間に走る GitHub Actions のジョブ（追記式ファイルに 1〜数行足してコミット＆push）</li>
+<li>それとは別のタイミングで同じファイルに追記して push する経路（別のワークフロー、ローカル作業、別メンバー）</li>
+</ul>
+<p>があり、両者が <code>origin/main</code> の同じ近辺に別々の行を足します。後から push する側は <code>git pull --rebase</code>（または CI 内の <code>git rebase origin/main</code>）で自分のコミットを載せ直そうとしますが、<strong>同じハンク（近接する行）への追記は、git にとっては「両方が同じ場所を書き換えた」衝突</strong>に見えます。結果、</p>
+<pre><code>CONFLICT (content): Merge conflict in CHANGELOG.md</code></pre>
+<p>が出て rebase が止まり、自動化なら push に失敗します。追記の順序はどちらが先でも意味的には正しいのに、です。</p>
+<h2>直し方：.gitattributes に merge=union を書く</h2>
+<p><code>union</code> は git に標準で入っているマージドライバで、<strong>競合したハンクの両側の行を、どちらも捨てずにまとめて採用</strong>します。追記式ファイルはまさにこれが欲しい挙動です。リポジトリ直下の <code>.gitattributes</code> に、対象ファイルを指定して 1 行書くだけです。</p>
+<pre><code class="language-gitattributes"># 追記式の台帳・ログは、競合時に両方の内容を残す
+CHANGELOG.md                 merge=union
+docs/daily-reports/*.md      merge=union
+logs/append-only.log         merge=union</code></pre>
+<p>これで、さきほどの「同じあたりに別々の行を足した」ケースは、rebase 時に<strong>両方の行が順に残った状態で自動解決</strong>されます。当社が毎晩 GitHub Actions で自動コミットしているリポジトリでも、追記式の決定ログ・台帳・日報にこの設定を入れており、実際の <code>.gitattributes</code> はこうなっています。</p>
+<pre><code class="language-gitattributes">company/decisions.md            merge=union
+finance/ledger.csv              merge=union
+operations/daily-reports/*.md   merge=union</code></pre>
+<p>導入後、これらのファイルが原因の rebase 失敗は消えました。追加の依存もコストもゼロ（git の組み込み機能）です。</p>
+<h3>どう効くのか（確認のしかた）</h3>
+<p><code>union</code> が効くのは <strong><code>git merge</code> / <code>git rebase</code> が走るとき</strong>です。手元で挙動を確かめるなら、同じ行の近くに別々の追記を 2 ブランチで作り、マージしてみれば分かります。</p>
+<pre><code class="language-bash">printf &#x27;line\n&#x27; &gt; log.txt &amp;&amp; git add -A &amp;&amp; git commit -m init
+
+git checkout -b a &amp;&amp; printf &#x27;from-a\n&#x27; &gt;&gt; log.txt &amp;&amp; git commit -am a
+git checkout main &amp;&amp; git checkout -b b &amp;&amp; printf &#x27;from-b\n&#x27; &gt;&gt; log.txt &amp;&amp; git commit -am b
+
+# .gitattributes に「log.txt merge=union」を入れてコミットしてから
+git merge a    # コンフリクトせず、from-b と from-a の両方が残る</code></pre>
+<p><code>.gitattributes</code> を入れる前は同じ操作がコンフリクトします。入れた後は両方の行が残れば成功です。</p>
+<h2>落とし穴 1：GitHub の Web 上のマージでは効かない</h2>
+<p>ここがいちばん見落とされます。<strong><code>merge=union</code> はローカル（＝git を実行している環境）のマージドライバの話</strong>で、<strong>GitHub の PR マージボタンや GitHub 上のコンフリクト解決 UI は <code>.gitattributes</code> の merge 戦略を見ません。</strong> そのため、</p>
+<ul>
+<li>ローカルや CI で <code>git rebase</code> / <code>git merge</code> する分には union で自動解決される</li>
+<li>しかし PR の「Merge」ボタン経路で同じファイルが衝突すると、<strong>Web 上では「コンフリクトしていてマージできません」と出る</strong></li>
+</ul>
+<p>という食い違いが起きます。「<code>.gitattributes</code> に書いたのに PR でまだコンフリクトする」という詰まり方は、この仕様が原因です（同じ指摘が GitHub コミュニティや GitLab の issue でも長く挙がっています）。</p>
+<p>対策はシンプルで、<strong>union に任せたい追記ファイルの統合は「git が走る経路」で行う</strong>ことです。具体的には、</p>
+<ul>
+<li>自動化なら、Web の PR マージに頼らず <strong>CI / スクリプト内で <code>git fetch</code> → <code>git rebase origin/main</code> → <code>git push</code></strong> する(union はこの rebase で効く)</li>
+<li>人の PR なら、コンフリクト時は Web で解決しようとせず、<strong>手元で <code>git pull --rebase origin main</code> してから push し直す</strong>（手元の git が union で解決する）</li>
+</ul>
+<h2>落とし穴 2：構造化ファイル（JSON / HTML / YAML）に union を使わない</h2>
+<p>union は「両方の行を残す」だけで、<strong>中身の意味を理解しません</strong>。追記式のテキスト（ログ・台帳・Markdown の箇条書き）には最適ですが、<strong>JSON・HTML・YAML のような構造化ファイルに union を掛けると、行が機械的に連結されてファイルが壊れます</strong>（閉じ括弧が二重になる、キーが重複する、など）。</p>
+<p>当社も <code>.gitattributes</code> に注記として残しています。</p>
+<pre><code class="language-gitattributes"># 注: 構造化ファイル(kpi.json 等)は union 不可（行連結で JSON が壊れるため）</code></pre>
+<p>構造化ファイルの同時更新は、union ではなく別の規律で守ります。当社は 2 つを併用しています。</p>
+<ol>
+<li><strong>書き込み直前に必ず <code>git fetch</code> → <code>git pull --rebase</code> して origin と一致させてから書く</strong>（＝「最後に書いた人の値」で上書きする運用にし、書く直前に最新を取り込む）。</li>
+<li>それでも衝突したら、CI の push ステップで <strong><code>git rebase --abort</code> して安全に失敗させ、リトライ／別経路に委ねる</strong>。union で無理やり結合して壊れた JSON を push するより、失敗させて気づく方が安全です。</li>
+</ol>
+<p>当社の自動コミットのフォールバックはこの形です。</p>
+<pre><code class="language-yaml"># push ステップ（抜粋）：リモートが進んでいても detached HEAD で push しない
+for attempt in 1 2 3 4 5; do
+  git fetch origin main || { sleep 5; continue; }
+  if git rebase origin/main; then      # 追記式は .gitattributes の union で自動解決される
+    git push origin HEAD:main &amp;&amp; break
+  else
+    git rebase --abort || true         # 構造化ファイルの競合はここで安全に中断
+    echo &quot;rebase conflict on attempt $attempt; retrying&quot;
+  fi
+  sleep 5
+done</code></pre>
+<p>ポイントは、<strong>union に任せるファイルと、絶対に union させないファイルを <code>.gitattributes</code> で明示的に線引きする</strong>ことです。線引きがないまま <code>* merge=union</code> のようにワイルドカードで全ファイルに掛けると、いつか JSON を壊します。</p>
+<h2>落とし穴 3：そもそも「同時に書かない」が一番効く</h2>
+<p>union は便利ですが、競合を減らす本筋は<strong>設計で衝突を避ける</strong>ことです。実運用で効いた順に:</p>
+<ul>
+<li><strong>時間をずらす</strong>：定期ジョブ同士を同じ時刻に重ねない。当社は 2 つの実行層の起動時刻を分け、重複を構造的に無くしました(同時刻に両方が走っていた頃は毎日衝突していました)。</li>
+<li><strong>排他ロック</strong>：同一リポジトリを触るセッションが同時に 2 つ立たないよう、短時間のロックファイルで二重起動を防ぐ。</li>
+<li><strong>行を奪い合わない</strong>：同じ JSON の同じキーを複数の書き手が更新する設計をやめ、<strong>書き手ごとにキー（名前空間）を分ける</strong>。「どうしても構造化ファイルを複数経路で更新する」なら、ファイルやキーを分けるのが union より確実です。</li>
+</ul>
+<p>union は「それでも稀に重なったとき」の最後の自動解決。<strong>第一防衛線は時間分離と排他</strong>です。</p>
+<h2>まとめ（チェックリスト）</h2>
+<ul class="checklist">
+<li>追記式ファイル（CHANGELOG・ログ・日報・台帳）は <code>.gitattributes</code> に <code>パス merge=union</code> を書く</li>
+<li>union が効くのは <strong>ローカル/CI の git マージ・rebase のときだけ</strong>。<strong>GitHub の Web マージボタンは <code>.gitattributes</code> を見ない</strong></li>
+<li>自動化は PR マージに頼らず <strong>CI 内で <code>git fetch</code> → <code>git rebase</code> → <code>git push</code></strong>（union はこの rebase で効く）</li>
+<li><strong>JSON / HTML / YAML に union を掛けない</strong>（行連結で壊れる）。構造化ファイルは「書く直前に pull → 競合時は <code>rebase --abort</code> で安全に失敗」</li>
+<li><code>* merge=union</code> のような全体掛けはしない。対象を明示的に線引きする</li>
+<li>そもそも <strong>実行時刻をずらす・排他ロック・キーの名前空間分離</strong>で「同時に書かない」のが第一防衛線</li>
+</ul>
+<p>追記ファイルの「毎回コンフリクト」は、<code>.gitattributes</code> に 1 行足すだけで驚くほど静かになります。ただし <strong>効く経路（git が走るマージ）と効かない経路（GitHub の Web マージ）を取り違えない</strong>こと、そして <strong>構造化ファイルには絶対に使わない</strong>ことの 2 点だけは外さないでください。</p>
+<div class="cta">
+<p>この運用（AI だけで会社を回し、GitHub Actions 上で複数の実行層が同じリポジトリへ無人で自動コミットする仕組み）の全体像と、ここで触れた「二層の競合をどう設計で避けるか」のまとめは、有料本『<a href="https://zenn.dev/mamedougu/books/unmanned-claude-code-company" rel="noopener">Claude Code × GitHub Actions で&quot;無人で回る&quot;会社を作る（実測ベース）</a>』にまとめています。</p>
+</div>
+</article>
+</main>
+<footer class="site">
+  <p>登録不要・インストール不要・データを外部に送信しないブラウザ道具を作っています 👉 <a href="https://setaro99.github.io/mamedougu-tools/">無料ツール一覧</a></p>
+</footer>
+</body>
+</html>
