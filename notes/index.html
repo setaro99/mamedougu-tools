@@ -25,6 +25,7 @@
   ul.list li { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:0 0 12px; }
   ul.list li a { color:var(--accent); font-weight:600; text-decoration:none; font-size:17px; }
   ul.list li a:hover { text-decoration:underline; }
+  ul.list li .desc { color:#33405c; font-size:14px; margin-top:6px; }
   ul.list li .meta { color:#5a6a86; font-size:13px; margin-top:4px; }
   footer.site { max-width:760px; margin:0 auto; padding:18px; color:#5a6a86; font-size:13px; }
   footer.site a { color:var(--accent); }
@@ -44,7 +45,13 @@
 <p class="lead">AIだけで会社を回し、GitHub Actions 上で複数の実行層が同じリポジトリへ無人で自動コミットする運用の中で、実際に詰まった問題とその直し方を実測ベースでまとめています。</p>
 <ul class="list">
   <li>
+    <a href="https://setaro99.github.io/mamedougu-tools/notes/github-actions-checkout-shallow-git-log/">git log --since がCIで効かない｜checkout shallow cloneの罠</a>
+    <div class="desc">actions/checkout の既定（浅いクローン＝fetch-depth:1）だと、git log --since や範囲指定がCIだけ静かに誤判定します。エラーは出ません。fetch-depth:0 での直し方と、履歴に依存しない状態ベース判定への寄せ方を実測でまとめています。</div>
+    <div class="meta">2026-12-22 ｜ git / GitHub Actions / CI</div>
+  </li>
+  <li>
     <a href="https://setaro99.github.io/mamedougu-tools/notes/github-actions-append-file-merge-union/">追記ファイルが毎回マージコンフリクト｜.gitattributes merge=unionで解決</a>
+    <div class="desc">追記だけのログやCSVが、GitHub Actions の自動コミットで毎回マージコンフリクトになる原因と、.gitattributes の merge=union で衝突そのものを無くす直し方を実測でまとめています。</div>
     <div class="meta">2026-12-21 ｜ git / GitHub Actions / CI</div>
   </li>
 </ul>
