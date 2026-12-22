@@ -45,6 +45,11 @@
 <p class="lead">AIだけで会社を回し、GitHub Actions 上で複数の実行層が同じリポジトリへ無人で自動コミットする運用の中で、実際に詰まった問題とその直し方を実測ベースでまとめています。</p>
 <ul class="list">
   <li>
+    <a href="https://setaro99.github.io/mamedougu-tools/notes/github-actions-push-to-another-repository-token/">別リポジトリにpushできない（403）｜GITHUB_TOKENの範囲と直し方</a>
+    <div class="desc">GitHub Actions のジョブから別リポジトリへ push すると 403 になる原因（GITHUB_TOKEN は走っているリポジトリにしか効かない）と、相手リポジトリのWorkflow permissionsを変えても直らない理由、最小権限の Fine-grained PAT / Deploy key での直し方を実測でまとめています。</div>
+    <div class="meta">2026-12-23 ｜ git / GitHub Actions / CI</div>
+  </li>
+  <li>
     <a href="https://setaro99.github.io/mamedougu-tools/notes/github-actions-checkout-shallow-git-log/">git log --since がCIで効かない｜checkout shallow cloneの罠</a>
     <div class="desc">actions/checkout の既定（浅いクローン＝fetch-depth:1）だと、git log --since や範囲指定がCIだけ静かに誤判定します。エラーは出ません。fetch-depth:0 での直し方と、履歴に依存しない状態ベース判定への寄せ方を実測でまとめています。</div>
     <div class="meta">2026-12-22 ｜ git / GitHub Actions / CI</div>
