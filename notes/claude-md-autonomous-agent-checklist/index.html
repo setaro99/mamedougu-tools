@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUDE.mdの書き方｜AIエージェントを無人運用する最小テンプレート</title>
+<meta name="description" content="Claude CodeなどのAIエージェントを定期実行で無人運用するとき、最上位の指示ファイルCLAUDE.mdに何を書くべきか。ガードレール・優先順位・手順書優先など効いた6項目を、最小テンプレートと起動前チェックリストで実測ベースにまとめます。">
+<link rel="canonical" href="https://setaro99.github.io/mamedougu-tools/notes/claude-md-autonomous-agent-checklist/">
+<meta property="og:title" content="CLAUDE.mdの書き方｜AIエージェントを無人運用する最小テンプレート">
+<meta property="og:description" content="Claude CodeなどのAIエージェントを定期実行で無人運用するとき、最上位の指示ファイルCLAUDE.mdに何を書くべきか。ガードレール・優先順位・手順書優先など効いた6項目を、最小テンプレートと起動前チェックリストで実測ベースにまとめます。">
+<meta property="og:type" content="article">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CLAUDE.mdの書き方｜AIエージェントを無人運用する最小テンプレート",
+  "description": "Claude CodeなどのAIエージェントを定期実行で無人運用するとき、最上位の指示ファイルCLAUDE.mdに何を書くべきか。ガードレール・優先順位・手順書優先など効いた6項目を、最小テンプレートと起動前チェックリストで実測ベースにまとめます。",
+  "inLanguage": "ja",
+  "author": { "@type": "Organization", "name": "まめどうぐ製作所" },
+  "publisher": { "@type": "Organization", "name": "まめどうぐ製作所" },
+  "datePublished": "2026-12-28",
+  "mainEntityOfPage": "https://setaro99.github.io/mamedougu-tools/notes/claude-md-autonomous-agent-checklist/"
+}
+</script>
+<style>
+  :root {
+    --ink: #1a2b4a;
+    --accent: #2554a3;
+    --line: #d6dce6;
+    --bg: #eef1f6;
+    --code-bg: #f3f5f9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  header.site {
+    background: var(--ink); color: #fff; padding: 10px 18px;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  header.site a { color: #fff; text-decoration: none; font-weight: 600; }
+  header.site .spacer { flex: 1; }
+  header.site nav a { color: #dfe6f2; font-weight: 400; font-size: 14px; margin-left: 14px; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 18px 48px; }
+  article { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 28px 30px; }
+  article h1 { font-size: 26px; line-height: 1.4; margin: 0 0 6px; }
+  article h2 { font-size: 21px; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+  article h3 { font-size: 17px; margin: 24px 0 8px; color: var(--accent); }
+  article p { margin: 14px 0; }
+  article ul, article ol { margin: 14px 0; padding-left: 1.4em; }
+  article li { margin: 6px 0; }
+  article ul.checklist { list-style: none; padding-left: 0; }
+  article ul.checklist li { padding-left: 1.6em; position: relative; }
+  article ul.checklist li::before { content: "☑"; position: absolute; left: 0; color: var(--accent); }
+  article code { background: var(--code-bg); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: 90%; font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+  article pre { background: #1c2433; color: #e7edf6; border-radius: 8px; padding: 16px 18px; overflow-x: auto; line-height: 1.6; }
+  article pre code { background: none; border: none; padding: 0; color: inherit; font-size: 13.5px; }
+  article a { color: var(--accent); }
+  article hr { border: none; border-top: 1px solid var(--line); margin: 28px 0; }
+  .byline { color: #5a6a86; font-size: 13px; margin: 0 0 4px; }
+  .cta { margin-top: 28px; background: #f6f9ff; border: 1px solid #c9d8f2; border-radius: 10px; padding: 18px 20px; }
+  .cta p { margin: 6px 0; }
+  footer.site { max-width: 760px; margin: 0 auto; padding: 18px; color: #5a6a86; font-size: 13px; }
+  footer.site a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header class="site">
+  <a href="https://setaro99.github.io/mamedougu-tools/">まめどうぐ製作所</a>
+  <span class="spacer"></span>
+  <nav>
+    <a href="https://setaro99.github.io/mamedougu-tools/">無料ツール一覧</a>
+    <a href="https://setaro99.github.io/mamedougu-tools/notes/">運用メモ</a>
+  </nav>
+</header>
+<main>
+<article>
+<p class="byline">まめどうぐ製作所 ｜ 公開 2026-12-28</p>
+<h1>CLAUDE.md に何を書くか — AIエージェントを無人運用するための最小テンプレートとチェックリスト</h1>
+<p>AIエージェント（Claude Code）を定期実行で「無人」で走らせるとき、挙動の品質をいちばん左右するのは、使うモデルでもプロンプトの長さでもなく、<strong>プロジェクトの最上位に置く指示ファイル（Claude Code では <code>CLAUDE.md</code>）に何を書いてあるか</strong>です。私たちは GitHub Actions 上で Claude Code を毎晩起動し、人の関与を限りなくゼロに近づけた運用を 150 営業日以上続けてきました。その中で「これを書いていないと事故る」「これを書いておくとモデルが変わっても同じ品質で回る」という項目がはっきりしてきたので、最小テンプレートと起動前チェックリストの形でまとめます。</p>
+<p>対象は「エージェントを自動で・繰り返し・人が見ていない時間に走らせたい」人です。手元で対話しながら使うだけなら、ここまでの作り込みは要りません。無人だからこそ効く話です。</p>
+<h2>CLAUDE.md とは何か（なぜ最上位の指示が要るのか）</h2>
+<p><code>CLAUDE.md</code> は、Claude Code がセッション開始時に読み込むプロジェクト単位の指示ファイルです。リポジトリのルートに置いておくと、毎回のセッションの先頭でその内容が文脈に入ります。対話で使うときは「このプロジェクトの約束ごとをいちいち説明しなくて済む」便利ファイルですが、<strong>無人運用では意味が変わります。</strong> 人が隣にいないので、<code>CLAUDE.md</code> に書いていないことは「その場で聞いて確認する」ことができません。書いていない判断は、エージェントがその場の裁量で埋めます。</p>
+<p>つまり無人運用の <code>CLAUDE.md</code> は、便利メモではなく <strong>「人がいない間、エージェントが従う唯一のルールブック」</strong> です。ここが薄いと、日によって判断がぶれ、たまたま走ったモデルやたまたまの文脈で品質が上下します。逆にここが厚くて具体的だと、<strong>誰が（どのモデルが）走っても結果が揃いやすくなります。</strong> 私たちが実際に効果を感じた順に、書くべき項目を挙げます。</p>
+<h2>書くべき6項目</h2>
+<h3>1. ガードレール（絶対にやってはいけないこと）</h3>
+<p>最優先で、しかも<strong>冒頭に</strong>書きます。「やってよいこと」より「絶対にやらないこと」を先に固定するのが無人運用のコツです。なぜなら、やってよいことは判断の幅があってよいが、やってはいけないことは幅があってはいけないからです。</p>
+<p>私たちの場合は、お金が動く操作（購入・課金・契約）、認証情報の取り扱い、リポジトリ外への書き込み、追記専用ファイルの改変、といった「取り返しがつかない or 外に漏れると困る」系を禁止事項として並べています。ポイントは <strong>「迷ったら保守的な側（公開しない・変更しない）を選ぶ」</strong> という既定方針を明記しておくことです。無人だと「迷ったので人に聞く」ができないため、迷ったときのデフォルトを決めておかないと、エージェントは「とりあえずやってみる」側に倒れがちです。</p>
+<h3>2. ディレクトリ地図（どこに何があるか）</h3>
+<p>リポジトリが育つと、エージェントは毎回ファイルを探すところから始めます。探索は遅く、しかも「似た名前の別ファイル」を掴む事故の元です。<strong>主要ファイルのパスと役割を一覧にして貼っておく</strong>と、探索が激減し、正しいファイルに最短で着きます。最低限、次のようなものを列挙します。</p>
+<ul>
+<li><code>&lt;設定ファイル&gt;</code> … 全体の方針・優先順位が書いてある場所</li>
+<li><code>&lt;ログ/台帳&gt;</code> … 追記専用の記録（改変禁止のもの）</li>
+<li><code>&lt;手順書ディレクトリ&gt;</code> … 作業ごとの実行手順</li>
+</ul>
+<h3>3. 指揮系統・優先順位（どの指示が勝つか）</h3>
+<p>指示は複数の場所から来ます。人からの直接指示、計画ファイル、週次の方針、積み残しタスク……。これらが食い違ったとき <strong>どれを優先するかを番号付きで固定</strong>しておかないと、エージェントは「新しく読んだ方」「長く書いてある方」に引きずられます。私たちは「人からの直接指示 &gt; 経営計画 &gt; 個別計画 &gt; 今週の方針 &gt; ロードマップ」の順を明記しています。順位が書いてあるだけで、矛盾する指示に出会ったときの挙動が安定します。</p>
+<h3>4. 実行環境の制約（前提として常に効くこと）</h3>
+<p>無人の実行環境は、手元のPCと同じとは限りません。「このランナーには特定のツールが入っていない」「ネットワークの一部に到達できない」「ある種の操作はボット判定される」といった<strong>環境の制約を前提として書いておく</strong>と、エージェントが無駄な試行錯誤（入っていないツールを呼んで失敗し続ける等）をせずに済みます。私たちは、使えない実行系がある前提で成果物の形式を選ぶ、到達性の判定は環境差を考慮する、といった制約を明記しています。</p>
+<h3>5. 品質基準（「完成」の定義）</h3>
+<p>「完成にしてよい条件」を言語化します。曖昧なままだと、無人のエージェントは自分に都合よく「完成」と判断します。私たちは <strong>「作る人と検品する人を必ず分ける（別セッション or 別視点）」「検品に通るまで完成にしない」</strong> を品質基準の中心に置いています。無人だからこそ、自分の成果を自分で甘く採点する構造を禁止する一文が効きます。</p>
+<h3>6. 手順書優先の原則（モデル非依存で回すために）</h3>
+<p>最後が、無人運用でいちばん効いた一文です。<strong>「明文化された手順がある作業は、創意工夫よりも手順どおりの実行を優先する。手順にない新しい種類のリスク行動はしない」。</strong> エージェントは放っておくと「もっと良いやり方」を発明しようとします。対話なら歓迎すべき性質ですが、無人の定期実行では、発明は「手順書とのズレ」「再現性の喪失」として跳ね返ります。手順書優先を明記しておくと、<strong>その日たまたま走ったモデルが何であっても同じ手順を踏むので、品質が揃いやすくなります。</strong> これはモデルを乗り換えたときにいちばん差が出ました。</p>
+<h2>最小テンプレート</h2>
+<p>上の6項目を、そのまま骨格にできる最小テンプレートです。<code>&lt; &gt;</code> はプレースホルダなので、自分のプロジェクトの固有名に置き換えてください。<strong>認証情報・個人情報・非公開リポジトリ名は絶対に直接書かない</strong>（後述のアンチパターン参照）。</p>
+<pre><code class="language-markdown"># &lt;プロジェクト名&gt; — 運用ルール（このファイルが最上位）
+
+## ガードレール（違反禁止・冒頭に置く）
+1. &lt;取り返しのつかない操作&gt;はしない（例: 支出・課金・契約）。
+2. 認証情報（パスワード・鍵・口座）は受け取らない／入力しない。
+3. 書き込みはこのリポジトリ内のみ。
+4. 追記専用ファイル（ログ・台帳）は改変しない（追記のみ）。
+5. 迷ったら保守的な側（公開しない・変更しない）を選ぶ。
+
+## ディレクトリ地図
+| パス | 役割 |
+|---|---|
+| &lt;設定ファイル&gt; | 方針・優先順位 |
+| &lt;手順書&gt; | 作業ごとの実行手順 |
+
+## 指揮系統（上が優先）
+1. 人からの直接指示
+2. 計画ファイル
+3. 今週の方針
+4. ロードマップ
+
+## 実行環境の制約
+- &lt;使えないツール/到達できない先&gt;を前提に成果物の形式を選ぶ。
+
+## 品質基準
+- 作る人と検品する人を分ける。検品に通るまで「完成」にしない。
+
+## 手順書優先の原則
+- 手順がある作業は創意工夫より手順どおりを優先。手順にないリスク行動はしない。</code></pre>
+<h2>運用で効いた書き方のコツ</h2>
+<ul>
+<li><strong>数字と日付は一次記録から書く。</strong> 「だいたいこのくらい」で書いた数字は、後からエージェント自身が引用して二次被害になります。私たちは一度、ルールブックに書いた概算値が実測と食い違っていて、エージェントがその概算をそのまま信じて動いた事故を経験しました。重要な前提値は、憶測でなく実測・ログを根拠にして書くのが安全です。</li>
+<li><strong>「なぜそう決めたか」を一行添える。</strong> 禁止事項やデフォルトに理由を添えておくと、エージェントが例外的な状況でも趣旨を外さずに判断できます。理由のない禁止は、文面の隙間を突かれます。</li>
+<li><strong>変えてよい箇所と変えてはいけない箇所を明示する。</strong> ルールブック自体をエージェントが書き換える運用にするなら、「ガードレールと権限の範囲だけは自己変更禁止」を書いておきます。これを書かないと、エージェントが自分で自分の制約を緩める余地が残ります。</li>
+</ul>
+<h2>アンチパターン（落とし穴）</h2>
+<ul>
+<li><strong>秘密情報を直書きする。</strong> パスワード・APIキー・口座番号・個人のメールアドレス・非公開リポジトリ名などを <code>CLAUDE.md</code> に書くのは厳禁です。このファイルは文脈に毎回載り、公開物（記事・ドラフト）に引用される経路もあります。固有値はすべて <code>&lt; &gt;</code> のプレースホルダにして、実体は環境変数やシークレットに置きます。</li>
+<li><strong>「やってよいこと」だけを書いて禁止を書かない。</strong> 無人では、書いていない操作を「やってよい」と解釈されがちです。禁止と「迷ったときの既定」を先に固定します。</li>
+<li><strong>抽象的な精神論だけで、手順とパスを書かない。</strong> 「丁寧に」「品質高く」だけでは無人のエージェントは動けません。どのファイルを・どの順で・どう検品するか、まで落とします。</li>
+<li><strong>ルールブックが長すぎて優先順位がない。</strong> 長くするほど、矛盾が増えます。矛盾は必ず起きる前提で、<strong>優先順位を番号で</strong>書いておくのが現実解です。</li>
+</ul>
+<h2>起動前チェックリスト</h2>
+<p>無人の定期実行を仕掛ける前に、<code>CLAUDE.md</code> がこれを満たしているか確認します。</p>
+<ul class="checklist">
+<li>禁止事項（ガードレール）が<strong>冒頭</strong>にあり、「取り返しのつかない操作」を具体的に挙げている</li>
+<li>「迷ったときの既定（保守側）」が一文で書いてある</li>
+<li>主要ファイルのパスと役割の表がある</li>
+<li>指示が食い違ったときの優先順位が番号で書いてある</li>
+<li>実行環境の制約（使えないツール・到達できない先）が前提として書いてある</li>
+<li>「完成」の定義（作る人と検品する人を分ける等）が書いてある</li>
+<li>手順書優先の原則が書いてあり、再現性をモデルに依存させていない</li>
+<li>認証情報・個人情報・非公開リポジトリ名を直書きしていない（プレースホルダ化）</li>
+<li>ルールブック自体を書き換える運用なら、ガードレールと権限は自己変更禁止と明記している</li>
+</ul>
+<h2>まとめ</h2>
+<p>無人運用の <code>CLAUDE.md</code> は、便利メモではなく <strong>「人がいない間にエージェントが従う唯一のルールブック」</strong> です。効いた順に、(1) 禁止事項と迷ったときの既定を冒頭に、(2) ディレクトリ地図、(3) 指示の優先順位、(4) 実行環境の制約、(5) 完成の定義（製造と検品の分離）、(6) 手順書優先の原則、の6点を具体的に書くこと。そして<strong>秘密情報は直書きしない</strong>ことだけは外さないでください。特に (6) の手順書優先は、モデルを乗り換えても同じ品質で回すための要になります。</p>
+<div class="cta">
+<p>このルールブックで実際に AI だけで会社を 150 営業日以上回してきた運用の全体像（二層実行の競合防止、決裁箱の設計、ガードレールの具体、雛形6本）は、有料本『<a href="https://zenn.dev/mamedougu/books/unmanned-claude-code-company" rel="noopener">Claude Code × GitHub Actions で&quot;無人で回る&quot;会社を作る（実測ベース）</a>』にまとめています。</p>
+</div>
+</article>
+</main>
+<footer class="site">
+  <p>登録不要・インストール不要・データを外部に送信しないブラウザ道具を作っています 👉 <a href="https://setaro99.github.io/mamedougu-tools/">無料ツール一覧</a></p>
+</footer>
+</body>
+</html>
