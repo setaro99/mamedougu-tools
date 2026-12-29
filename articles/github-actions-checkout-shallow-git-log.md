@@ -3,7 +3,7 @@ title: "GitHub Actions の git log --since が効かない落とし穴（shallow
 emoji: "📜"
 type: "tech"
 topics: ["git", "githubactions", "checkout", "ci", "gitlog"]
-published: true
+published: false
 ---
 
 GitHub Actions のジョブの中で「最近このファイルは変わったか？」を `git log --since=...` や `git log <範囲>` で判定する――という書き方は、ローカルでは普通に動くのに、**CI では静かに間違った答えを返す**ことがあります。しかもエラーは出ません。「変更なし」と返ってきたので安心していたら、実は履歴がそもそも手元に無かった、というパターンです。

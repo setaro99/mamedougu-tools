@@ -3,7 +3,7 @@ title: "GitHub Actions の定期実行が「動かなかった日」を検知す
 emoji: "🪦"
 type: "tech"
 topics: ["githubactions", "cron", "ci", "automation", "devops"]
-published: true
+published: false
 ---
 
 GitHub Actions の `schedule`（cron）で毎晩なにかを自動実行していると、ある日ふと「**昨日の成果物が無い**」ことに気づきます。ジョブの履歴を見ても、その日のぶんのrun自体が見当たらない。失敗（赤）ですらなく、**走った記録がそもそも無い**——これが地味に怖いパターンです。

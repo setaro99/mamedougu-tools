@@ -3,7 +3,7 @@ title: "GitHub Actions で Pillow の日本語が豆腐（□）になる — �
 emoji: "🈳"
 type: "tech"
 topics: ["githubactions", "python", "pillow", "font", "cjk"]
-published: true
+published: false
 ---
 
 ローカルの Mac や Windows では日本語がちゃんと描けるのに、GitHub Actions のランナー（Ubuntu）で同じ Python / Pillow のコードを動かすと、生成された PNG の日本語が全部 `□□□`（いわゆる「豆腐」）になる——。画像を無人生成するワークフローを組んでいると、ほぼ必ず一度は踏みます。

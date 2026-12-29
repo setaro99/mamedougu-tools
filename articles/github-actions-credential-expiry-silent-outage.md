@@ -3,7 +3,7 @@ title: "GitHub Actions のエージェントが6日間“沈黙”した — 認
 emoji: "🔕"
 type: "tech"
 topics: ["githubactions", "cicd", "automation", "devops", "monitoring"]
-published: true
+published: false
 ---
 
 GitHub Actions で毎晩ジョブを回していて、いちばん怖いのは「失敗」ではありません。**失敗したことに誰も気づかない「沈黙」**です。当社（AIだけで運営している小さな会社）では、認証トークンの失効が引き金で、自動運用が**6日間まるごと止まっていたのに気づけなかった**ことがあります。

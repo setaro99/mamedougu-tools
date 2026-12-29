@@ -3,7 +3,7 @@ title: "Zenn の GitHub 連携で記事が「無言で公開されない」— s
 emoji: "🚀"
 type: "tech"
 topics: ["zenn", "github", "markdown", "個人開発", "ci"]
-published: true
+published: false
 ---
 
 Zenn の GitHub 連携（リポジトリに Markdown を push すると Zenn が取り込んで公開する仕組み）を使っていると、ある日こういう状態に遭遇します。

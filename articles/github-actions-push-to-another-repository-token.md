@@ -3,7 +3,7 @@ title: "GitHub Actions から別リポジトリに push できない — GITHUB_
 emoji: "🔑"
 type: "tech"
 topics: ["githubactions", "github", "cicd", "git", "automation"]
-published: true
+published: false
 ---
 
 GitHub Actions のジョブから**別のリポジトリ**へ push しようとして、次のようなエラーで止まったことはないでしょうか。
