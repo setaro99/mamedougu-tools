@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>役員の輪番表メーカー｜マンション管理組合・自治会の順番表を作成（無料・登録なし）｜まめどうぐ製作所</title>
+<meta name="description" content="マンション管理組合・自治会・町内会の役員の輪番表（順番表）を、ブラウザだけで作れる無料の道具です。部屋番号を貼り付けるか連番で作り、役員の人数・任期・半数改選・免除を指定すると、年度ごとと住戸ごとの表ができます。印刷とCSV保存に対応。名簿は外部に送信しません。">
+<link rel="canonical" href="https://setaro99.github.io/mamedougu-tools/rinban/">
+<meta property="og:title" content="役員の輪番表メーカー｜マンション管理組合・自治会の順番表を作成（無料・登録なし）｜まめどうぐ製作所">
+<meta property="og:description" content="マンション管理組合・自治会・町内会の役員の輪番表（順番表）を、ブラウザだけで作れる無料の道具です。部屋番号を貼り付けるか連番で作り、役員の人数・任期・半数改選・免除を指定すると、年度ごとと住戸ごとの表ができます。印刷とCSV保存に対応。名簿は外部に送信しません。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "役員の輪番表メーカー",
+  "url": "https://setaro99.github.io/mamedougu-tools/rinban/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web（ブラウザ）",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "description": "マンション管理組合・自治会・町内会の役員の輪番表（順番表）を、ブラウザだけで作れる無料の道具。部屋番号を貼り付けるか連番で作り、役員の人数・任期・半数改選・免除を指定すると、年度ごとと住戸ごとの表ができます。印刷とCSV保存に対応。名簿は外部に送信しません。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "featureList": [
+    "住戸の一覧を貼り付け、または階と号室の連番で作れる",
+    "役員の人数・任期（1年／2年）・半数改選・表示する年数を指定できる",
+    "順番の作り方を3つから選べる（部屋番号の順・階をまたいで散らす・ブロックごとに1人ずつ）",
+    "免除・辞退・賃貸で不在の印と、前回役員をした年度を反映できる",
+    "年度ごとの表と住戸ごとの表を、A4印刷・CSV保存・コピーで出せる",
+    "登録なし・インストールなし・入力内容を外部に送信しない"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "まめどうぐ製作所",
+    "url": "https://setaro99.github.io/mamedougu-tools/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "輪番表はどう作ればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "住戸の一覧を入れ、開始の年度・1期に選ぶ役員の人数・任期・順番の作り方を選ぶと、年度ごとの表と住戸ごとの表ができます。部屋番号の順に並べ、上から役員の人数ずつ区切っていくのが基本の形です。輪番の決め方は、管理規約や総会の決議に従ってください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "免除や辞退があるときは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "住戸ごとに「免除」「辞退」「賃貸で不在」などの印を付け、扱いを「次の期に回す」「巡の最後に回す」「この表では当てない」の3つから選べます。どの扱いにするかは、団体の決まりに合わせて選んでください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2年任期で半数改選にしたいときは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "任期を「2年」にして「半数改選」にチェックを入れると、毎年、役員の半分ずつが入れ替わる表になります。役員が5人のときは、3人を選ぶ年と2人を選ぶ年が交互になります。初年度の残りの半数は、任期1年で選ぶ形と、前の期から続く役員がいる形から選べます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "戸数が役員の人数で割り切れないときは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "最後の期に足りない分は、次の巡の先頭の住戸から足します。足した住戸には表で「※」の印が付き、次の巡はその続きから始まります。どの住戸も、1巡のあいだに当たるのは1回です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "名簿は外部に送られますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "送られません。入力した部屋番号や氏名は、この端末のブラウザの中だけで処理し、外部へ送信しません。自動保存も、この端末のブラウザ内（localStorage）にだけ行います。共有のパソコンでは、使い終わったら「入力内容を消去」を押してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "作った表はどうやって配れますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「印刷／PDF保存」でA4縦の用紙に印刷できます。見出しに団体名と作成日を入れられます。「CSVで保存」を押すと表計算ソフトで開けるファイルになり、「表をコピー」を押すとメールや文書に貼り付けられます。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "まめどうぐ製作所", "item": "https://setaro99.github.io/mamedougu-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "役員の輪番表メーカー", "item": "https://setaro99.github.io/mamedougu-tools/rinban/" }
+  ]
+}
+</script>
+<style>
+  :root {
+    --ink: #3a2f28;
+    --accent: #b5651d;
+    --line: #e2d8cc;
+    --bg: #f3ede4;
+    --muted: #756a5d;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  header.app {
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  header.app h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header.app h1 .h1sub { font-size: 12px; font-weight: 400; opacity: .85; margin-left: 4px; }
+  header.app .sub { font-size: 12px; opacity: .85; }
+  header.app .spacer { flex: 1; }
+  button {
+    font: inherit;
+    border-radius: 6px;
+    padding: 8px 14px;
+    min-height: 38px;
+    cursor: pointer;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  button.ghost { background: transparent; color: #efe6d9; border-color: #6a5b4c; }
+  button:hover { filter: brightness(1.06); }
+  button:disabled { opacity: .45; cursor: default; filter: none; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .container { max-width: 1160px; margin: 0 auto; padding: 18px; }
+  .lead { margin: 0 0 14px; font-size: 14px; line-height: 1.8; }
+  .wrap { display: grid; grid-template-columns: minmax(340px, 480px) 1fr; gap: 18px; align-items: start; }
+  .col-input { grid-column: 1; grid-row: 1; display: grid; gap: 14px; min-width: 0; }
+  .col-result { grid-column: 2; grid-row: 1; position: sticky; top: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+  .panel { background: #fff; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; }
+  .panel .ph { padding: 12px 16px; font-weight: 600; background: #faf6f0; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 0; }
+  .panel .ph .spacer { flex: 1; }
+  .fields { padding: 14px 16px 16px; display: grid; gap: 12px; }
+  .hint { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 0; }
+  .cap { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .sub-title { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+  .msg { font-size: 12px; color: var(--accent); min-height: 1em; margin: 0; line-height: 1.6; }
+  .msg:empty { display: none; }
+  .sample-note { font-size: 12px; line-height: 1.6; margin: 0; padding: 8px 10px; border: 1px dashed var(--accent); border-radius: 6px; background: #fdf7ee; }
+
+  .in, textarea.in {
+    font: inherit; font-size: 15px; color: var(--ink);
+    border: 1px solid var(--line); border-radius: 6px; padding: 7px 8px; width: 100%; background: #fff; min-width: 0;
+  }
+  textarea.in { min-height: 120px; resize: vertical; line-height: 1.5; }
+  .in:disabled { background: #f4f0ea; color: var(--muted); }
+  .mini { display: grid; gap: 2px; font-size: 11px; color: var(--muted); min-width: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn-row .spacer { flex: 1; }
+
+  details.box { border: 1px solid var(--line); border-radius: 8px; background: #fdfbf8; }
+  details.box > summary { cursor: pointer; padding: 10px 12px; font-weight: 600; font-size: 13px; }
+  details.box .inner { padding: 0 12px 12px; display: grid; gap: 10px; }
+  #seq-counts { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+  #seq-counts label { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+  #seq-counts input { width: 56px; padding: 5px 6px; }
+
+  /* ---- 住戸の行 ---- */
+  #rows { display: grid; gap: 8px; max-height: 470px; overflow-y: auto; padding-right: 2px; }
+  .unit-row { border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: #fdfbf8; display: grid; gap: 6px; }
+  .u1 { display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1.3fr) 40px; gap: 6px; align-items: center; }
+  .u2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1.35fr); gap: 6px; }
+  .u1 .no { font-size: 12px; color: var(--muted); text-align: right; }
+  .u1 button.del { padding: 0; width: 40px; color: var(--accent); }
+  .pager { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pager[hidden] { display: none; }
+
+  /* ---- 設定 ---- */
+  .opts { display: grid; gap: 6px; }
+  .opt { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; background: #fff; line-height: 1.5; }
+  .opt input { margin-top: 4px; }
+  .opt b { display: block; font-size: 13px; }
+  .opt small { font-size: 12px; color: var(--muted); }
+  .check { display: flex; gap: 8px; align-items: center; cursor: pointer; min-height: 32px; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; max-width: 320px; }
+  .seg button { flex: 1; border: none; border-radius: 0; background: #fff; color: var(--muted); }
+  .seg button.on { background: var(--accent); color: #fff; font-weight: 600; }
+  .half-box { border-left: 3px solid var(--line); padding-left: 10px; display: grid; gap: 8px; }
+
+  /* ---- 結果 ---- */
+  .out-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .sum { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .sum ul { margin: 0; padding: 0 0 0 1.2em; line-height: 1.7; font-size: 13px; }
+  .sum ul.notes { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); color: #8a3c10; font-size: 12px; }
+  .sum ul.notes:empty { display: none; }
+  .tabs { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .tabs .seg { flex: 1 1 260px; max-width: 360px; }
+  .tbl-wrap { overflow: auto; max-height: calc(100vh - 330px); min-height: 160px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+  table.out { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.5; }
+  table.out th, table.out td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.out thead th { position: sticky; top: 0; background: #faf6f0; font-size: 12px; white-space: nowrap; z-index: 1; }
+  table.out td.nw, table.out th.nw { white-space: nowrap; }
+  table.out td.note { font-size: 12px; color: var(--muted); min-width: 140px; }
+  table.out.t-unit { min-width: 560px; }
+  table.out.t-year { min-width: 420px; }
+  .chip { display: inline-block; border: 1px solid #cfc3b3; border-radius: 5px; padding: 1px 7px; margin: 1px 4px 1px 0; background: #fdfbf8; }
+  .chip.cont { border-style: dashed; color: var(--muted); }
+  .legend { font-size: 12px; color: var(--muted); line-height: 1.7; margin: 0; padding: 0 4px; }
+  .jump { display: none; font-size: 13px; }
+  .only-narrow { display: none; }
+  #print-root { display: none; }
+  .promise { font-size: 12px; color: var(--muted); line-height: 1.7; margin: 0; padding: 0 4px; }
+
+  /* ---- ページ下部の説明 ---- */
+  .mdw-foot { max-width: 900px; margin: 48px auto 32px; padding: 24px; border-top: 2px solid #d6dce6; font-size: 15px; line-height: 1.9; color: #3a4658; }
+  .mdw-foot h2 { font-size: 19px; margin: 28px 0 8px; color: #1a2b4a; }
+  .mdw-foot h2:first-child { margin-top: 0; }
+  .mdw-foot h3 { font-size: 16px; margin: 18px 0 4px; color: #1a2b4a; }
+  .mdw-foot p { margin: 8px 0; }
+  .mdw-foot ul, .mdw-foot ol { margin: 8px 0 8px 1.4em; padding: 0; }
+  .mdw-foot dt { font-weight: 700; margin-top: 12px; }
+  .mdw-foot dd { margin: 2px 0 0; }
+  .mdw-foot a { color: #2554a3; }
+  .mdw-note { font-size: 13px; color: #6b7686; margin-top: 24px; }
+
+  @media (max-width: 940px) {
+    .wrap { grid-template-columns: 1fr; }
+    .col-input, .col-result { grid-column: 1; grid-row: auto; position: static; }
+    .tbl-wrap { max-height: 62vh; }
+    .col-result.open .tbl-wrap { max-height: none; }
+    .jump { display: block; }
+    .only-narrow { display: inline-block; }
+  }
+  @media (max-width: 520px) {
+    header.app { padding: 8px 12px; }
+    header.app .sub { display: none; }
+    header.app button { padding: 6px 10px; font-size: 13px; }
+    .container { padding: 10px 12px 18px; }
+    button { min-height: 42px; }
+    .out-tools button { flex: 1 1 auto; padding: 9px 8px; }
+    .fields { padding: 12px; }
+    .in, textarea.in { font-size: 16px; }
+    .u2 { grid-template-columns: 1fr 1fr; }
+    .grid4 { grid-template-columns: 1fr 1fr; }
+    .mdw-foot { padding: 20px 16px; }
+  }
+
+  /* ---- 印刷（A4 縦。表だけを出す） ---- */
+  @page { size: A4 portrait; margin: 12mm; }
+  @media print {
+    html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; color: #000 !important; }
+    body > *:not(#print-root) { display: none !important; }
+    #print-root { display: block !important; font-size: 10.5pt; line-height: 1.5; color: #000; }
+    #print-root .p-org { font-size: 15pt; font-weight: 700; margin: 0; }
+    #print-root .p-title { font-size: 13pt; font-weight: 700; margin: 2pt 0 0; }
+    #print-root .p-meta { font-size: 9.5pt; margin: 4pt 0 8pt; }
+    #print-root h2 { font-size: 11.5pt; margin: 12pt 0 4pt; }
+    #print-root .p-break { page-break-before: always; break-before: page; }
+    #print-root table.out { width: 100%; min-width: 0; border-collapse: collapse; font-size: 10pt; }
+    #print-root table.out th, #print-root table.out td { border: 0.5pt solid #555; padding: 3pt 5pt; }
+    #print-root table.out thead { display: table-header-group; }
+    #print-root table.out thead th { position: static; background: #eee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #print-root table.out tr { page-break-inside: avoid; break-inside: avoid; }
+    #print-root table.out td.note { color: #000; font-size: 9pt; }
+    #print-root .chip { border: none; padding: 0; margin: 0 8pt 0 0; background: none; color: #000; }
+    #print-root .p-note { font-size: 8.5pt; margin: 8pt 0 0; }
+  }
+</style>
+</head>
+<body>
+<header class="app">
+  <h1>役員の輪番表メーカー<span class="h1sub">（管理組合・自治会・町内会）</span></h1>
+  <span class="sub">無料・登録なし／入力はこの端末内のみ・外部に送信しません</span>
+  <div class="spacer"></div>
+  <button class="ghost" id="btn-clear" type="button">入力内容を消去</button>
+</header>
+
+<noscript><p style="padding:12px 18px">この道具は JavaScript を使います。ブラウザの設定で JavaScript を有効にしてください。</p></noscript>
+
+<div class="container">
+  <p class="lead">マンション管理組合・自治会・町内会の、役員の輪番表（順番表）を作る道具です。住戸の一覧と役員の人数を入れると、年度ごとの表と住戸ごとの表ができます。入力した内容は外部に送信しません（この端末の中だけで動きます）。輪番の決め方そのものは、管理規約や会則、総会の決議に従ってください。</p>
+  <div class="wrap">
+
+    <!-- ============ 結果 ============ -->
+    <section class="col-result" id="col-result" aria-label="できあがった輪番表">
+      <div class="out-tools">
+        <button class="primary" id="btn-print" type="button">印刷／PDF保存</button>
+        <button id="btn-csv" type="button">CSVで保存</button>
+        <button id="btn-copy" type="button">表をコピー</button>
+      </div>
+      <p class="msg" id="out-msg" role="status"></p>
+      <div class="sum">
+        <ul id="summary"></ul>
+        <ul class="notes" id="notes"></ul>
+      </div>
+      <div class="tabs">
+        <div class="seg" id="seg-tab">
+          <button type="button" data-v="year">年度ごとの表</button>
+          <button type="button" data-v="unit">住戸ごとの表</button>
+        </div>
+        <button id="btn-open" class="only-narrow" type="button" aria-pressed="false">表を全部ひらく</button>
+      </div>
+      <div class="tbl-wrap" id="tbl-wrap" tabindex="0" aria-label="輪番表（横に動かせます）"></div>
+      <p class="legend">※ ＝ 端数のため、次の巡の先頭から足した住戸　▲ ＝ 前の期から回した住戸　点線の枠 ＝ 任期の2年目。「CSVで保存」と「表をコピー」は、いま表示している表が対象です。</p>
+      <p class="jump"><a href="#input">▼ 住戸の一覧と設定は、この下で入力します</a></p>
+    </section>
+
+    <!-- ============ 入力 ============ -->
+    <section class="col-input" id="input" aria-label="住戸の一覧と設定">
+      <div class="panel">
+        <h2 class="ph">1. 住戸の一覧 <span class="spacer"></span><span class="cap" id="rows-count"></span></h2>
+        <div class="fields">
+          <p class="sample-note" id="sample-note" hidden>いまは見本（3階建て・各階4戸の12戸）が入っています。下の「貼り付けて入れる」か「連番で作る」で、自分の団体の一覧に入れ替えてください。</p>
+
+          <details class="box" id="box-paste">
+            <summary>貼り付けて入れる（1行に1戸）</summary>
+            <div class="inner">
+              <textarea class="in" id="paste-text" rows="6" aria-label="住戸の一覧を貼り付ける欄" placeholder="101&#9;山田&#10;102&#9;佐藤&#10;103"></textarea>
+              <p class="hint">1行に1戸です。表計算ソフトからコピーした列を、そのまま貼り付けられます。列は左から「部屋番号（または班・世帯の名前）」「氏名（任意）」「階・ブロック（任意）」「前回役員をした年度（任意）」の順で、タブかカンマで区切ります。区切りが無い行は、先頭の語に数字が入っているときだけ、最初の空白で部屋番号と氏名に分けます。</p>
+              <div class="btn-row">
+                <button class="primary" id="btn-paste-replace" type="button">この内容で一覧を作り直す</button>
+                <button id="btn-paste-append" type="button">一覧の後ろに足す</button>
+              </div>
+              <p class="msg" id="paste-msg" role="status"></p>
+            </div>
+          </details>
+
+          <details class="box" id="box-seq">
+            <summary>連番で作る（階 × 号室）</summary>
+            <div class="inner">
+              <div class="grid4">
+                <label class="mini">階（から）<input class="in" id="seq-f1" type="number" min="1" max="99" step="1" inputmode="numeric"></label>
+                <label class="mini">階（まで）<input class="in" id="seq-f2" type="number" min="1" max="99" step="1" inputmode="numeric"></label>
+                <label class="mini">号室（から）<input class="in" id="seq-r1" type="number" min="1" max="99" step="1" inputmode="numeric"></label>
+                <label class="mini">号室（まで）<input class="in" id="seq-r2" type="number" min="1" max="99" step="1" inputmode="numeric"></label>
+              </div>
+              <p class="hint" id="seq-preview"></p>
+              <label class="check"><input type="checkbox" id="seq-per"> 階ごとに戸数を変える</label>
+              <div id="seq-counts"></div>
+              <label class="mini">作らない部屋番号（無い部屋。カンマ区切り）<input class="in" id="seq-skip" type="text" maxlength="400" placeholder="例) 104, 204"></label>
+              <label class="mini">頭に付ける文字（任意。棟の名前など）<input class="in" id="seq-prefix" type="text" maxlength="10" placeholder="例) A-"></label>
+              <div class="btn-row">
+                <button class="primary" id="btn-seq-replace" type="button">この連番で一覧を作り直す</button>
+                <button id="btn-seq-append" type="button">一覧の後ろに足す</button>
+              </div>
+              <p class="msg" id="seq-msg" role="status"></p>
+            </div>
+          </details>
+
+          <div id="rows"></div>
+          <div class="pager" id="pager" hidden>
+            <button id="btn-prev" type="button">前の50戸</button>
+            <span class="cap" id="page-info"></span>
+            <button id="btn-next" type="button">次の50戸</button>
+          </div>
+          <div class="btn-row">
+            <button class="primary" id="btn-add" type="button">＋ 1戸追加</button>
+            <button id="btn-sort" type="button">部屋番号の順に並べ替え</button>
+            <span class="spacer"></span>
+            <button id="btn-empty" type="button">一覧を空にする</button>
+          </div>
+          <p class="msg" id="rows-msg" role="status"></p>
+          <p class="hint">各行の2段目で、階・ブロック、前回役員をした年度（西暦）、印（免除・辞退・賃貸で不在など）と、その扱いを入れられます。氏名は空のままで構いません。住戸は 1,000 戸まで入れられます。</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="ph">2. 役員と順番の設定</h2>
+        <div class="fields">
+          <div class="grid2">
+            <label class="mini">開始の年度（西暦）<input class="in" id="set-start" type="number" min="1900" max="2200" step="1" inputmode="numeric"></label>
+            <label class="mini">1期に選ぶ役員の人数<input class="in" id="set-officers" type="number" min="1" max="50" step="1" inputmode="numeric"></label>
+          </div>
+          <div>
+            <p class="sub-title">任期</p>
+            <div class="seg" id="seg-term">
+              <button type="button" data-v="1">1年</button>
+              <button type="button" data-v="2">2年</button>
+            </div>
+          </div>
+          <div class="half-box" id="half-box">
+            <label class="check"><input type="checkbox" id="chk-half"> 半数改選にする（毎年、半分ずつ入れ替える）</label>
+            <label class="mini">初年度の残りの半数
+              <select class="in" id="sel-halfstart">
+                <option value="first1">初年度だけ、半数を任期1年で選ぶ</option>
+                <option value="carry">前の期から続く役員がいる（新しく入る半数だけを決める）</option>
+              </select>
+            </label>
+            <p class="hint">半数改選は、任期が2年で、役員が2人以上のときに使えます。「前の期から続く役員がいる」を選んだときは、続いている役員の住戸の「前回の年度」に、開始の年度の前の年を入れてください（入れないと、その住戸が新しい役員として出ることがあります）。</p>
+          </div>
+          <div>
+            <p class="sub-title">順番の作り方</p>
+            <div class="opts" id="mode-opts">
+              <label class="opt"><input type="radio" name="mode" value="list"><span><b>部屋番号の順（一覧に並んでいる順）</b><small>一覧の上から順に、役員の人数ずつ区切ります。</small></span></label>
+              <label class="opt"><input type="radio" name="mode" value="scatter"><span><b>階をまたいで散らす（各階から均等に）</b><small>「階・ブロック」ごとに分け、それぞれの住戸を一巡のなかに同じ間隔で置きます。同じ階から続けて選ばれにくくなります。</small></span></label>
+              <label class="opt"><input type="radio" name="mode" value="block"><span><b>ブロック（棟・階段・班）ごとに1人ずつ</b><small>「階・ブロック」を順にまわり、1戸ずつ取って並べます。役員の人数をブロックの数と同じにすると、どの期も各ブロックから1人ずつになります。</small></span></label>
+            </div>
+          </div>
+          <div class="grid2">
+            <label class="mini">順番を始める住戸
+              <select class="in" id="sel-startunit"></select>
+            </label>
+            <label class="mini">何年度分を表示するか<input class="in" id="set-years" type="number" min="1" max="50" step="1" inputmode="numeric"></label>
+          </div>
+          <p class="hint">この道具の順番は、法律や標準管理規約で決まった方法ではなく、公平に順番を回すための1つのやり方です。輪番の決め方は、管理規約や総会の決議に従ってください。乱数は使わないので、同じ入力なら必ず同じ表になります。</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="ph">3. 印刷の見出し</h2>
+        <div class="fields">
+          <label class="mini">団体名（任意）<input class="in" id="set-org" type="text" maxlength="60" placeholder="例) 〇〇マンション管理組合"></label>
+          <div class="grid2">
+            <label class="mini">作成日（空なら今日）<input class="in" id="set-date" type="date"></label>
+            <label class="mini">印刷する表
+              <select class="in" id="sel-print">
+                <option value="both">年度ごと＋住戸ごと</option>
+                <option value="year">年度ごとの表だけ</option>
+                <option value="unit">住戸ごとの表だけ</option>
+              </select>
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" id="chk-names"> 表に氏名を入れる</label>
+          <p class="hint">印刷は A4 縦です。「印刷／PDF保存」を押し、送信先で「PDF に保存」を選ぶと、PDF として残せます。</p>
+        </div>
+      </div>
+
+      <p class="promise">入力した内容は外部に送信しません（この端末の中だけで動きます）。入力内容は、この端末のブラウザ内（localStorage）に自動で保存されます。共有のパソコンでは、使い終わったら「入力内容を消去」を押してください。保存した CSV と印刷物には、入れた氏名がそのまま入ります。共有のパソコンでは、ダウンロードしたファイルも消してください。氏名を出したくないときは「表に氏名を入れる」を外してください。</p>
+    </section>
+
+  </div>
+</div>
+
+<div class="mdw-foot">
+  <h2>役員の輪番表メーカーでできること</h2>
+  <p>役員の輪番表メーカーは、マンション管理組合の理事や、自治会・町内会の班長などの役員を、順番に回すための表（輪番表・順番表）を作る道具です。住戸の一覧を入れて、役員の人数と任期を選ぶと、「どの年度に、どの住戸が役員になるか」の表と、「それぞれの住戸が、次にいつ当たるか」の表ができます。一巡するのに何年かかるかも表示します。できた表は、A4 縦で印刷でき、CSV での保存と、文字としてのコピーもできます。会員登録やインストールは要りません。</p>
+
+  <h2>自治会・町内会の班長・組長の順番表として使うとき</h2>
+  <p>自治会・町内会で、班長や組長を家ごとに順番に回すときにも使えます。「部屋番号」の欄に家の名前や番号（「1班-3」「山田」など）を入れ、「階・ブロック」の欄に班や組の名前を入れます。班長を1年に1人ずつ回すなら、役員の人数を1人、任期を1年にします。班ごとに別々に回すときは、班ごとに一覧を分けて、表を1つずつ作ってください。高齢や病気などで免除する家は、印を付けて扱いを選べます。免除の決まりは、会則や総会の決議に従ってください。</p>
+
+  <h2>輪番表の作り方（3ステップ）</h2>
+  <ol>
+    <li><strong>住戸の一覧を入れます。</strong>部屋番号（または班・世帯の名前）を1行に1戸で貼り付けるか、「1階〜10階 × 01〜08 号室」のような連番で作ります。階ごとに戸数を変えたり、無い部屋番号を作らないようにしたりできます。氏名は入れなくても使えます。</li>
+    <li><strong>役員と順番の設定を選びます。</strong>開始の年度、1期に選ぶ役員の人数、任期（1年／2年）、半数改選にするかどうか、順番の作り方、表示する年数を選びます。免除や辞退がある住戸には、印を付けます。</li>
+    <li><strong>表を確かめて、印刷や保存をします。</strong>年度ごとの表と住戸ごとの表を切り替えて確かめ、「印刷／PDF保存」「CSVで保存」「表をコピー」で配る形にします。</li>
+  </ol>
+
+  <h2>順番の作り方（3つ）</h2>
+  <dl>
+    <dt>部屋番号の順（一覧に並んでいる順）</dt>
+    <dd>一覧の上から順に並べ、役員の人数ずつ区切ります。12戸で役員が3人なら、1年目は上から3戸、2年目は次の3戸、となります。一覧が部屋番号の順になっていないときは、「部屋番号の順に並べ替え」を押すとそろいます。</dd>
+    <dt>階をまたいで散らす（各階から均等に）</dt>
+    <dd>住戸を「階・ブロック」ごとに分け、それぞれの階の住戸を、一巡のなかに同じ間隔で置いていきます。各階の戸数が同じなら、「各階の1番目、各階の2番目…」の順になります。戸数が違う階があっても、戸数に応じた間隔で混ざります。</dd>
+    <dt>ブロック（棟・階段・班）ごとに1人ずつ</dt>
+    <dd>「階・ブロック」を順にまわり、各ブロックから1戸ずつ取って並べます。役員の人数をブロックの数と同じにすると、どの期も各ブロックから1人ずつになります。戸数の少ないブロックが先に一巡し終えたあとは、戸数の多いブロックの住戸が続きます。班ごとに別々に順番を回したいときは、班ごとに分けて、この道具で表を作ってください。</dd>
+  </dl>
+  <p>「階・ブロック」の欄は、連番で作ったときは「1階」「2階」のように自動で入ります。貼り付けたときは、部屋番号が3桁か4桁の数字で終わっていれば、下2桁を除いた数字を階として入れます。棟や班で分けたいときは、この欄を「A棟」「1班」のように書き換えてください。</p>
+
+  <h2>この道具の計算の決まり</h2>
+  <p>この道具の順番は、法律や標準管理規約で決まった方法ではなく、公平に順番を回すための1つのやり方です。輪番の決め方は、管理規約や総会の決議に従ってください。決まりは次のとおりです。</p>
+  <ol>
+    <li>順番に入るのは、部屋番号が入っている住戸です。印の扱いが「この表では当てない」の住戸は、順番から外します。</li>
+    <li>選んだ「順番の作り方」で住戸を並べます。「順番を始める住戸」を選ぶと、その住戸が先頭になるように、並びをそのままずらします。</li>
+    <li>「前回役員をした年度」が入っている住戸は、入っていない住戸の後ろに回し、年度が古い順に並べます。同じ年度どうしは、2 の並びのままです。</li>
+    <li>印の扱いが「巡の最後に回す」の住戸は、並びのいちばん後ろに回します。</li>
+    <li>できた並びを、上から役員の人数ずつ区切って、年度に当てます。任期が2年のときは、同じ役員が2年続きます。半数改選のときは、毎年、役員の半分ずつを入れ替えます（役員が奇数のときは、多いほうの年と少ないほうの年が交互になります）。半数改選を始める初年度に「半数を任期1年で選ぶ」を選んだときは、その年の役員のうち、並びの後ろ側の半数を任期1年にします。</li>
+    <li>印の扱いが「次の期に回す」の住戸は、自分の番が来た改選を1回だけ飛ばし、次の改選の先頭に入れます（表の ▲ 印）。巡の最後の期で、回す先が無いときは、その期に入れます。</li>
+    <li>戸数が役員の人数で割り切れないときは、足りない分を、次の巡の先頭の住戸から足します（表の ※ 印）。次の巡は、その続きから始まります。</li>
+    <li>2巡目からも、同じ並びをくり返します。「次の期に回す」が効くのは1巡目だけです。どの住戸も、1巡のあいだに当たるのは1回です。</li>
+    <li>役員の人数が、順番に入る住戸の数より多いときは、住戸の数に合わせて計算し、その旨を表示します。</li>
+    <li>乱数は使いません。同じ入力なら、必ず同じ表になります。</li>
+  </ol>
+  <p>一巡にかかる年数は、「順番に入る住戸の数 × 任期の年数 ÷ 役員の人数」で出しています。12戸・役員3人・任期1年なら、4年です。</p>
+
+  <h2>よくある悩みと、一般的な選択肢</h2>
+  <h3>賃貸に出していて、所有者が住んでいない</h3>
+  <p>所有者が住んでいない住戸をどう扱うかは、団体によって違います。扱いとしては、「順番から外す」「順番どおりに当てる」「順番の後ろに回す」といった選択肢が考えられます。この道具では、印「賃貸で不在」を付けて、扱いを3つから選べます。どれにするかは、管理規約や会則、総会の決議に従ってください。</p>
+  <h3>高齢や病気などで、辞退の申し出がある</h3>
+  <p>辞退や免除を認めるかどうか、認めるときの基準をどうするかは、団体で決めることです。この道具は基準を決めません。決まった内容に合わせて、「次の期に回す」「巡の最後に回す」「この表では当てない」のどれかを選んでください。印を付けた住戸は、住戸ごとの表にも印が出るので、あとから見直すときの手がかりになります。</p>
+  <h3>同じ階や同じ班の人ばかりが、同じ年に役員になる</h3>
+  <p>部屋番号の順に区切ると、同じ階の住戸が同じ年にまとまります。階や班をまたいで選びたいときは、「階をまたいで散らす」か「ブロックごとに1人ずつ」を選ぶと、同じ階・同じブロックから続けて選ばれにくくなります。</p>
+
+  <h2>マンション標準管理規約に書かれていること（参考）</h2>
+  <p>マンションの管理規約については、国土交通省が、管理規約を作ったり変えたりするときの参考として「マンション標準管理規約」と、その解説（コメント）を公表しています。令和7年改正の単棟型には、役員について次のことが書かれています（2027年1月2日に確認）。</p>
+  <ul>
+    <li>理事と監事は、総会の決議によって、組合員のうちから選任する（第35条第2項）。</li>
+    <li>役員の任期は、組合の実情に応じて1〜2年で設定する（コメント 第36条関係①）。</li>
+    <li>業務の継続性を重視すれば、役員は半数改選とするのもよく、その場合の任期は2年とする（コメント 第36条関係②）。</li>
+    <li>役員の資格は、居住の有無に関わりなく区分所有者であるという点に着目して「組合員」としているが、居住要件を加えることも考えられる（コメント 第35条関係①③）。</li>
+  </ul>
+  <p>実際の決まりは、それぞれのマンションの管理規約によります。この道具は、法律や規約の解釈についての助言はしません。<br>出典: 国土交通省「令和7年改正マンション標準管理規約（単棟型）及び同コメント」。最新の版は、国土交通省の<a href="https://www.mlit.go.jp/jutakukentiku/house/mansionkiyaku.html" rel="noopener">マンション標準管理規約のページ</a>で確かめてください（その後の修正で、ここに挙げた第35条・第36条の内容は変わっていません。2027年1月2日に確認）</p>
+
+  <h2>よくある質問</h2>
+  <dl id="faq">
+    <dt>輪番表はどう作ればいいですか？</dt>
+    <dd>住戸の一覧を入れ、開始の年度・1期に選ぶ役員の人数・任期・順番の作り方を選ぶと、年度ごとの表と住戸ごとの表ができます。部屋番号の順に並べ、上から役員の人数ずつ区切っていくのが基本の形です。輪番の決め方は、管理規約や総会の決議に従ってください。</dd>
+    <dt>免除や辞退があるときは？</dt>
+    <dd>住戸ごとに「免除」「辞退」「賃貸で不在」などの印を付け、扱いを「次の期に回す」「巡の最後に回す」「この表では当てない」の3つから選べます。どの扱いにするかは、団体の決まりに合わせて選んでください。</dd>
+    <dt>2年任期で半数改選にしたいときは？</dt>
+    <dd>任期を「2年」にして「半数改選」にチェックを入れると、毎年、役員の半分ずつが入れ替わる表になります。役員が5人のときは、3人を選ぶ年と2人を選ぶ年が交互になります。初年度の残りの半数は、任期1年で選ぶ形と、前の期から続く役員がいる形から選べます。</dd>
+    <dt>戸数が役員の人数で割り切れないときは？</dt>
+    <dd>最後の期に足りない分は、次の巡の先頭の住戸から足します。足した住戸には表で「※」の印が付き、次の巡はその続きから始まります。どの住戸も、1巡のあいだに当たるのは1回です。</dd>
+    <dt>名簿は外部に送られますか？</dt>
+    <dd>送られません。入力した部屋番号や氏名は、この端末のブラウザの中だけで処理し、外部へ送信しません。自動保存も、この端末のブラウザ内（localStorage）にだけ行います。共有のパソコンでは、使い終わったら「入力内容を消去」を押してください。</dd>
+    <dt>作った表はどうやって配れますか？</dt>
+    <dd>「印刷／PDF保存」でA4縦の用紙に印刷できます。見出しに団体名と作成日を入れられます。「CSVで保存」を押すと表計算ソフトで開けるファイルになり、「表をコピー」を押すとメールや文書に貼り付けられます。</dd>
+  </dl>
+
+  <h2>あわせて使える道具</h2>
+  <ul>
+    <li><a href="../">まめどうぐ製作所の道具一覧</a>: 登録なし・インストールなしで使える、ほかのブラウザ道具を置いています。</li>
+  </ul>
+
+  <p class="mdw-note">入力した内容は外部に送信しません（この端末の中だけで動きます）。<br>この道具は表の作成を補助するものです。役員の選び方そのものは、管理規約・会則・総会の決議に従ってください。<br>制作: <a href="../">まめどうぐ製作所</a></p>
+</div>
+
+<div id="print-root" aria-hidden="true"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // <CORE>
+  // ===================================================================
+  // 計算の部分（画面に触らない。同じ入力なら必ず同じ結果。乱数なし）
+  // ===================================================================
+  var MAX_UNITS = 1000;       // 住戸の上限
+  var MAX_OFFICERS = 50;      // 1期の役員の上限
+  var MAX_YEARS = 50;         // 表示する年数の上限
+  var MAX_ELECTIONS = 6000;   // 計算の打ち切り（改選の回数）
+  var NO_GROUP = "（階・ブロックなし）";
+  var MARKS = [["", "印なし"], ["menjo", "免除"], ["jitai", "辞退"], ["chintai", "賃貸で不在"], ["other", "その他"]];
+  var HANDLES = [["defer", "次の期に回す"], ["last", "巡の最後に回す"], ["exclude", "この表では当てない"]];
+  var DEFAULT_HANDLE = { menjo: "exclude", jitai: "last", chintai: "exclude", other: "defer" };
+
+  function has(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
+  function str(v) { return (typeof v === "string") ? v : ((typeof v === "number" && isFinite(v)) ? String(v) : ""); }
+  function toHalf(s) {
+    return str(s).replace(/[０-９Ａ-Ｚａ-ｚ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/　/g, " ");
+  }
+  function clampInt(v, lo, hi, def) {
+    var n = parseInt(toHalf(str(v)), 10);
+    if (isNaN(n)) return def;
+    return n < lo ? lo : (n > hi ? hi : n);
+  }
+  function cleanText(v, max) { return str(v).replace(/[\u0000-\u001f\u007f]+/g, " ").slice(0, max); }
+  function labelOf(list, key) {
+    for (var i = 0; i < list.length; i++) { if (list[i][0] === key) return list[i][1]; }
+    return "";
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  // 前回の年度: 西暦4桁を読む。読めなければ null
+  function parseYear(v) {
+    var m = /(\d{4})/.exec(toHalf(str(v)));
+    if (!m) return null;
+    var n = parseInt(m[1], 10);
+    return (n >= 1900 && n <= 2200) ? n : null;
+  }
+
+  // 部屋番号の並べ替え用（数字は数として、ほかは文字の番号順に比べる。環境によらず同じ結果）
+  function naturalCompare(a, b) {
+    var x = toHalf(a).match(/\d+|\D+/g) || [], y = toHalf(b).match(/\d+|\D+/g) || [];
+    for (var i = 0; i < x.length && i < y.length; i++) {
+      var p = x[i], q = y[i];
+      var pn = /^\d/.test(p), qn = /^\d/.test(q);
+      if (pn && qn) {
+        var ps = p.replace(/^0+(?=\d)/, ""), qs = q.replace(/^0+(?=\d)/, "");
+        if (ps.length !== qs.length) return ps.length - qs.length;
+        if (ps !== qs) return ps < qs ? -1 : 1;
+      } else if (p !== q) {
+        if (pn !== qn) return pn ? -1 : 1;
+        return p < q ? -1 : 1;
+      }
+    }
+    return x.length - y.length;
+  }
+
+  // 部屋番号から階を推定する（末尾が3〜4桁の数字のとき、下2桁を除いた数字を階とする）
+  function deriveGroup(label) {
+    var m = /^(.*?)(\d{3,4})(?:号室|号)?$/.exec(toHalf(label).trim());
+    if (!m) return "";
+    var floor = parseInt(m[2].slice(0, -2), 10);
+    if (!(floor >= 1)) return "";
+    return (m[1] + floor + "階").slice(0, 20);
+  }
+
+  function newUnit() { return { id: 0, label: "", name: "", group: "", mark: "", handle: "defer", last: "" }; }
+  function cleanUnit(it) {
+    var u = newUnit();
+    if (!it || typeof it !== "object") return u;
+    u.label = cleanText(it.label, 40);
+    u.name = cleanText(it.name, 40);
+    u.group = cleanText(it.group, 20);
+    u.mark = (typeof it.mark === "string" && labelOf(MARKS, it.mark) && it.mark !== "") ? it.mark : "";
+    u.handle = (typeof it.handle === "string" && labelOf(HANDLES, it.handle)) ? it.handle : "defer";
+    u.last = cleanText(it.last, 8);
+    if (typeof it.id === "number" && isFinite(it.id) && it.id >= 1 && it.id <= 1e9 && Math.floor(it.id) === it.id) u.id = it.id;
+    return u;
+  }
+
+  // 貼り付けた文字から住戸の一覧を作る
+  function parsePaste(text, max) {
+    var lines = str(text).split(/\r\n|\r|\n/), out = [], truncated = false, header = false, first = true;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].replace(/^[ \u3000]+|[ \u3000]+$/g, "");
+      if (line.replace(/\t/g, "") === "") continue;
+      var cells;
+      if (line.indexOf("\t") >= 0) cells = line.split("\t");
+      else if (/[,，、]/.test(line)) cells = line.split(/[,，、]/);
+      else {
+        var m = /^(\S+)[ \u3000]+(.+)$/.exec(line);
+        cells = (m && /\d/.test(toHalf(m[1]))) ? [m[1], m[2]] : [line];
+      }
+      cells = cells.map(function (c) {
+        c = c.replace(/^[ \u3000]+|[ \u3000]+$/g, "");
+        var q = /^"(.*)"$/.exec(c);
+        return q ? q[1].replace(/""/g, '"') : c;
+      });
+      var label = cleanText(cells[0], 40).trim();
+      if (first) {
+        first = false;
+        if (/^(部屋番号|部屋|号室|住戸|世帯|世帯名|班|番号|No\.?|NO\.?)$/.test(toHalf(label))) { header = true; continue; }
+      }
+      if (label === "") continue;
+      if (out.length >= max) { truncated = true; break; }
+      var u = newUnit();
+      u.label = label;
+      u.name = cleanText(cells[1], 40).trim();
+      u.group = cleanText(cells[2], 20).trim() || deriveGroup(label);
+      var y = parseYear(cells[3]);
+      u.last = y === null ? "" : String(y);
+      out.push(u);
+    }
+    return { units: out, truncated: truncated, header: header };
+  }
+
+  // 連番（階 × 号室）で住戸の一覧を作る
+  function defaultSeq() { return { prefix: "", f1: 1, f2: 10, r1: 1, r2: 8, per: false, counts: {}, skip: "" }; }
+  function cleanSeq(d) {
+    var s = defaultSeq();
+    if (!d || typeof d !== "object") return s;
+    s.prefix = cleanText(d.prefix, 10);
+    s.f1 = clampInt(d.f1, 1, 99, 1); s.f2 = clampInt(d.f2, 1, 99, 10);
+    s.r1 = clampInt(d.r1, 1, 99, 1); s.r2 = clampInt(d.r2, 1, 99, 8);
+    s.per = d.per === true;
+    s.skip = cleanText(d.skip, 400);
+    if (d.counts && typeof d.counts === "object" && !Array.isArray(d.counts)) {
+      for (var f = 1; f <= 99; f++) {
+        if (has(d.counts, String(f))) s.counts[String(f)] = clampInt(d.counts[String(f)], 0, 99, 0);
+      }
+    }
+    return s;
+  }
+  function seqRange(seq) {
+    var f1 = clampInt(seq.f1, 1, 99, 1), f2 = clampInt(seq.f2, 1, 99, f1), t;
+    if (f2 < f1) { t = f1; f1 = f2; f2 = t; }
+    var r1 = clampInt(seq.r1, 1, 99, 1), r2 = clampInt(seq.r2, 1, 99, r1);
+    if (r2 < r1) { t = r1; r1 = r2; r2 = t; }
+    return { f1: f1, f2: f2, r1: r1, r2: r2 };
+  }
+  function buildSequence(seq, max) {
+    var g = seqRange(seq);
+    var prefix = cleanText(seq.prefix, 10).trim();
+    var skip = {};
+    toHalf(str(seq.skip)).split(/[\s,、，]+/).forEach(function (s) { if (s) skip["s:" + s] = true; });
+    var out = [], truncated = false;
+    for (var f = g.f1; f <= g.f2 && !truncated; f++) {
+      var n = g.r2 - g.r1 + 1;
+      if (seq.per === true && seq.counts && has(seq.counts, String(f))) n = clampInt(seq.counts[String(f)], 0, 99, n);
+      for (var r = g.r1; r < g.r1 + n && r <= 99; r++) {
+        var num = f + pad2(r), label = prefix + num;
+        if (skip["s:" + toHalf(label)] || skip["s:" + num]) continue;
+        if (out.length >= max) { truncated = true; break; }
+        var u = newUnit();
+        u.label = label; u.group = (prefix + f + "階").slice(0, 20);
+        out.push(u);
+      }
+    }
+    return { units: out, truncated: truncated };
+  }
+
+  // ---- 状態（保存データ）の形をそろえる。壊れたデータでも落ちない ----
+  function defaultState(year) {
+    return {
+      v: 1, org: "", date: "", startYear: clampInt(year, 1900, 2200, 2027),
+      officers: 3, term: 1, half: false, halfStart: "first1",
+      mode: "list", years: 10, startId: 0,
+      showNames: true, printWhat: "both", tab: "year",
+      units: [], nextId: 1, seq: defaultSeq(), sample: false
+    };
+  }
+  function assignIds(st) {
+    var seen = {}, max = 0, i, u;
+    for (i = 0; i < st.units.length; i++) {
+      u = st.units[i];
+      if (u.id && !seen["i" + u.id]) { seen["i" + u.id] = true; if (u.id > max) max = u.id; }
+      else u.id = 0;
+    }
+    for (i = 0; i < st.units.length; i++) { if (!st.units[i].id) st.units[i].id = ++max; }
+    st.nextId = max + 1;
+  }
+  function sampleState(year) {
+    var st = defaultState(year);
+    st.units = buildSequence({ prefix: "", f1: 1, f2: 3, r1: 1, r2: 4, per: false, counts: {}, skip: "" }, MAX_UNITS).units;
+    st.sample = true;
+    assignIds(st);
+    return st;
+  }
+  // d が保存データとして読めないときは null を返す
+  function sanitizeState(d, year) {
+    if (!d || typeof d !== "object" || Array.isArray(d)) return null;
+    var st = defaultState(year);
+    st.org = cleanText(d.org, 60);
+    st.date = /^\d{4}-\d{2}-\d{2}$/.test(str(d.date)) ? d.date : "";
+    st.startYear = clampInt(d.startYear, 1900, 2200, st.startYear);
+    st.officers = clampInt(d.officers, 1, MAX_OFFICERS, 3);
+    st.term = (d.term === 2 || d.term === "2") ? 2 : 1;
+    st.half = d.half === true;
+    st.halfStart = d.halfStart === "carry" ? "carry" : "first1";
+    st.mode = (d.mode === "scatter" || d.mode === "block") ? d.mode : "list";
+    st.years = clampInt(d.years, 1, MAX_YEARS, 10);
+    st.showNames = d.showNames !== false;
+    st.printWhat = (d.printWhat === "year" || d.printWhat === "unit") ? d.printWhat : "both";
+    st.tab = d.tab === "unit" ? "unit" : "year";
+    st.sample = d.sample === true;
+    if (Array.isArray(d.units)) {
+      st.units = d.units.filter(function (it) { return it && typeof it === "object" && !Array.isArray(it); }).slice(0, MAX_UNITS).map(cleanUnit);
+    }
+    st.seq = cleanSeq(d.seq);
+    assignIds(st);
+    st.startId = 0;
+    if (typeof d.startId === "number" && isFinite(d.startId)) {
+      for (var i = 0; i < st.units.length; i++) { if (st.units[i].id === d.startId) { st.startId = d.startId; break; } }
+    }
+    return st;
+  }
+
+  // ---- 順番を作る ----
+  function groupsOf(idxs, units) {
+    var keys = [], map = {};
+    for (var i = 0; i < idxs.length; i++) {
+      var k = "g:" + (toHalf(units[idxs[i]].group).trim() || NO_GROUP);
+      if (!has(map, k)) { map[k] = []; keys.push(k); }
+      map[k].push(idxs[i]);
+    }
+    return keys.map(function (k) { return map[k]; });
+  }
+  // 散らす: 戸数 s のグループの j 番目（0始まり）を、一巡のなかの (2j+1)/(2s) の位置に置く。整数だけで比べる
+  function orderScatter(idxs, units) {
+    var gs = groupsOf(idxs, units), items = [];
+    for (var g = 0; g < gs.length; g++) {
+      for (var j = 0; j < gs[g].length; j++) items.push({ idx: gs[g][j], a: 2 * j + 1, s: gs[g].length, g: g });
+    }
+    items.sort(function (x, y) {
+      var d = x.a * y.s - y.a * x.s;
+      if (d !== 0) return d;
+      if (x.g !== y.g) return x.g - y.g;
+      return x.a - y.a;
+    });
+    return items.map(function (it) { return it.idx; });
+  }
+  // ブロックごとに1人ずつ: グループを順にまわり、1戸ずつ取る
+  function orderBlock(idxs, units) {
+    var gs = groupsOf(idxs, units), out = [], more = true;
+    for (var lap = 0; more; lap++) {
+      more = false;
+      for (var g = 0; g < gs.length; g++) {
+        if (lap < gs[g].length) { out.push(gs[g][lap]); more = true; }
+      }
+    }
+    return out;
+  }
+  function isMarked(u, handle) { return u.mark !== "" && u.handle === handle; }
+
+  function buildOrder(st) {
+    var units = st.units, all = [], elig = [], excluded = [], i;
+    for (i = 0; i < units.length; i++) {
+      if (str(units[i].label).trim() === "") continue;
+      all.push(i);
+      if (isMarked(units[i], "exclude")) excluded.push(i); else elig.push(i);
+    }
+    var base = st.mode === "scatter" ? orderScatter(elig, units) : (st.mode === "block" ? orderBlock(elig, units) : elig.slice());
+    var groupCount = groupsOf(elig, units).length;
+    var startIgnored = false;
+    if (st.startId) {
+      var p = -1;
+      for (i = 0; i < base.length; i++) { if (units[base[i]].id === st.startId) { p = i; break; } }
+      if (p > 0) base = base.slice(p).concat(base.slice(0, p));
+      else if (p < 0) startIgnored = true;
+    }
+    var deco = base.map(function (idx, pos) { return { idx: idx, pos: pos, y: parseYear(units[idx].last) }; });
+    deco.sort(function (a, b) {
+      var ka = a.y === null ? -1 : a.y, kb = b.y === null ? -1 : b.y;
+      if (ka !== kb) return ka - kb;
+      return a.pos - b.pos;
+    });
+    var normal = [], tail = [];
+    deco.forEach(function (d) { if (isMarked(units[d.idx], "last")) tail.push(d.idx); else normal.push(d.idx); });
+    var finalOrder = normal.concat(tail), startMoved = false;
+    if (st.startId && !startIgnored && finalOrder.length && units[finalOrder[0]].id !== st.startId) startMoved = true;
+    return { all: all, elig: elig, excluded: excluded, order: finalOrder, groupCount: groupCount, startIgnored: startIgnored, startMoved: startMoved };
+  }
+
+  function fmtNum(x) {   // 小数1桁まで
+    var r = Math.round(x * 10) / 10;
+    return (r === Math.floor(r)) ? String(r) : r.toFixed(1);
+  }
+  function seatText(s) {
+    var t = (s.from === s.to) ? (s.from + "年度") : (s.from + "〜" + s.to + "年度");
+    return s.oneYear ? t + "（任期1年）" : t;
+  }
+
+  // ---- 輪番表を計算する ----
+  function compute(st) {
+    var units = st.units;
+    var ord = buildOrder(st);
+    var order = ord.order, n = order.length;
+    var notes = [], summary = [], i;
+    var startYear = clampInt(st.startYear, 1900, 2200, 2027);
+    var years = clampInt(st.years, 1, MAX_YEARS, 10);
+    var lastYear = startYear + years - 1;
+    var k = clampInt(st.officers, 1, MAX_OFFICERS, 3);
+    var kEff = Math.min(k, n);
+    var T = st.term === 2 ? 2 : 1;
+    var half = T === 2 && st.half === true && kEff >= 2;
+    var carry = half && st.halfStart === "carry";
+    var hi = Math.ceil(kEff / 2), lo = Math.floor(kEff / 2);
+    var interval = (T === 2 && !half) ? 2 : 1;
+
+    function seatsFor(e) {   // e 回目（0始まり）の改選で選ぶ席。値は任期の年数
+      var a = [], j, size;
+      if (!half) { for (j = 0; j < kEff; j++) a.push(T); return a; }
+      if (e === 0 && !carry) {
+        for (j = 0; j < hi; j++) a.push(2);
+        for (j = 0; j < lo; j++) a.push(1);   // 初年度だけ、残りの半数は任期1年
+        return a;
+      }
+      size = (e % 2 === 0) ? hi : lo;
+      for (j = 0; j < size; j++) a.push(2);
+      return a;
+    }
+
+    var deferFlag = {}, deferUsed = {}, blockedUntil = {}, activeUntil = {}, counts = {}, turns = {};
+    for (i = 0; i < n; i++) { if (isMarked(units[order[i]], "defer")) deferFlag[order[i]] = true; }
+    var remaining = order.slice(), roundNo = 1;
+
+    function pick(e, year) {
+      var guard, j, u;
+      for (guard = 0; guard < 2; guard++) {
+        for (j = 0; j < remaining.length; j++) {
+          u = remaining[j];
+          if (activeUntil[u] >= year) continue;   // いま役員をしている住戸は選ばない
+          if (roundNo === 1 && deferFlag[u] && !deferUsed[u]) { deferUsed[u] = true; blockedUntil[u] = e + 1; continue; }   // 次の期に回す（1回だけ）
+          if (blockedUntil[u] > e) continue;
+          remaining.splice(j, 1);
+          return { u: u, round: roundNo, deferred: (roundNo === 1 && deferUsed[u] === true), cancelled: false };
+        }
+        for (j = 0; j < remaining.length; j++) {   // 回す先が無いときは、この期に入れる
+          u = remaining[j];
+          if (activeUntil[u] >= year) continue;
+          remaining.splice(j, 1);
+          return { u: u, round: roundNo, deferred: false, cancelled: true };
+        }
+        if (remaining.length) return null;
+        roundNo++; remaining = order.slice();   // 次の巡へ（同じ並びをくり返す）
+      }
+      return null;
+    }
+
+    var elections = [], e = 0, year = startYear, served1 = 0, served2 = 0;
+    var firstRoundElectionYear = null, firstRoundEndYear = null, anyMixed = false, anyCancelled = [], anyShort = false;
+    while (n > 0 && e < MAX_ELECTIONS) {
+      var plan = seatsFor(e), el = { year: year, seats: [], short: 0, minRound: 0, maxRound: 0 };
+      for (i = 0; i < plan.length; i++) {
+        var p = pick(e, year);
+        if (!p) { el.short++; anyShort = true; continue; }
+        var seat = { u: p.u, round: p.round, from: year, to: year + plan[i] - 1, oneYear: (T === 2 && plan[i] === 1), deferred: p.deferred, cancelled: p.cancelled, wrap: false };
+        activeUntil[p.u] = seat.to;
+        counts[p.u] = (counts[p.u] || 0) + 1;
+        if (counts[p.u] === 1) {
+          served1++;
+          if (firstRoundEndYear === null || seat.to > firstRoundEndYear) firstRoundEndYear = seat.to;
+          if (served1 === n) firstRoundElectionYear = year;
+        }
+        if (counts[p.u] === 2) served2++;
+        if (!turns[p.u]) turns[p.u] = [];
+        if (turns[p.u].length < 2) turns[p.u].push(seat);
+        if (p.cancelled) anyCancelled.push(p.u);
+        el.seats.push(seat);
+      }
+      for (i = 0; i < el.seats.length; i++) {
+        if (i === 0 || el.seats[i].round < el.minRound) el.minRound = el.seats[i].round;
+        if (i === 0 || el.seats[i].round > el.maxRound) el.maxRound = el.seats[i].round;
+      }
+      for (i = 0; i < el.seats.length; i++) { if (el.seats[i].round > el.minRound) { el.seats[i].wrap = true; anyMixed = true; } }
+      elections.push(el);
+      e++; year += interval;
+      if (year > lastYear && served2 >= n) break;
+    }
+
+    // 年度ごとの表
+    var byYear = {}, y;
+    elections.forEach(function (el, ei) {
+      el.seats.forEach(function (s) {
+        for (var yy = s.from; yy <= s.to; yy++) {
+          if (yy < startYear || yy > lastYear) continue;
+          if (!byYear[yy]) byYear[yy] = { fresh: [], cont: [], el: null };
+          if (yy === s.from) { byYear[yy].fresh.push(s); byYear[yy].el = el; }
+          else byYear[yy].cont.push(s);
+        }
+      });
+    });
+    var yearRows = [];
+    for (y = startYear; y <= lastYear; y++) {
+      var b = byYear[y] || { fresh: [], cont: [], el: null };
+      var members = [], rowNotes = [], src = b.fresh.length ? b.fresh : b.cont;
+      var minR = 0, maxR = 0, wrapL = [], defL = [], canL = [], one = false;
+      b.fresh.forEach(function (s) { members.push({ seat: s, status: "new" }); });
+      b.cont.forEach(function (s) { members.push({ seat: s, status: "cont" }); });
+      src.forEach(function (s, j) {
+        if (j === 0 || s.round < minR) minR = s.round;
+        if (j === 0 || s.round > maxR) maxR = s.round;
+      });
+      b.fresh.forEach(function (s) {
+        var lb = units[s.u].label.trim();
+        if (s.wrap) wrapL.push(lb);
+        if (s.deferred) defL.push(lb);
+        if (s.cancelled) canL.push(lb);
+        if (s.oneYear) one = true;
+      });
+      if (wrapL.length) rowNotes.push("※ " + wrapL.join("・") + " は、端数のため " + maxR + "巡目の先頭から足した住戸です。");
+      if (defL.length) rowNotes.push("▲ " + defL.join("・") + " は、前の期から回した住戸です。");
+      if (canL.length) rowNotes.push(canL.join("・") + " は「次の期に回す」の印がありますが、この巡には回す先の期が無いため、この期に入れています。");
+      if (one) rowNotes.push("「任期1年」は、半数改選を始める初年度だけの扱いです。");
+      if (carry && y === startYear && lo > 0) rowNotes.push("ほかに、前の期から続く役員が " + lo + " 人います（この表には出ません）。");
+      if (!b.fresh.length && b.cont.length) rowNotes.push("前の年度と同じ役員の2年目です。");
+      if (b.el && b.el.short) rowNotes.push("役員が " + b.el.short + " 人足りません。");
+      yearRows.push({ year: y, members: members, rounds: !src.length ? "" : (minR === maxR ? String(minR) : (minR + "→" + maxR)), notes: rowNotes });
+    }
+
+    // 住戸ごとの表
+    var pos = {};
+    for (i = 0; i < n; i++) pos[order[i]] = i + 1;
+    var unitRows = ord.all.map(function (idx) {
+      var u = units[idx], excluded = isMarked(u, "exclude");
+      return {
+        idx: idx, label: u.label.trim(), name: u.name.trim(), group: u.group.trim(),
+        mark: u.mark ? labelOf(MARKS, u.mark) : "", handle: u.mark ? labelOf(HANDLES, u.handle) : "",
+        last: parseYear(u.last), excluded: excluded, pos: excluded ? 0 : (pos[idx] || 0),
+        turns: turns[idx] || []
+      };
+    });
+
+    // まとめと注意
+    var perYearText;
+    if (half) perYearText = "任期2年・半数改選（毎年 " + (hi === lo ? hi + " 人ずつ" : hi + " 人と " + lo + " 人を交互に") + "入れ替え）";
+    else if (T === 2) perYearText = "任期2年（2年ごとに全員を入れ替え）";
+    else perYearText = "任期1年（毎年、全員を入れ替え）";
+    summary.push("順番に入る住戸: " + n + " 戸" + (ord.excluded.length ? "（一覧の " + ord.all.length + " 戸のうち、" + ord.excluded.length + " 戸は「この表では当てない」）" : ""));
+    summary.push("役員: " + (n > 0 ? kEff : k) + " 人・" + perYearText);
+    var cycleYears = null;
+    if (n > 0) {
+      cycleYears = n * T / kEff;
+      var exact = (n * T) % kEff === 0;
+      summary.push("一巡にかかる年数: " + (exact ? "" : "約 ") + fmtNum(cycleYears) + " 年（" + n + " 戸 × 任期" + T + "年 ÷ 役員 " + kEff + " 人）");
+      if (firstRoundElectionYear !== null) summary.push("全戸が1回ずつ当たるのは: " + firstRoundElectionYear + "年度に始まる期まで（務め終えるのは " + firstRoundEndYear + "年度）");
+    }
+
+    if (ord.all.length === 0) notes.push("住戸がまだありません。「1. 住戸の一覧」に部屋番号を入れてください。");
+    else if (n === 0) notes.push("順番に入る住戸がありません。すべての住戸が「この表では当てない」になっています。");
+    var blank = 0;
+    for (i = 0; i < units.length; i++) { if (str(units[i].label).trim() === "") blank++; }
+    if (blank) notes.push("部屋番号が空の行が " + blank + " 行あります。空の行は数えません。");
+    if (n > 0 && k > n) notes.push("役員の人数（" + k + " 人）が、順番に入る住戸の数（" + n + " 戸）より多いため、" + n + " 人で計算しています。");
+    if (T === 2 && st.half === true && !half && n > 0) notes.push("役員が1人のときは半数改選にできないため、2年ごとの入れ替えで計算しています。");
+    if (half && !carry && lo > 0) notes.push("半数改選を始める初年度は、その年の役員のうち後ろ側の " + lo + " 人を、任期1年にしています。そのぶん、1巡目は上の年数より少し早く終わります。");
+    if (anyMixed) notes.push("戸数が役員の人数で割り切れないため、巡の変わり目の期は、次の巡の先頭の住戸から足しています（表の ※ 印）。");
+    var dup = {}, dupL = [];
+    ord.all.forEach(function (idx) {
+      var key = "d:" + toHalf(units[idx].label).trim();
+      if (dup[key] === 1) dupL.push(units[idx].label.trim());
+      dup[key] = (dup[key] || 0) + 1;
+    });
+    if (dupL.length) notes.push("同じ部屋番号が2つ以上あります: " + dupL.slice(0, 5).join("・") + (dupL.length > 5 ? " ほか" : "") + "。別の住戸として数えています。");
+    var badYear = [], futureYear = [];
+    ord.all.forEach(function (idx) {
+      var raw = str(units[idx].last).trim(), py = parseYear(raw);
+      if (raw !== "" && py === null) badYear.push(units[idx].label.trim());
+      if (py !== null && py >= startYear) futureYear.push(units[idx].label.trim());
+    });
+    if (badYear.length) notes.push("「前回の年度」が西暦4桁として読めない住戸があります: " + badYear.slice(0, 5).join("・") + (badYear.length > 5 ? " ほか" : "") + "。入っていないものとして計算しています。");
+    if (futureYear.length) notes.push("「前回の年度」が開始の年度以降になっている住戸があります: " + futureYear.slice(0, 5).join("・") + (futureYear.length > 5 ? " ほか" : "") + "。");
+    if (ord.startIgnored) notes.push("「順番を始める住戸」が順番に入っていないため、一覧の先頭から始めています。");
+    if (st.mode !== "list" && n > 0 && ord.groupCount <= 1) notes.push("「階・ブロック」が1種類だけなので、部屋番号の順と同じ並びになります。");
+    if (anyShort) notes.push("選べる住戸が足りない期があります。");
+    if (n > 0 && served2 < n && e >= MAX_ELECTIONS) notes.push("計算を途中で打ち切りました。");
+    if (ord.startMoved) notes.push("「順番を始める住戸」に選んだ住戸は、「前回の年度」が入っているか「巡の最後に回す」の印があるため、先頭になっていません。");
+    if (carry && lo > 0) {
+      var prevY = startYear - 1, contN = 0;
+      order.forEach(function (idx) { if (parseYear(units[idx].last) === prevY) contN++; });
+      if (contN < lo) notes.push("「前の期から続く役員がいる」を選んでいます。続いている役員（" + lo + " 人）の住戸には、「前回の年度」に " + prevY + " を入れてください。いま " + prevY + " が入っている住戸は " + contN + " 戸です。入れないと、続いている住戸が新しい役員として出ることがあります。");
+    }
+    // 同じ住戸が続けて当たっていないか（「次の期に回す」と端数が重なったとき・戸数が少ないとき）
+    var spans = {}, backL = [];
+    elections.forEach(function (el) {
+      el.seats.forEach(function (sx) {
+        if (sx.from > lastYear) return;
+        if (!spans[sx.u]) spans[sx.u] = [];
+        spans[sx.u].push([sx.from, sx.to]);
+      });
+    });
+    Object.keys(spans).forEach(function (key) {
+      var a = spans[key].slice().sort(function (x, y2) { return x[0] - y2[0]; });
+      for (var q = 1; q < a.length; q++) {
+        if (a[q][0] <= a[q - 1][1] + 1) { backL.push(units[key].label.trim() + "（" + a[q - 1][1] + "年度→" + a[q][0] + "年度）"); break; }
+      }
+    });
+    if (backL.length) notes.push("続けて当たる住戸があります: " + backL.slice(0, 5).join("・") + (backL.length > 5 ? " ほか" : "") + "。戸数に対して役員が多いとき、または「次の期に回す」と端数の足し込みが重なったときに起きます。印の扱いか役員の人数を見直してください。");
+
+    return {
+      order: order, all: ord.all, excluded: ord.excluded, n: n, k: k, kEff: kEff, T: T, half: half, carry: carry,
+      startYear: startYear, lastYear: lastYear, interval: interval, elections: elections,
+      yearRows: yearRows, unitRows: unitRows, cycleYears: cycleYears,
+      firstRoundElectionYear: firstRoundElectionYear, firstRoundEndYear: firstRoundEndYear,
+      summary: summary, notes: notes, groupCount: ord.groupCount
+    };
+  }
+
+  // ---- 表を文字にする（CSV・コピー用） ----
+  function unitText(u, showNames) {
+    var t = str(u.label).trim();
+    if (showNames && str(u.name).trim() !== "") t += " " + u.name.trim();
+    return t;
+  }
+  function memberText(m, units, showNames) {
+    var t = unitText(units[m.seat.u], showNames);
+    if (m.status === "cont") t += "（2年目）";
+    if (m.seat.oneYear) t += "（任期1年）";
+    if (m.seat.wrap) t += "※";
+    if (m.seat.deferred) t += "▲";
+    return t;
+  }
+  function yearMatrix(res, units, showNames) {
+    var width = 1, rows = [], i;
+    res.yearRows.forEach(function (r) { if (r.members.length > width) width = r.members.length; });
+    var head = ["年度", "巡"];
+    for (i = 1; i <= width; i++) head.push("役員" + i);
+    head.push("備考");
+    rows.push(head);
+    res.yearRows.forEach(function (r) {
+      var row = [r.year + "年度", r.rounds];
+      for (i = 0; i < width; i++) row.push(r.members[i] ? memberText(r.members[i], units, showNames) : "");
+      row.push(r.notes.join(" "));
+      rows.push(row);
+    });
+    return rows;
+  }
+  function unitMatrix(res, showNames) {
+    var head = ["順番", "部屋番号"], rows = [];
+    if (showNames) head.push("氏名");
+    head.push("階・ブロック", "印", "扱い", "前回の年度", "次に当たる年度", "その次");
+    rows.push(head);
+    res.unitRows.forEach(function (r) {
+      var row = [r.excluded ? "" : String(r.pos), r.label];
+      if (showNames) row.push(r.name);
+      row.push(r.group, r.mark, r.handle, r.last === null ? "" : String(r.last),
+        r.excluded ? "当てない" : (r.turns[0] ? seatText(r.turns[0]) : ""),
+        r.turns[1] ? seatText(r.turns[1]) : "");
+      rows.push(row);
+    });
+    return rows;
+  }
+  // 表計算ソフトで式として動かないようにする（先頭が = + - @ のセルに ' を付ける）
+  function safeCell(v) {
+    var s = str(v).replace(/[\t\r\n]+/g, " ");
+    if (/^\s*[=+\-@＝＋－＠]/.test(s)) s = "'" + s;
+    return s;
+  }
+  function csvCell(v) {
+    var s = safeCell(v);
+    return /[",]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function toCsv(matrix) {   // UTF-8 の BOM つき・改行は CRLF
+    return "\uFEFF" + matrix.map(function (row) { return row.map(csvCell).join(","); }).join("\r\n") + "\r\n";
+  }
+  function toTsv(matrix) {
+    return matrix.map(function (row) { return row.map(safeCell).join("\t"); }).join("\n") + "\n";
+  }
+  function formatDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str(iso));
+    if (!m) return "";
+    return parseInt(m[1], 10) + "年" + parseInt(m[2], 10) + "月" + parseInt(m[3], 10) + "日";
+  }
+  // </CORE>
+
+  // ===================================================================
+  // 画面
+  // ===================================================================
+  var LS_KEY = "mame_rinban_v1";   // 保存先（この端末の localStorage だけ）
+  var PAGE = 50;                   // 住戸の一覧を1度に表示する行数
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function todayIso() {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function thisYear() { var y = new Date().getFullYear(); return (y >= 1900 && y <= 2200) ? y : 2027; }
+
+  var state = defaultState(thisYear());
+  var page = 0;
+  var current = null;
+
+  // ---- 保存・復元 ----
+  var saveTimer = null, dirty = false;
+  function flushSave() {
+    clearTimeout(saveTimer); saveTimer = null;
+    if (!dirty) return;
+    dirty = false;
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function save() {
+    dirty = true;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(flushSave, 300);
+  }
+  function restore() {
+    var raw = null, d = null, st = null;
+    try { raw = localStorage.getItem(LS_KEY); } catch (e) { raw = null; }
+    if (raw) { try { d = JSON.parse(raw); } catch (e) { d = null; } }
+    try { st = sanitizeState(d, thisYear()); } catch (e) { st = null; }
+    // はじめて開いたとき（保存データなし・読めないデータ）は見本を入れておく
+    state = st || sampleState(thisYear());
+  }
+
+  // ---- 結果の表 ----
+  function yearTableEl(res) {
+    var t = el("table", "out t-year"), thead = el("thead"), tr = el("tr"), tb = el("tbody");
+    [["年度", "nw"], ["巡", "nw"], ["役員になる住戸", ""], ["備考", ""]].forEach(function (h) { var th = el("th", h[1], h[0]); th.scope = "col"; tr.appendChild(th); });
+    thead.appendChild(tr); t.appendChild(thead);
+    res.yearRows.forEach(function (r) {
+      var row = el("tr");
+      row.appendChild(el("td", "nw", r.year + "年度"));
+      row.appendChild(el("td", "nw", r.rounds));
+      var td = el("td");
+      if (!r.members.length) td.textContent = "（なし）";
+      r.members.forEach(function (m) {
+        td.appendChild(el("span", "chip" + (m.status === "cont" ? " cont" : ""), memberText(m, state.units, state.showNames)));
+        td.appendChild(document.createTextNode(" "));
+      });
+      row.appendChild(td);
+      row.appendChild(el("td", "note", r.notes.join(" ")));
+      tb.appendChild(row);
+    });
+    t.appendChild(tb);
+    return t;
+  }
+  function unitTableEl(res) {
+    var m = unitMatrix(res, state.showNames);
+    var t = el("table", "out t-unit"), thead = el("thead"), tr = el("tr"), tb = el("tbody");
+    m[0].forEach(function (h) { var th = el("th", "nw", h); th.scope = "col"; tr.appendChild(th); });
+    thead.appendChild(tr); t.appendChild(thead);
+    for (var i = 1; i < m.length; i++) {
+      var row = el("tr");
+      for (var j = 0; j < m[i].length; j++) row.appendChild(el("td", (j === 0 || j >= m[i].length - 2) ? "nw" : "", m[i][j]));
+      tb.appendChild(row);
+    }
+    t.appendChild(tb);
+    return t;
+  }
+  function renderPrint(res) {
+    var pr = $("print-root"); pr.textContent = "";
+    if (state.org.trim() !== "") pr.appendChild(el("p", "p-org", state.org.trim()));
+    pr.appendChild(el("p", "p-title", "役員 輪番表"));
+    var meta = "作成日: " + formatDate(state.date || todayIso());
+    if (res.summary.length > 1) meta += "　／　" + res.summary.slice(0, 3).join("　／　");
+    pr.appendChild(el("p", "p-meta", meta));
+    var what = state.printWhat;
+    if (what !== "unit") {
+      pr.appendChild(el("h2", "", "年度ごとの表（" + res.startYear + "〜" + res.lastYear + "年度）"));
+      pr.appendChild(yearTableEl(res));
+    }
+    if (what !== "year") {
+      pr.appendChild(el("h2", what === "both" ? "p-break" : "", "住戸ごとの表"));
+      pr.appendChild(unitTableEl(res));
+    }
+    pr.appendChild(el("p", "p-note", "※ ＝ 端数のため、次の巡の先頭から足した住戸　▲ ＝ 前の期から回した住戸。この表は、公平に順番を回すための1つのやり方で作った案です。輪番の決め方は、管理規約や総会の決議に従ってください。（役員の輪番表メーカー／まめどうぐ製作所）"));
+  }
+  var renderTimer = null;
+  function renderNow() {
+    clearTimeout(renderTimer); renderTimer = null;
+    var res = compute(state);
+    current = res;
+    var sm = $("summary"), nt = $("notes");
+    sm.textContent = ""; nt.textContent = "";
+    res.summary.forEach(function (s) { sm.appendChild(el("li", "", s)); });
+    res.notes.forEach(function (s) { nt.appendChild(el("li", "", s)); });
+    var box = $("tbl-wrap"); box.textContent = "";
+    box.appendChild(state.tab === "unit" ? unitTableEl(res) : yearTableEl(res));
+    renderPrint(res);
+  }
+  function scheduleRender() {
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(renderNow, 120);
+  }
+  function changed() { save(); scheduleRender(); }
+  function edited() {
+    if (state.sample) { state.sample = false; $("sample-note").hidden = true; }
+    changed();
+  }
+
+  // ---- 住戸の一覧 ----
+  function mkInput(val, ph, max, label) {
+    var e = document.createElement("input");
+    e.type = "text"; e.className = "in"; e.value = val || ""; e.placeholder = ph; e.maxLength = max;
+    e.setAttribute("aria-label", label);
+    return e;
+  }
+  function mkSelect(list, val, label) {
+    var s = document.createElement("select");
+    s.className = "in"; s.setAttribute("aria-label", label);
+    list.forEach(function (it) { var o = document.createElement("option"); o.value = it[0]; o.textContent = it[1]; s.appendChild(o); });
+    s.value = val;
+    return s;
+  }
+  function rowEl(u, idx) {
+    var n = idx + 1;
+    var row = el("div", "unit-row"), r1 = el("div", "u1"), r2 = el("div", "u2");
+    r1.appendChild(el("span", "no", String(n)));
+    var lb = mkInput(u.label, "部屋番号", 40, n + " 行目の部屋番号（または班・世帯の名前）");
+    lb.addEventListener("input", function () { u.label = lb.value; edited(); });
+    lb.addEventListener("change", refreshStartSelect);
+    r1.appendChild(lb);
+    var nm = mkInput(u.name, "氏名（任意）", 40, n + " 行目の氏名（任意）");
+    nm.addEventListener("input", function () { u.name = nm.value; edited(); });
+    nm.addEventListener("change", refreshStartSelect);
+    r1.appendChild(nm);
+    var del = el("button", "del", "✕");
+    del.type = "button"; del.title = n + " 行目を削除"; del.setAttribute("aria-label", n + " 行目を削除");
+    del.addEventListener("click", function () { deleteUnit(idx); });
+    r1.appendChild(del);
+
+    var gp = mkInput(u.group, "階・ブロック", 20, n + " 行目の階・ブロック");
+    gp.addEventListener("input", function () { u.group = gp.value; edited(); });
+    r2.appendChild(gp);
+    var ls = mkInput(u.last, "前回の年度", 8, n + " 行目の、前回役員をした年度（西暦）");
+    ls.setAttribute("inputmode", "numeric");
+    ls.addEventListener("input", function () { u.last = ls.value; edited(); });
+    r2.appendChild(ls);
+    var mk = mkSelect(MARKS, u.mark, n + " 行目の印");
+    var hd = mkSelect(HANDLES, u.handle, n + " 行目の印の扱い");
+    hd.disabled = (u.mark === "");
+    mk.addEventListener("change", function () {
+      var v = labelOf(MARKS, mk.value) ? mk.value : "";
+      if (u.mark === "" && v !== "" && has(DEFAULT_HANDLE, v)) { u.handle = DEFAULT_HANDLE[v]; hd.value = u.handle; }
+      u.mark = v;
+      hd.disabled = (u.mark === "");
+      edited();
+    });
+    hd.addEventListener("change", function () { if (labelOf(HANDLES, hd.value)) u.handle = hd.value; edited(); });
+    r2.appendChild(mk); r2.appendChild(hd);
+    row.appendChild(r1); row.appendChild(r2);
+    return row;
+  }
+  function renderRows(focusLast) {
+    var box = $("rows"); box.textContent = "";
+    var total = state.units.length;
+    var pages = Math.max(1, Math.ceil(total / PAGE));
+    if (page >= pages) page = pages - 1;
+    if (page < 0) page = 0;
+    var from = page * PAGE, to = Math.min(total, from + PAGE);
+    for (var i = from; i < to; i++) box.appendChild(rowEl(state.units[i], i));
+    $("rows-count").textContent = total + " / " + MAX_UNITS + " 戸";
+    $("pager").hidden = (pages <= 1);
+    $("page-info").textContent = total ? ((from + 1) + "〜" + to + " 戸目（全 " + total + " 戸）") : "";
+    $("btn-prev").disabled = (page <= 0);
+    $("btn-next").disabled = (page >= pages - 1);
+    $("btn-add").disabled = (total >= MAX_UNITS);
+    $("sample-note").hidden = !state.sample;
+    refreshStartSelect();
+    if (focusLast && box.lastChild) {
+      var target = box.lastChild.querySelector("input");
+      if (target) { try { target.focus(); } catch (e) {} }
+    }
+  }
+  function refreshStartSelect() {
+    var s = $("sel-startunit"); s.textContent = "";
+    var o = document.createElement("option"); o.value = "0"; o.textContent = "一覧の先頭から"; s.appendChild(o);
+    var found = false;
+    state.units.forEach(function (u) {
+      if (u.label.trim() === "") return;
+      var op = document.createElement("option");
+      op.value = String(u.id); op.textContent = unitText(u, true);
+      s.appendChild(op);
+      if (u.id === state.startId) found = true;
+    });
+    if (!found) state.startId = 0;
+    s.value = String(state.startId);
+  }
+  function addUnit() {
+    if (state.units.length >= MAX_UNITS) return;
+    var u = newUnit(); u.id = state.nextId++;
+    state.units.push(u);
+    page = Math.floor((state.units.length - 1) / PAGE);
+    renderRows(true);
+    edited();
+  }
+  function deleteUnit(idx) {
+    state.units.splice(idx, 1);
+    renderRows(false);
+    edited();
+  }
+  function setUnits(list, append) {
+    var room = MAX_UNITS - (append ? state.units.length : 0);
+    var add = list.slice(0, Math.max(0, room));
+    add.forEach(function (u) { u.id = 0; });
+    state.units = append ? state.units.concat(add) : add;
+    assignIds(state);
+    if (!append) { state.startId = 0; page = 0; }
+    state.sample = false;
+    renderRows(false);
+    changed();
+    return { added: add.length, over: list.length - add.length };
+  }
+  function okToReplace() {
+    var n = 0;
+    state.units.forEach(function (u) { if (u.label.trim() !== "") n++; });
+    if (state.sample || n === 0) return true;
+    return confirm("いまの一覧（" + n + " 戸）を消して、作り直します。よろしいですか？");
+  }
+  function doPaste(append) {
+    var msg = $("paste-msg");
+    var r = parsePaste($("paste-text").value, MAX_UNITS);
+    if (!r.units.length) { msg.textContent = "読み取れる行がありませんでした。1行に1戸で入れてください。"; return; }
+    if (!append && !okToReplace()) return;
+    if (append && state.sample) state.units = [];
+    var res = setUnits(r.units, append);
+    var text = res.added + " 戸を" + (append ? "足しました。" : "入れました。");
+    if (r.header) text += "（1行目は見出しとして除きました）";
+    if (r.truncated || res.over > 0) text += "（上限 " + MAX_UNITS + " 戸を超えた分は入れていません）";
+    msg.textContent = text;
+  }
+  function doSeq(append) {
+    var msg = $("seq-msg");
+    var r = buildSequence(state.seq, MAX_UNITS);
+    if (!r.units.length) { msg.textContent = "作れる部屋番号がありません。階と号室の範囲を確かめてください。"; return; }
+    if (!append && !okToReplace()) return;
+    if (append && state.sample) state.units = [];
+    var res = setUnits(r.units, append);
+    var text = res.added + " 戸を" + (append ? "足しました。" : "作りました。");
+    if (r.truncated || res.over > 0) text += "（上限 " + MAX_UNITS + " 戸を超えた分は入れていません）";
+    msg.textContent = text;
+  }
+  function sortUnits() {
+    var deco = state.units.map(function (u, i) { return { u: u, i: i }; });
+    deco.sort(function (a, b) { var d = naturalCompare(a.u.label, b.u.label); return d !== 0 ? d : a.i - b.i; });
+    state.units = deco.map(function (d) { return d.u; });
+    page = 0;
+    renderRows(false);
+    $("rows-msg").textContent = "部屋番号の順に並べ替えました。";
+    edited();
+  }
+  function emptyUnits() {
+    if (!state.units.length) return;
+    if (!state.sample && !confirm("住戸の一覧を空にします。よろしいですか？（設定は残ります）")) return;
+    state.units = []; state.startId = 0; page = 0; state.sample = false;
+    renderRows(false);
+    $("rows-msg").textContent = "一覧を空にしました。";
+    changed();
+  }
+
+  // ---- 連番の入力欄 ----
+  function renderSeq() {
+    var q = state.seq;
+    $("seq-f1").value = String(q.f1); $("seq-f2").value = String(q.f2);
+    $("seq-r1").value = String(q.r1); $("seq-r2").value = String(q.r2);
+    $("seq-per").checked = !!q.per;
+    $("seq-skip").value = q.skip; $("seq-prefix").value = q.prefix;
+    renderSeqCounts();
+  }
+  function renderSeqCounts() {
+    var q = state.seq, g = seqRange(q), box = $("seq-counts");
+    box.textContent = "";
+    if (q.per) {
+      for (var f = g.f1; f <= g.f2; f++) {
+        (function (f) {
+          var lab = el("label", "", f + "階 ");
+          var inp = document.createElement("input");
+          inp.type = "number"; inp.className = "in"; inp.min = "0"; inp.max = "99"; inp.step = "1";
+          inp.setAttribute("inputmode", "numeric"); inp.setAttribute("aria-label", f + "階の戸数");
+          inp.value = String(has(q.counts, String(f)) ? q.counts[String(f)] : (g.r2 - g.r1 + 1));
+          inp.addEventListener("input", function () { q.counts[String(f)] = clampInt(inp.value, 0, 99, 0); seqChanged(); });
+          lab.appendChild(inp); lab.appendChild(document.createTextNode("戸"));
+          box.appendChild(lab);
+        })(f);
+      }
+    }
+    seqPreview();
+  }
+  function seqPreview() {
+    var r = buildSequence(state.seq, MAX_UNITS), u = r.units;
+    var text = "作られる部屋番号: ";
+    if (!u.length) text += "なし";
+    else if (u.length <= 4) text += u.map(function (x) { return x.label; }).join("、") + "（" + u.length + " 戸）";
+    else text += u[0].label + "、" + u[1].label + " … " + u[u.length - 1].label + "（" + u.length + " 戸）";
+    if (r.truncated) text += " ※ 上限 " + MAX_UNITS + " 戸まで";
+    $("seq-preview").textContent = text;
+  }
+  function seqChanged() { seqPreview(); save(); }
+  function bindSeqNum(id, key) {
+    var e = $(id);
+    e.addEventListener("input", function () {
+      var n = parseInt(toHalf(e.value), 10);
+      if (!isNaN(n) && n >= 1 && n <= 99) { state.seq[key] = n; renderSeqCounts(); save(); }
+    });
+    e.addEventListener("change", function () { e.value = String(state.seq[key]); });
+  }
+
+  // ---- 設定 ----
+  function setSeg(id, val) {
+    Array.prototype.forEach.call($(id).children, function (b) {
+      var on = b.getAttribute("data-v") === String(val);
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function renderControls() {
+    $("set-start").value = String(state.startYear);
+    $("set-officers").value = String(state.officers);
+    $("set-years").value = String(state.years);
+    $("set-org").value = state.org;
+    $("set-date").value = state.date;
+    $("chk-names").checked = !!state.showNames;
+    $("sel-print").value = state.printWhat;
+    $("chk-half").checked = !!state.half;
+    $("sel-halfstart").value = state.halfStart;
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function (rd) { rd.checked = (rd.value === state.mode); });
+    setSeg("seg-term", state.term);
+    setSeg("seg-tab", state.tab);
+    updateHalfBox();
+  }
+  function updateHalfBox() {
+    var can = (state.term === 2);
+    $("chk-half").disabled = !can;
+    $("sel-halfstart").disabled = !(can && state.half);
+  }
+  function bindNum(id, key, lo, hi) {
+    var e = $(id);
+    e.addEventListener("input", function () {
+      var s = toHalf(e.value).trim();
+      if (!/^\d+$/.test(s)) return;
+      var n = parseInt(s, 10);
+      if (n >= lo && n <= hi) { state[key] = n; changed(); }
+    });
+    e.addEventListener("change", function () { e.value = String(state[key]); });
+  }
+
+  // ---- 出力 ----
+  function fileStamp() {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes());
+  }
+  function currentMatrix() {
+    return state.tab === "unit" ? unitMatrix(current, state.showNames) : yearMatrix(current, state.units, state.showNames);
+  }
+  function tabName() { return state.tab === "unit" ? "住戸ごとの表" : "年度ごとの表"; }
+  function hasTable() { return !!(current && current.all.length); }
+  function doPrint() {
+    renderNow();
+    if (!hasTable()) { $("out-msg").textContent = "住戸がまだありません。先に住戸の一覧を入れてください。"; return; }
+    $("out-msg").textContent = "";
+    window.print();
+  }
+  function doCsv() {
+    renderNow();
+    var out = $("out-msg");
+    if (!hasTable()) { out.textContent = "住戸がまだありません。先に住戸の一覧を入れてください。"; return; }
+    var name = "rinban_" + (state.tab === "unit" ? "juko" : "nendo") + "_" + fileStamp() + ".csv";
+    try {
+      var blob = new Blob([toCsv(currentMatrix())], { type: "text/csv;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      out.textContent = tabName() + "を CSV で保存しました（" + name + "）。";
+    } catch (e) {
+      out.textContent = "このブラウザでは CSV を保存できませんでした。「表をコピー」をお使いください。";
+    }
+  }
+  function doCopy() {
+    renderNow();
+    var out = $("out-msg");
+    if (!hasTable()) { out.textContent = "住戸がまだありません。先に住戸の一覧を入れてください。"; return; }
+    var text = toTsv(currentMatrix());
+    function done(ok) {
+      out.textContent = ok ? (tabName() + "をコピーしました。表計算ソフトやメールに貼り付けられます。") : "このブラウザではコピーできませんでした。「CSVで保存」をお使いください。";
+    }
+    function fallback() {
+      var ok = false;
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.top = "-1000px";
+        document.body.appendChild(ta); ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      done(ok);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+        return;
+      }
+    } catch (e) {}
+    fallback();
+  }
+  function clearAll() {
+    if (!confirm("入力内容と保存データをすべて消去します。よろしいですか？")) return;
+    clearTimeout(saveTimer); saveTimer = null; dirty = false;
+    try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    state = defaultState(thisYear());
+    page = 0;
+    $("paste-text").value = "";
+    ["paste-msg", "seq-msg", "rows-msg"].forEach(function (id) { $(id).textContent = ""; });
+    renderRows(false); renderSeq(); renderControls(); renderNow();
+    $("out-msg").textContent = "入力内容と、この端末に保存したデータを消去しました。";
+  }
+
+  // ---- 起動 ----
+  function init() {
+    restore();
+    renderRows(false); renderSeq(); renderControls(); renderNow();
+
+    $("btn-clear").addEventListener("click", clearAll);
+    $("btn-print").addEventListener("click", doPrint);
+    $("btn-csv").addEventListener("click", doCsv);
+    $("btn-copy").addEventListener("click", doCopy);
+    $("btn-add").addEventListener("click", addUnit);
+    $("btn-sort").addEventListener("click", sortUnits);
+    $("btn-empty").addEventListener("click", emptyUnits);
+    $("btn-prev").addEventListener("click", function () { page--; renderRows(false); });
+    $("btn-next").addEventListener("click", function () { page++; renderRows(false); });
+    $("btn-paste-replace").addEventListener("click", function () { doPaste(false); });
+    $("btn-paste-append").addEventListener("click", function () { doPaste(true); });
+    $("btn-seq-replace").addEventListener("click", function () { doSeq(false); });
+    $("btn-seq-append").addEventListener("click", function () { doSeq(true); });
+    $("btn-open").addEventListener("click", function () {
+      var on = $("col-result").classList.toggle("open");
+      this.textContent = on ? "表をたたむ" : "表を全部ひらく";
+      this.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+
+    bindSeqNum("seq-f1", "f1"); bindSeqNum("seq-f2", "f2"); bindSeqNum("seq-r1", "r1"); bindSeqNum("seq-r2", "r2");
+    $("seq-per").addEventListener("change", function () { state.seq.per = this.checked; renderSeqCounts(); save(); });
+    $("seq-skip").addEventListener("input", function () { state.seq.skip = this.value; seqChanged(); });
+    $("seq-prefix").addEventListener("input", function () { state.seq.prefix = this.value; seqChanged(); });
+
+    bindNum("set-start", "startYear", 1900, 2200);
+    bindNum("set-officers", "officers", 1, MAX_OFFICERS);
+    bindNum("set-years", "years", 1, MAX_YEARS);
+    $("seg-term").addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("button[data-v]") : null;
+      if (!b) return;
+      state.term = b.getAttribute("data-v") === "2" ? 2 : 1;
+      setSeg("seg-term", state.term); updateHalfBox(); changed();
+    });
+    $("seg-tab").addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("button[data-v]") : null;
+      if (!b) return;
+      state.tab = b.getAttribute("data-v") === "unit" ? "unit" : "year";
+      setSeg("seg-tab", state.tab); save(); renderNow();
+    });
+    $("chk-half").addEventListener("change", function () { state.half = this.checked; updateHalfBox(); changed(); });
+    $("sel-halfstart").addEventListener("change", function () { state.halfStart = this.value === "carry" ? "carry" : "first1"; changed(); });
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function (rd) {
+      rd.addEventListener("change", function () {
+        if (rd.checked && (rd.value === "list" || rd.value === "scatter" || rd.value === "block")) { state.mode = rd.value; changed(); }
+      });
+    });
+    $("sel-startunit").addEventListener("change", function () { state.startId = clampInt(this.value, 0, 1e9, 0); changed(); });
+    $("set-org").addEventListener("input", function () { state.org = this.value; changed(); });
+    $("set-date").addEventListener("change", function () { state.date = /^\d{4}-\d{2}-\d{2}$/.test(this.value) ? this.value : ""; changed(); });
+    $("chk-names").addEventListener("change", function () { state.showNames = this.checked; changed(); });
+    $("sel-print").addEventListener("change", function () { state.printWhat = (this.value === "year" || this.value === "unit") ? this.value : "both"; changed(); });
+
+    // ブラウザの印刷メニュー（Ctrl+P など）から刷るときも最新の内容にする
+    window.addEventListener("beforeprint", renderNow);
+    // ページを離れるときに、保存待ちの内容を書き込む
+    window.addEventListener("pagehide", flushSave);
+
+    // 検品用に中身を公開（見るだけ。外部へは何も送らない）
+    window.__mameRinban = {
+      getState: function () { return state; },
+      getResult: function () { return current; },
+      compute: compute, buildOrder: buildOrder, parsePaste: parsePaste, buildSequence: buildSequence,
+      sanitizeState: sanitizeState, sampleState: sampleState, yearMatrix: yearMatrix, unitMatrix: unitMatrix,
+      toCsv: toCsv, toTsv: toTsv, naturalCompare: naturalCompare, LS_KEY: LS_KEY
+    };
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
