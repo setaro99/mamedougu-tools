@@ -183,7 +183,7 @@
   .item-row .r1 { display:grid; grid-template-columns: minmax(0,1fr) 110px; gap:8px; }
   .item-row .r2 { display:grid; grid-template-columns: 130px minmax(0,1fr); gap:8px; }
   .item-row .r3 { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-  .item-row .r3 .spacer { flex:1; }
+  .item-row .ops { display:flex; gap:6px; align-items:center; margin-left:auto; }
   .item-row input { font:inherit; font-size:14px; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:7px 9px; width:100%; }
   .item-row select { font:inherit; font-size:13px; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:6px 8px; background:#fff; width:auto; }
   .item-row .thumb { width:40px; height:40px; object-fit:contain; border:1px solid var(--line); border-radius:4px; background:#fff; }
@@ -194,7 +194,9 @@
   .item-row .pick input { position:absolute; left:0; top:0; width:1px; height:1px; opacity:0; padding:0; border:0; }
   .item-row .pick:focus-within { outline:2px solid var(--accent); }
   .item-row .mini { font-size:13px; padding:6px 10px; }
-  .item-row .del { background:none; border:none; color:var(--accent); font-size:16px; cursor:pointer; padding:4px 8px; }
+  .item-row .mv { min-width:48px; min-height:44px; padding:6px 10px; white-space:nowrap; }
+  .item-row .mv:disabled { opacity:.35; cursor:default; }
+  .item-row .del { background:none; border:none; color:var(--accent); font-size:16px; cursor:pointer; padding:4px 8px; min-width:44px; min-height:44px; margin-left:10px; }
   .cap { font-size:11px; color:var(--muted); }
   .note-box { font-size:12px; color:var(--accent); background:#fbf0e3; border:1px solid #efd9bf; border-radius:6px; padding:8px 10px; line-height:1.6; }
 
@@ -219,45 +221,8 @@
   .tpl { border:1px solid var(--line); border-radius:8px; padding:8px 12px; cursor:pointer; background:#fff; font-size:13px; }
   .tpl.on { border-color:var(--accent); background:#fbf0e3; color:var(--accent); font-weight:600; }
 
-  /* ---- 印刷用のお品書きシート（画面では隠し、印刷のときだけ出す） ---- */
-  .print-only { display:none; }
-  .sheet {
-    background:#fff; color:#000; width: 480px; min-height: 672px; padding: 34px 30px; position:relative;
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
-  }
-  .sheet.landscape { width: 672px; min-height: 480px; }
-  .sheet .s-frame { position:absolute; top:14px; right:14px; bottom:14px; left:14px; border:2px solid var(--sheet-accent,#b5651d); border-radius:6px; pointer-events:none; }
-  .sheet.tpl-plain .s-frame { display:none; }
-  .s-inner { position:relative; }
-  .s-heading { text-align:center; font-size:30px; font-weight:800; letter-spacing:4px; color:var(--sheet-accent,#b5651d); margin:6px 0 2px; }
-  .s-circle { text-align:center; font-size:17px; font-weight:700; margin:2px 0; }
-  .s-meta { text-align:center; font-size:12px; color:#555; margin-bottom:6px; line-height:1.7; }
-  .s-div { border:none; border-top:1.5px solid var(--sheet-accent,#b5651d); margin:8px 0 12px; }
-  .s-items { display:grid; grid-template-columns:minmax(0,1fr); gap:10px 24px; }
-  .s-items.c2 { grid-template-columns:repeat(2, minmax(0,1fr)); }
-  .s-items.c3 { grid-template-columns:repeat(3, minmax(0,1fr)); }
-  .s-item { display:flex; gap:10px; align-items:center; break-inside:avoid; page-break-inside:avoid; }
-  .s-thumb { width:56px; height:56px; object-fit:contain; flex:none; }
-  .s-body { flex:1; min-width:0; display:grid; gap:2px; }
-  .sheet.tpl-lined .s-item { border-bottom:1px dashed #bbb; padding-bottom:8px; }
-  .sheet.tpl-card .s-item { background:#00000008; border-radius:6px; padding:8px 10px; }
-  .s-item .row { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
-  .s-item .nm { font-size:16px; font-weight:600; word-break:break-word; }
-  .s-item .pr { font-size:16px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .s-item .sub { display:flex; gap:6px; align-items:center; font-size:11.5px; color:#666; }
-  .s-item .sub .kind { color:var(--sheet-accent,#b5651d); font-weight:600; white-space:nowrap; }
-  .s-item .sub .tip { flex:1; min-width:0; }
-  .s-badge { font-size:10.5px; font-weight:700; border-radius:3px; padding:0 6px; white-space:nowrap; line-height:1.6; }
-  .s-badge.sold { background:#b3261e; color:#fff; border:1px solid #b3261e; }
-  .s-badge.few { background:#fff; color:#b3261e; border:1px solid #b3261e; }
-  .s-item.sold .nm, .s-item.sold .pr, .s-item.sold .s-thumb, .s-item.sold .kind, .s-item.sold .tip { opacity:.5; }
-  .s-item.sold .pr { text-decoration:line-through; }
-  .s-footer { margin-top:16px; text-align:center; }
-  .s-footer .msg { font-size:13px; }
-  .s-footer .note { font-size:11px; color:#666; margin-top:3px; }
-  .s-contact { text-align:center; font-size:11px; color:#666; margin-top:4px; }
-  .s-credit { position:absolute; right:30px; bottom:19px; font-size:9px; opacity:.55; }
-  .s-empty { text-align:center; color:#aaa; padding:30px 0; font-size:13px; }
+  /* ---- 印刷用の画像を置く箱（画面では隠し、印刷のときだけ出す） ---- */
+  #print-box { display:none; }
 
   /* ---- 使い方 ---- */
   .howto { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px 24px; max-width:820px; line-height:1.85; }
@@ -294,21 +259,20 @@
     .fields input[type=text], .fields select, .item-row input[type=text], .item-row select { font-size: 16px; }
   }
 
-  /* ---- 印刷 ---- */
+  /* ---- 印刷: プレビューと同じ描き方の A4 の絵を1枚だけ、紙いっぱいに出す ---- */
   @media print {
-    body { background:#fff; }
-    header.app, .tabs, .no-print, .disclaimer, .mdw-foot { display:none !important; }
-    .container { padding:0; max-width:none; }
-    .tab-panel { display:none !important; }
-    #tab-make { display:block !important; }
-    .wrap { display:block; }
-    .out-col { position:static; max-height:none; overflow:visible; }
-    .print-only { display:block !important; }
-    .sheet { width:auto; min-height:0; margin:0 auto; }
-    .sheet.landscape { width:auto; min-height:0; }
+    /* 紙1枚ぶんより少しだけ低くして、白紙の2ページ目が出ないようにする */
+    html { height:99%; }
+    body { height:100%; }
+    html, body { margin:0 !important; padding:0 !important; background:#fff !important; }
+    body > * { display:none !important; }
+    body > #print-box { display:block !important; width:100%; height:100%; margin:0; padding:0; overflow:hidden; page-break-inside:avoid; break-inside:avoid; }
+    /* 紙の向きが絵と合わないときも、縦横の比を保ったまま縮めて1枚に収める */
+    #print-box > * { display:block; margin:0 auto; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
+    #print-box > img:not([src]) { display:none; }
   }
 </style>
-<style id="page-style">@page { size: A4 portrait; margin: 12mm; }</style>
+<style id="page-style">@page { size: A4 portrait; margin: 6mm; }</style>
 </head>
 <body>
 <header class="app">
@@ -328,9 +292,9 @@
 
   <!-- ============ お品書き作成 ============ -->
   <section class="tab-panel active" id="tab-make">
-    <a class="jump no-print" href="#panel-out">▼ プレビューと保存へ</a>
+    <a class="jump" href="#panel-out">▼ プレビューと保存へ</a>
     <div class="wrap">
-      <div class="panel no-print" id="panel-input">
+      <div class="panel" id="panel-input">
         <div class="ph">サークル・イベント情報</div>
         <div class="fields">
           <label class="f">サークル名 / 名前
@@ -375,7 +339,7 @@
       </div>
 
       <div class="out-col">
-        <div class="panel no-print" id="panel-out">
+        <div class="panel" id="panel-out">
           <div class="ph">プレビューと保存</div>
           <div class="fields">
             <label class="f">出力サイズ
@@ -397,12 +361,6 @@
               <canvas id="preview-canvas" width="1240" height="1754" role="img" aria-label="お品書きのプレビュー"></canvas>
             </div>
             <span class="hint" id="out-hint">このプレビューが、そのまま画像として保存されます。</span>
-          </div>
-        </div>
-        <div class="print-only">
-          <div class="sheet" id="sheet">
-            <div class="s-frame"></div>
-            <div class="s-inner" id="sheet-inner"></div>
           </div>
         </div>
       </div>
@@ -443,7 +401,7 @@
     <div class="howto">
       <h2>使い方（3ステップ）</h2>
       <ol>
-        <li><b>「お品書き作成」タブ</b>で、サークル名・イベント名・スペース番号を入れ、「＋ 品目を追加」で頒布品を並べます（12点まで）。品ごとに、表紙などの画像を1枚と、在庫の印（残りわずか／完売）を付けられます。</li>
+        <li><b>「お品書き作成」タブ</b>で、サークル名・イベント名・スペース番号を入れ、「＋ 品目を追加」で頒布品を並べます（12点まで）。品ごとに、表紙などの画像を1枚と、在庫の印（残りわずか／完売）を付けられます。並び順は、品ごとの「上へ」「下へ」で入れ替えられます。</li>
         <li>プレビューの上の<b>「出力サイズ」</b>で、X（横長 16:9）・X・Instagram（縦 4:5）・縦長（9:16）・A4縦・A4横から選びます。配色と見出しの文言は「デザイン」タブで変えられます。</li>
         <li><b>「PNG画像で保存」</b>で画像として保存します。<b>「印刷 / PDF保存」</b>を押すと、ブラウザの印刷画面から A4 で印刷・PDF 保存ができます。</li>
       </ol>
@@ -453,7 +411,7 @@
         <li>品数が多いときは自動で2列または3列に並べ、文字の大きさを調整して1枚に収めます。長い品名は自動で折り返します。</li>
         <li>合計金額の計算や会計の機能はありません。価格は入力した内容をそのまま表示します（数字だけのときは「¥」と桁区切りを付けます）。</li>
         <li>フォントはお使いの端末の標準フォントを使います。端末によって文字の形が少し変わります。</li>
-        <li>印刷は A4 で出ます。出力サイズが「X（横長）」か「A4横」のときは横向き、それ以外は縦向きです。印刷は一覧の形で出るので、画像のプレビューとは文字の大きさが違います。向きが変わらないときは、印刷画面で用紙の向きを選んでください。画像と同じ見た目で刷りたいときは、「A4縦」か「A4横」の PNG 画像を保存して、その画像を印刷します。</li>
+        <li>印刷は A4 の紙1枚に出ます。出力サイズが「X（横長）」か「A4横」のときは横向き、それ以外は縦向きです。出力サイズが「A4縦」か「A4横」なら、プレビューと同じ見た目のまま紙いっぱいに出ます。そのほかのサイズでは、同じデザインを A4 の形に並べ直して出します。紙の向きが変わらないときは、印刷画面で用紙の向きを選んでください（向きが合っていなくても、1枚に収まるように縮めて出します）。</li>
       </ul>
 
       <h3>データの保存とリセット</h3>
@@ -475,6 +433,7 @@
 </div>
 
 <canvas id="png-canvas"></canvas>
+<div id="print-box"><img id="print-img" alt=""></div>
 
 <div class="mdw-foot">
 <h2>お品書きメーカーについて</h2>
@@ -502,7 +461,7 @@
 <p>出力サイズは、横長 16:9（1600×900 ピクセル）、縦 4:5（1080×1350 ピクセル）、縦長 9:16（1080×1920 ピクセル）、A4縦、A4横の5つです。横長は画面を横に広く使うので、品数が多いと2列または3列に並びます。縦長 9:16 は、スマホを縦に持ったときの画面に近い比率です。A4縦と A4横は紙の A4 と同じ比率なので、印刷して机に掲示する使い方に合います。同じ入力のまま出力サイズだけを切り替えられるので、告知用の画像と掲示用の紙を作り分けられます。</p>
 
 <h3>印刷のしかた（家庭用プリンター・コンビニ）</h3>
-<p>「印刷 / PDF保存」を押すと、ブラウザの印刷画面が開きます。家庭用プリンターでは、用紙を A4 にして印刷します。出力サイズが「X（横長）」か「A4横」のときは A4 の横向き、それ以外は A4 の縦向きで出ます。コンビニで印刷するときは、印刷画面で保存先に PDF を選んで PDF ファイルにし、コンビニ各社のプリントサービスに登録して店頭で印刷します。料金や対応するファイルの種類は、利用するサービスの案内で確かめてください。</p>
+<p>「印刷 / PDF保存」を押すと、ブラウザの印刷画面が開きます。家庭用プリンターでは、用紙を A4 にして印刷します。出力サイズが「X（横長）」か「A4横」のときは A4 の横向き、それ以外は A4 の縦向きで出ます。出力サイズを「A4縦」か「A4横」にしておくと、プレビューと同じ見た目のお品書きが、紙いっぱいに1枚で出ます。コンビニで印刷するときは、印刷画面で保存先に PDF を選んで PDF ファイルにし、コンビニ各社のプリントサービスに登録して店頭で印刷します。料金や対応するファイルの種類は、利用するサービスの案内で確かめてください。</p>
 
 <h3>よくある質問</h3>
 <dl>
@@ -645,71 +604,6 @@
   }
 
   // ===================================================================
-  // 印刷用シート（HTML・textContent のみ＝XSS安全）。画面では隠し、印刷のときだけ出す
-  // ===================================================================
-  function renderSheetDom(m) {
-    var sheet = $("sheet");
-    var land = (m.orient === "landscape");
-    sheet.className = "sheet tpl-" + m.template + (land ? " landscape" : "");
-    sheet.style.setProperty("--sheet-accent", m.pal.accent);
-    sheet.style.background = m.pal.bg;
-    sheet.style.color = m.pal.ink;
-    $("page-style").textContent = "@page { size: A4 " + (land ? "landscape" : "portrait") + "; margin: 12mm; }";
-
-    var root = $("sheet-inner");
-    root.textContent = "";
-    root.appendChild(el("div", "s-heading", m.heading));
-    if (m.circle) root.appendChild(el("div", "s-circle", m.circle));
-    if (m.meta) root.appendChild(el("div", "s-meta", m.meta));
-    root.appendChild(el("hr", "s-div"));
-
-    var n = m.items.length;
-    if (!n) {
-      root.appendChild(el("div", "s-empty", "（頒布品が未入力です）"));
-    } else {
-      // 品数が多いときは列を増やして A4 1枚に収める
-      var cols = land ? (n > 8 ? 3 : (n > 4 ? 2 : 1)) : (n > 7 ? 2 : 1);
-      var list = el("div", "s-items c" + cols);
-      m.items.forEach(function (it) {
-        var box = el("div", "s-item" + (it.stock === "sold" ? " sold" : ""));
-        if (it.img) {
-          var im = document.createElement("img");
-          im.className = "s-thumb"; im.alt = ""; im.src = it.img;
-          box.appendChild(im);
-        }
-        var body = el("div", "s-body");
-        var row = el("div", "row");
-        row.appendChild(el("span", "nm", it.name || "（無題）"));
-        row.appendChild(el("span", "pr", it.price));
-        body.appendChild(row);
-        var badge = STOCK_LABEL[it.stock] || "";
-        if (it.kind || it.tip || badge) {
-          var sub = el("div", "sub");
-          if (it.kind) sub.appendChild(el("span", "kind", it.kind));
-          sub.appendChild(el("span", "tip", it.tip || ""));
-          if (badge) sub.appendChild(el("span", "s-badge " + it.stock, badge));
-          body.appendChild(sub);
-        }
-        box.appendChild(body);
-        list.appendChild(box);
-      });
-      root.appendChild(list);
-    }
-
-    if (m.msg || m.note) {
-      var f = el("div", "s-footer");
-      if (m.msg) f.appendChild(el("div", "msg", m.msg));
-      if (m.note) f.appendChild(el("div", "note", m.note));
-      root.appendChild(f);
-    }
-    if (m.contact) root.appendChild(el("div", "s-contact", "連絡先: " + m.contact));
-
-    var oldCredit = sheet.querySelector(".s-credit");
-    if (oldCredit) sheet.removeChild(oldCredit);
-    if (m.credit) sheet.appendChild(el("div", "s-credit", CREDIT_TEXT));
-  }
-
-  // ===================================================================
   // 文字の幅の計算（標準 Canvas API のみ・外部ライブラリ不使用）
   //   1文字ずつの幅を 100px の大きさで一度だけ測って覚え、大きさに比例させて使う。
   //   こうすると「どの大きさなら収まるか」を何度も試しても速い。
@@ -737,22 +631,34 @@
     for (var i = 0; i < a.length; i++) s += charW(a[i], weight);
     return s * size;
   }
-  // 行の頭に置かない文字（前の行の末尾に残す）
+  // 行の頭に置かない文字
   var NO_HEAD = "、。，．・：；！？」』）］｝〉》】ー…,.!?)]}";
-  // 最大幅で折り返した行の配列を返す
+  // 行の末尾に残さない文字（開きかっこ）
+  var NO_TAIL = "「『（［｛〈《【([{";
+  function badBreak(tail, head) { return NO_HEAD.indexOf(head) >= 0 || NO_TAIL.indexOf(tail) >= 0; }
+  // 最大幅で折り返した行の配列を返す（どの行も最大幅を超えない＝文字を横につぶさない）。
+  //   行の頭に置けない文字が次の行の頭に来るときは、前の行の末尾の文字を一緒に次の行へ送る。
+  //   送っても直らないとき（同じ記号が行いっぱいに続く等）だけは、そのまま折り返す。
   function wrapLines(text, weight, size, maxW) {
-    var lines = [], cur = "", curW = 0, a = Array.from(text);
+    var lines = [], cur = [], curW = 0, a = Array.from(text);
     for (var i = 0; i < a.length; i++) {
       var ch = a[i];
-      if (ch === "\n") { lines.push(cur); cur = ""; curW = 0; continue; }
+      if (ch === "\n") { lines.push(cur.join("")); cur = []; curW = 0; continue; }
       var w = charW(ch, weight) * size;
-      if (curW + w > maxW && cur !== "" && NO_HEAD.indexOf(ch) < 0) {
-        lines.push(cur); cur = ch; curW = w;
+      if (curW + w > maxW && cur.length) {
+        // cur[k] から後ろを、ch と一緒に次の行へ送る
+        var k = cur.length, carryW = 0;
+        while (k > 1 && badBreak(cur[k - 1], k < cur.length ? cur[k] : ch)) {
+          k--; carryW += charW(cur[k], weight) * size;
+        }
+        if (badBreak(cur[k - 1], k < cur.length ? cur[k] : ch) || carryW + w > maxW) { k = cur.length; carryW = 0; }
+        lines.push(cur.slice(0, k).join(""));
+        cur = cur.slice(k); cur.push(ch); curW = carryW + w;
       } else {
-        cur += ch; curW += w;
+        cur.push(ch); curW += w;
       }
     }
-    lines.push(cur);
+    lines.push(cur.join(""));
     return lines;
   }
   // 1行に収まらないときは末尾を「…」にする
@@ -1154,12 +1060,80 @@
 
   function renderPreview() {
     var m = buildModel();
-    renderSheetDom(m);
     try { drawCanvas($("preview-canvas"), m.size, m); } catch (e) {}
     var sz = SIZES[m.size];
+    var dir = (m.orient === "landscape") ? "横向き" : "縦向き";
     $("out-hint").textContent = "このプレビューが、そのまま画像（" + sz.w + "×" + sz.h +
-      " ピクセル）として保存されます。印刷は同じ内容を A4 の" +
-      (m.orient === "landscape" ? "横向き" : "縦向き") + "に整えて出します。";
+      " ピクセル）として保存されます。" + ((m.size === printSizeOf(m)) ?
+        "印刷も、この見た目のまま A4 の" + dir + "で出ます。" :
+        "印刷は、同じデザインを A4 の" + dir + "に並べ直して出します。");
+    markPrintStale();
+  }
+
+  // ===================================================================
+  // 印刷（プレビューと同じ描き方で A4 の絵を作り、その絵1枚を紙いっぱいに出す）
+  //   横長のサイズ（X 横長・A4横）を選んでいるときは A4横 1754×1240、それ以外は A4縦 1240×1754。
+  // ===================================================================
+  function printSizeOf(m) { return (m.orient === "landscape") ? "a4l" : "a4"; }
+  // 紙の向きを合わせ、印刷用の A4 のキャンバスを描いて返す
+  function drawPrintCanvas() {
+    var m = buildModel();
+    $("page-style").textContent = "@page { size: A4 " + (m.orient === "landscape" ? "landscape" : "portrait") + "; margin: 6mm; }";
+    return drawCanvas(document.createElement("canvas"), printSizeOf(m), m);
+  }
+  // 印刷用の絵は、内容が変わるたびに先に作って箱に入れておく（どの入口から印刷しても白紙にならないようにするため）。
+  var printVer = 0;      // 内容が変わるたびに1つ進む
+  var printImgVer = -1;  // 箱の中の画像が、どの時点の内容か
+  var printTimer = null;
+  function removePrintCanvas() {
+    var box = $("print-box"), cv = box.querySelector(".print-cv");
+    if (cv) box.removeChild(cv);
+  }
+  function markPrintStale() {
+    printVer++;
+    clearTimeout(printTimer);
+    printTimer = setTimeout(preparePrint, 400);
+  }
+  // 先に用意しておく: A4 の絵を画像にして箱に入れる
+  function preparePrint() {
+    var ver = printVer, url = "";
+    try { url = drawPrintCanvas().toDataURL("image/png"); } catch (e) { url = ""; }
+    if (!url || url.indexOf("data:image/png") !== 0) return;
+    var img = $("print-img");
+    img.onload = function () {
+      img.onload = null; img.onerror = null;
+      if (ver !== printVer) return;
+      printImgVer = ver;
+      removePrintCanvas();
+    };
+    img.onerror = function () { img.onload = null; img.onerror = null; };
+    img.src = url;
+  }
+  // 印刷の直前: 箱の中の画像が最新でなければ、いまの内容を描いたキャンバスをそのまま箱に入れる
+  function ensurePrint() {
+    if (printImgVer === printVer) { removePrintCanvas(); return; }
+    var img = $("print-img");
+    img.onload = null; img.onerror = null;
+    img.removeAttribute("src");
+    printImgVer = -1;
+    removePrintCanvas();
+    var cv = drawPrintCanvas();
+    cv.className = "print-cv";
+    $("print-box").appendChild(cv);
+    clearTimeout(printTimer);
+    printTimer = setTimeout(preparePrint, 400);
+  }
+  // ボタンから: 押したその場で印刷画面を開く
+  function printSheet() {
+    try { ensurePrint(); } catch (e) {
+      $("out-hint").textContent = "印刷用の画像を作れませんでした。「PNG画像で保存」で保存した画像を印刷してください。";
+      return;
+    }
+    window.print();
+  }
+  // ブラウザのメニューやキー操作から印刷されたとき
+  function beforePrint() {
+    try { ensurePrint(); } catch (e) {}
   }
 
   // ===================================================================
@@ -1267,6 +1241,20 @@
     e.addEventListener("input", function () { oninput(e.value); });
     return e;
   }
+  // 頒布品の順番を入れ替える（dir: -1 = 上へ, 1 = 下へ）。品のまとまりごと動かすので、画像と在庫の印も一緒に動く
+  function moveItem(idx, dir) {
+    var j = idx + dir, n = state.items.length;
+    if (!(dir === -1 || dir === 1) || !(idx >= 0 && idx < n && j >= 0 && j < n)) return;
+    var t = state.items[idx]; state.items[idx] = state.items[j]; state.items[j] = t;
+    renderItems(); onEdit();
+    // 続けて押せるよう、動かした品の同じボタン（端に着いて押せなくなったら反対のボタン）に戻る
+    try {
+      var row = $("items").children[j];
+      var btn = row.querySelector(dir < 0 ? ".mv-up" : ".mv-down");
+      if (btn.disabled) btn = row.querySelector(dir < 0 ? ".mv-down" : ".mv-up");
+      btn.focus();
+    } catch (e) {}
+  }
   function renderItems() {
     var box = $("items"); box.textContent = "";
     state.items.forEach(function (it, idx) {
@@ -1314,11 +1302,21 @@
       st.value = (it.stock === "few" || it.stock === "sold") ? it.stock : "";
       st.addEventListener("change", function () { it.stock = st.value; onEdit(); });
       r3.appendChild(st);
-      r3.appendChild(el("div", "spacer"));
+      // 並べ替え（先頭の「上へ」と末尾の「下へ」は押せない）と削除
+      var ops = el("div", "ops");
+      var up = el("button", "mini mv mv-up", "上へ");
+      up.type = "button"; up.disabled = (idx === 0);
+      up.setAttribute("aria-label", (idx + 1) + "番目の品目を上へ動かす");
+      up.addEventListener("click", function () { moveItem(idx, -1); });
+      var down = el("button", "mini mv mv-down", "下へ");
+      down.type = "button"; down.disabled = (idx === state.items.length - 1);
+      down.setAttribute("aria-label", (idx + 1) + "番目の品目を下へ動かす");
+      down.addEventListener("click", function () { moveItem(idx, 1); });
       var del = el("button", "del", "✕");
       del.type = "button"; del.title = "この品目を削除"; del.setAttribute("aria-label", "この品目を削除");
       del.addEventListener("click", function () { state.items.splice(idx, 1); renderItems(); onEdit(); });
-      r3.appendChild(del);
+      ops.appendChild(up); ops.appendChild(down); ops.appendChild(del);
+      r3.appendChild(ops);
 
       row.appendChild(r1); row.appendChild(r2); row.appendChild(r3);
       box.appendChild(row);
@@ -1436,7 +1434,9 @@
     e.addEventListener("input", function () { state[key] = e.value; onEdit(); });
   }
 
-  function onEdit() { hidePngBox(); renderPreview(); save(); }
+  function onEdit() {
+    hidePngBox(); renderPreview(); save();
+  }
 
   // ---- タブ切替 ----
   function showTab(name) {
@@ -1493,7 +1493,10 @@
       state.items.push(newItem()); renderItems(); onEdit();
     });
     $("btn-png").addEventListener("click", downloadPng);
-    $("btn-print").addEventListener("click", function () { showTab("make"); window.print(); });
+    $("btn-print").addEventListener("click", printSheet);
+    if (window.addEventListener) {
+      window.addEventListener("beforeprint", beforePrint);
+    }
     $("btn-clear").addEventListener("click", function () {
       if (!confirm("入力内容と保存データをすべて消去します。よろしいですか？")) return;
       clearTimeout(saveTimer);
@@ -1504,7 +1507,8 @@
     // QA用に描画の中身を公開（閲覧のみ・外部送信なし）
     window.__mameOshinagaki = {
       buildModel: buildModel, drawCanvas: drawCanvas, chooseLayout: chooseLayout, planSheet: planSheet,
-      wrapLines: wrapLines, state: state, CONFIG: CONFIG, SIZES: SIZES, LS_KEY: LS_KEY
+      wrapLines: wrapLines, moveItem: moveItem, printSheet: printSheet,
+      state: state, CONFIG: CONFIG, SIZES: SIZES, LS_KEY: LS_KEY
     };
   }
 
