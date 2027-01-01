@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新増沢方式の計算・集計ツール｜合唱コンクールの審査集計（無料・登録なし）｜まめどうぐ製作所</title>
+<meta name="description" content="新増沢方式（しんますざわほうしき）で、審査員が付けた順位から総合順位を計算する無料の集計ツールです。合唱コンクール・吹奏楽・ダンス・弁論などの審査集計に使えます。過半数・決選・総当たりで決まった経過を文章で表示し、同数で決められない所は決めずに示します。印刷とコピーに対応。入力内容は外部に送信しません。">
+<link rel="canonical" href="https://setaro99.github.io/mamedougu-tools/shinmasuzawa/">
+<meta property="og:title" content="新増沢方式の計算・集計ツール｜合唱コンクールの審査集計（無料・登録なし）｜まめどうぐ製作所">
+<meta property="og:description" content="新増沢方式（しんますざわほうしき）で、審査員が付けた順位から総合順位を計算する無料の集計ツールです。合唱コンクール・吹奏楽・ダンス・弁論などの審査集計に使えます。過半数・決選・総当たりで決まった経過を文章で表示し、同数で決められない所は決めずに示します。印刷とコピーに対応。入力内容は外部に送信しません。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "新増沢方式の計算・集計ツール",
+  "url": "https://setaro99.github.io/mamedougu-tools/shinmasuzawa/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web（ブラウザ）",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "description": "新増沢方式で、審査員が付けた順位から総合順位を計算する無料の集計ツール。合唱コンクール・吹奏楽・ダンス・弁論などの審査集計に使えます。過半数・決選・総当たりで決まった経過を文章で表示し、同数で決められない所は決めずに示します。印刷とコピーに対応。入力内容は外部に送信しません。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "featureList": [
+    "団体は2〜30、審査員は3〜15人まで入力できる",
+    "表計算ソフトの表を貼り付けて、まとめて入力できる",
+    "審査員ごとに、順位の重複と抜けを検査して、場所を示す",
+    "総合順位と、1位から順に決まった経過（過半数・決選・総当たり）を文章で出す",
+    "同数などで決められない所は、決めずに表示する",
+    "A4印刷と、結果の文字でのコピーができる",
+    "登録なし・インストールなし・入力内容を外部に送信しない"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "まめどうぐ製作所",
+    "url": "https://setaro99.github.io/mamedougu-tools/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "新増沢方式とは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "審査員それぞれが付けた順位をもとに、多数決をくり返して、総合順位を1位から順に決める集計の方法です。まず、各審査員がいちばん上にした団体を数え、審査員の過半数を得た団体があれば、その団体に決めます。過半数の団体が無いときは、上位の団体どうしを比べて決めます。決まった団体を除いて、同じことを最後の順位までくり返します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "なぜ順位の合計や点数の合計ではなく、新増沢方式を使うのですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "合計で決める方法では、1人の審査員が極端に低い順位や点数を付けると、ほかの多くの審査員が1位にした団体が1位になれないことがあります。新増沢方式は、審査員の過半数がどちらを上にしたかで決めるので、1人の評価だけで結果が大きく動きにくいとされています。一方で、決まった経過が分かりにくいという指摘もあります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "審査員が偶数でも計算できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "計算はできますが、新増沢方式は、審査員が奇数であることを原則にしています。偶数のときは、2団体の比べが同数になることがあります。この道具は、同数になった所を表示し、元にした資料の決まりで決められない所は、決めずに示します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "同数になったときは、どうなりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "同数のときの決め方は、大会によって違います。この道具は、全日本合唱連盟の解説にある順（総当たりの勝ち数、2団体なら直接の比べ、得票の合計、順位の点数）で比べます。比べる順や数え方は資料の読み方が分かれる所があるので、7つの点で読み方を変えて計算し、どの読み方でも同じ団体になるときだけ決めます。読み方によって結果が変わる所と、それでも決まらない所は、決めずに表示します。審査委員長の判断などで決めた団体を選ぶと、続きの順位を計算できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "入力した団体名や順位は、外部に送られますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "送られません。入力した内容は、この端末のブラウザの中だけで計算し、外部へ送信しません。自動保存も、この端末のブラウザ内（localStorage）にだけ行います。共有のパソコンでは、使い終わったら「入力内容を消去」を押してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "計算の結果は、そのまま発表に使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "この道具は、集計を助けるためのものです。各大会の規定が優先します。同数のときの決め方などは大会によって違うことがあるので、結果は、表示された経過と審査員の順位表を照らし合わせて、必ず人の目で確かめてください。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "まめどうぐ製作所", "item": "https://setaro99.github.io/mamedougu-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "新増沢方式の計算・集計ツール", "item": "https://setaro99.github.io/mamedougu-tools/shinmasuzawa/" }
+  ]
+}
+</script>
+<style>
+  :root {
+    --ink: #3a2f28;
+    --accent: #b5651d;
+    --line: #e2d8cc;
+    --bg: #f3ede4;
+    --muted: #756a5d;
+    --bad: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  header.app {
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  header.app h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header.app h1 .h1sub { font-size: 12px; font-weight: 400; opacity: .85; margin-left: 4px; }
+  header.app .sub { font-size: 12px; opacity: .85; }
+  header.app .spacer { flex: 1; }
+  button {
+    font: inherit;
+    border-radius: 6px;
+    padding: 8px 14px;
+    min-height: 38px;
+    cursor: pointer;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  button.ghost { background: transparent; color: #efe6d9; border-color: #6a5b4c; }
+  button:hover { filter: brightness(1.06); }
+  button:disabled { opacity: .45; cursor: default; filter: none; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .container { max-width: 1000px; margin: 0 auto; padding: 18px; display: grid; gap: 14px; }
+  .lead { margin: 0; font-size: 14px; line-height: 1.8; }
+  .warn { margin: 0; padding: 10px 14px; border: 2px solid var(--accent); border-radius: 10px; background: #fff8ec; font-size: 14px; line-height: 1.7; }
+  .warn strong { font-size: 15px; }
+
+  .panel { background: #fff; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; min-width: 0; }
+  .panel .ph { padding: 12px 16px; font-weight: 600; background: #faf6f0; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 0; flex-wrap: wrap; }
+  .panel .ph .spacer { flex: 1; }
+  .fields { padding: 14px 16px 16px; display: grid; gap: 12px; min-width: 0; }
+  .hint { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 0; }
+  .cap { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .msg { font-size: 12px; color: var(--accent); min-height: 1em; margin: 0; line-height: 1.6; }
+  .msg:empty { display: none; }
+  .sample-note { font-size: 12px; line-height: 1.6; margin: 0; padding: 8px 10px; border: 1px dashed var(--accent); border-radius: 6px; background: #fdf7ee; }
+
+  .in, textarea.in {
+    font: inherit; font-size: 16px; color: var(--ink);
+    border: 1px solid var(--line); border-radius: 6px; padding: 7px 8px; width: 100%; background: #fff; min-width: 0;
+  }
+  textarea.in { min-height: 120px; resize: vertical; line-height: 1.5; }
+  .in.bad { border-color: var(--bad); background: #fdecea; }
+  .mini { display: grid; gap: 2px; font-size: 11px; color: var(--muted); min-width: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn-row .spacer { flex: 1; }
+
+  .sizer { display: flex; gap: 18px; flex-wrap: wrap; }
+  .sizer .grp { display: flex; align-items: center; gap: 6px; }
+  .sizer .grp b { font-size: 13px; font-weight: 600; }
+  .sizer .grp button { width: 42px; padding: 0; font-size: 18px; line-height: 1; }
+  .sizer .grp input { width: 64px; text-align: center; }
+
+  details.box { border: 1px solid var(--line); border-radius: 8px; background: #fdfbf8; }
+  details.box > summary { cursor: pointer; padding: 10px 12px; font-weight: 600; font-size: 13px; }
+  details.box .inner { padding: 0 12px 12px; display: grid; gap: 10px; }
+
+  /* ---- 順位を入れる表 ---- */
+  .grid-wrap { overflow: auto; max-height: 72vh; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  table.grid { border-collapse: separate; border-spacing: 0; font-size: 13px; }
+  table.grid th, table.grid td { padding: 4px 4px; border-bottom: 1px solid var(--line); background: #fff; text-align: left; font-weight: 400; }
+  table.grid thead th { position: sticky; top: 0; z-index: 2; background: #faf6f0; }
+  table.grid .tn { position: sticky; left: 0; z-index: 1; min-width: 176px; max-width: 176px; border-right: 1px solid var(--line); }
+  table.grid thead .tn { z-index: 3; font-size: 12px; font-weight: 600; color: var(--muted); padding-left: 8px; }
+  table.grid td.tn { background: #fdfbf8; }
+  .tn-in { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 4px; align-items: center; }
+  .tn-in .no { font-size: 12px; color: var(--muted); text-align: right; }
+  .in.rk { width: 54px; text-align: center; padding: 7px 2px; }
+  .in.jn { width: 100px; font-size: 16px; padding: 6px 6px; }
+
+  .errs { margin: 0; padding: 8px 10px 8px 28px; border: 1px solid #e3b4ae; border-radius: 8px; background: #fdecea; color: #7a1c15; font-size: 13px; line-height: 1.7; }
+  .errs:empty { display: none; }
+
+  /* ---- 結果 ---- */
+  .out-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .sum ul { margin: 0; padding: 0 0 0 1.2em; line-height: 1.7; font-size: 13px; }
+  .sum ul.notes { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); color: #8a3c10; }
+  .sum ul.notes:empty { display: none; }
+  .tbl-wrap { overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+  .tbl-wrap:empty { display: none; }
+  table.out { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.5; }
+  table.out th, table.out td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.out thead th { background: #faf6f0; font-size: 12px; white-space: nowrap; }
+  table.out td.nw, table.out th.nw { white-space: nowrap; }
+  table.out td.rank { font-weight: 700; white-space: nowrap; }
+  table.out td.num { text-align: center; white-space: nowrap; }
+  table.out tr.undecided td { background: #fff8f6; }
+  .sub-title { font-size: 13px; font-weight: 600; margin: 4px 0 0; }
+  .steps { display: grid; gap: 10px; }
+  .step { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: #fdfbf8; }
+  .step h3 { margin: 0 0 4px; font-size: 14px; }
+  .step p { margin: 4px 0; line-height: 1.8; font-size: 13.5px; }
+  .step p.ct { color: #8a3c10; }
+  .step.stop { border-color: var(--bad); background: #fff8f6; }
+  .pick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13px; }
+  .pick select { width: auto; max-width: 100%; }
+  .jump { font-size: 13px; margin: 0; }
+  #print-root { display: none; }
+  .promise { font-size: 12px; color: var(--muted); line-height: 1.7; margin: 0; padding: 0 4px; }
+
+  /* ---- ページ下部の説明 ---- */
+  .mdw-foot { max-width: 900px; margin: 48px auto 32px; padding: 24px; border-top: 2px solid #d6dce6; font-size: 15px; line-height: 1.9; color: #3a4658; }
+  .mdw-foot h2 { font-size: 19px; margin: 28px 0 8px; color: #1a2b4a; }
+  .mdw-foot h2:first-child { margin-top: 0; }
+  .mdw-foot h3 { font-size: 16px; margin: 18px 0 4px; color: #1a2b4a; }
+  .mdw-foot p { margin: 8px 0; }
+  .mdw-foot ul, .mdw-foot ol { margin: 8px 0 8px 1.4em; padding: 0; }
+  .mdw-foot dt { font-weight: 700; margin-top: 12px; }
+  .mdw-foot dd { margin: 2px 0 0; }
+  .mdw-foot a { color: #2554a3; }
+  .mdw-foot .tw { overflow: auto; }
+  .mdw-foot table { border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+  .mdw-foot table th, .mdw-foot table td { border: 1px solid #c9d1de; padding: 4px 10px; text-align: center; white-space: nowrap; }
+  .mdw-foot table th { background: #eef2f8; }
+  .mdw-foot .box-warn { border: 2px solid #b5651d; border-radius: 10px; background: #fff8ec; padding: 10px 14px; color: #3a2f28; }
+  .mdw-note { font-size: 13px; color: #6b7686; margin-top: 24px; }
+
+  @media (max-width: 520px) {
+    header.app { padding: 8px 12px; }
+    header.app .sub { display: none; }
+    header.app button { padding: 6px 10px; font-size: 13px; }
+    .container { padding: 10px 12px 18px; }
+    button { min-height: 42px; }
+    .out-tools button { flex: 1 1 auto; padding: 9px 8px; }
+    .fields { padding: 12px; }
+    .in, textarea.in, .in.jn, .in.rk { font-size: 16px; }
+    table.grid .tn { min-width: 128px; max-width: 128px; }
+    .tn-in { grid-template-columns: 16px minmax(0, 1fr); gap: 2px; }
+    .in.rk { width: 50px; }
+    .in.jn { width: 88px; }
+    .grid2 { grid-template-columns: 1fr; }
+    .mdw-foot { padding: 20px 16px; }
+  }
+
+  /* ---- 印刷（A4 縦。結果だけを出す） ---- */
+  @page { size: A4 portrait; margin: 12mm; }
+  @media print {
+    html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; color: #000 !important; }
+    body > *:not(#print-root) { display: none !important; }
+    #print-root { display: block !important; font-size: 10.5pt; line-height: 1.55; color: #000; }
+    #print-root .p-org { font-size: 15pt; font-weight: 700; margin: 0; }
+    #print-root .p-title { font-size: 13pt; font-weight: 700; margin: 2pt 0 0; }
+    #print-root .p-meta { font-size: 9.5pt; margin: 4pt 0 6pt; }
+    #print-root .p-warn { font-size: 9.5pt; margin: 0 0 8pt; padding: 4pt 6pt; border: 1pt solid #000; }
+    #print-root h2 { font-size: 11.5pt; margin: 12pt 0 4pt; }
+    #print-root h3 { font-size: 10.5pt; margin: 8pt 0 2pt; }
+    #print-root p { margin: 2pt 0; }
+    #print-root ul { margin: 2pt 0 2pt 14pt; padding: 0; }
+    #print-root .p-step { page-break-inside: avoid; break-inside: avoid; }
+    #print-root table.out { width: 100%; border-collapse: collapse; font-size: 10pt; }
+    #print-root table.out th, #print-root table.out td { border: 0.5pt solid #555; padding: 3pt 5pt; }
+    #print-root table.out thead { display: table-header-group; }
+    #print-root table.out thead th { background: #eee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #print-root table.out tr { page-break-inside: avoid; break-inside: avoid; }
+    #print-root table.out tr.undecided td { background: none; }
+    #print-root .p-note { font-size: 8.5pt; margin: 8pt 0 0; }
+  }
+</style>
+</head>
+<body>
+<header class="app">
+  <h1>新増沢方式の計算・集計ツール<span class="h1sub">（合唱コンクールなどの審査集計）</span></h1>
+  <span class="sub">無料・登録なし／入力はこの端末内のみ・外部に送信しません</span>
+  <div class="spacer"></div>
+  <button class="ghost" id="btn-clear" type="button">入力内容を消去</button>
+</header>
+
+<noscript><p style="padding:12px 18px">この道具は JavaScript を使います。ブラウザの設定で JavaScript を有効にしてください。</p></noscript>
+
+<div class="container">
+  <p class="lead">新増沢方式（しんますざわほうしき）で、審査員が付けた順位から総合順位を計算する道具です。合唱コンクール・吹奏楽・ダンス・弁論などの、校内や地域の大会の審査集計に使えます。総合順位と一緒に、1位から順に「どう決まったか」を文章で出すので、審査員や出場者への説明に使えます。入力した内容は外部に送信しません（この端末の中だけで動きます）。</p>
+  <p class="warn"><strong>各大会の規定が優先します。結果は、必ず人の目で確かめてください。</strong><br>この道具は、全日本合唱連盟が公開している解説の手順に合わせて計算します。同数のときの決め方などは、大会によって違うことがあります。決め方が分かれる所と、機械的に決められない所は、決めずにその旨を表示します。</p>
+  <p class="jump"><a href="../">← まめどうぐ製作所の道具一覧へ</a>　｜　<a href="#result">▼ 結果へ</a>　｜　<a href="#about">▼ 新増沢方式の説明へ</a></p>
+
+  <!-- ============ 入力 ============ -->
+  <section class="panel" id="input" aria-label="団体と審査員の順位の入力">
+    <h2 class="ph">1. 審査員の順位を入れる <span class="spacer"></span><span class="cap" id="size-cap"></span></h2>
+    <div class="fields">
+      <p class="sample-note" id="sample-note" hidden>いまは見本（5団体・審査員5人）が入っています。団体と審査員の数を合わせてから、団体名と順位を書き換えるか、下の「貼り付けて入れる」で入れ替えてください。</p>
+
+      <div class="sizer">
+        <div class="grp">
+          <b>団体の数</b>
+          <button type="button" id="btn-team-minus" aria-label="団体を1つ減らす">−</button>
+          <input class="in" id="num-teams" type="number" min="2" max="30" step="1" inputmode="numeric" aria-label="団体の数（2〜30）">
+          <button type="button" id="btn-team-plus" aria-label="団体を1つ増やす">＋</button>
+        </div>
+        <div class="grp">
+          <b>審査員の数</b>
+          <button type="button" id="btn-judge-minus" aria-label="審査員を1人減らす">−</button>
+          <input class="in" id="num-judges" type="number" min="3" max="15" step="1" inputmode="numeric" aria-label="審査員の数（3〜15）">
+          <button type="button" id="btn-judge-plus" aria-label="審査員を1人増やす">＋</button>
+        </div>
+      </div>
+      <p class="hint">団体は 2〜30、審査員は 3〜15 人です。新増沢方式は、審査員が奇数であることを原則にしています。数を減らすと、表の下の行・右の列から消えます。</p>
+
+      <details class="box" id="box-paste">
+        <summary>貼り付けて入れる（1行に1団体）</summary>
+        <div class="inner">
+          <textarea class="in" id="paste-text" rows="6" aria-label="審査員の順位を貼り付ける欄" placeholder="1組&#9;2&#9;1&#9;3&#10;2組&#9;1&#9;3&#9;2&#10;3組&#9;3&#9;2&#9;1"></textarea>
+          <p class="hint">1行に1団体です。左端に団体名、その右に、審査員ごとの順位を並べます（タブかカンマで区切ります。空白で区切っても読めます）。表計算ソフトからコピーした範囲を、そのまま貼り付けられます。1行目が見出し（団体名・審査員の名前）のときは、審査員の名前として読みます。</p>
+          <div class="btn-row">
+            <button class="primary" id="btn-paste" type="button">この内容で表を作り直す</button>
+          </div>
+          <p class="msg" id="paste-msg" role="status"></p>
+        </div>
+      </details>
+
+      <div class="grid-wrap" id="grid-wrap" tabindex="0" aria-label="審査員の順位を入れる表（横に動かせます）"></div>
+      <p class="hint">それぞれの審査員が、その団体に付けた順位（1、2、3…）を入れます。同じ順位は付けられません。Enter キーで、同じ審査員の次の団体に移ります。団体名が空のときは「団体1」のように表示します。</p>
+      <ul class="errs" id="errs" role="alert"></ul>
+      <div class="btn-row">
+        <span class="spacer"></span>
+        <button id="btn-empty" type="button">順位と名前を空にする</button>
+      </div>
+      <p class="msg" id="in-msg" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ============ 結果 ============ -->
+  <section class="panel" id="result" aria-label="総合順位と、決まった経過">
+    <h2 class="ph">2. 総合順位と、決まった経過</h2>
+    <div class="fields">
+      <div class="out-tools">
+        <button class="primary" id="btn-print" type="button">印刷／PDF保存</button>
+        <button id="btn-copy" type="button">結果をコピー</button>
+      </div>
+      <p class="msg" id="out-msg" role="status"></p>
+      <div class="sum">
+        <ul id="summary"></ul>
+        <ul class="notes" id="notes"></ul>
+      </div>
+      <div class="tbl-wrap" id="tbl-wrap" tabindex="0" aria-label="総合順位の表（横に動かせます）"></div>
+      <p class="sub-title" id="steps-title" hidden>決まった経過（1位から順に）</p>
+      <div class="steps" id="steps"></div>
+      <p class="hint">※ の付いた所は、同数のときの決まりなど、大会によって決め方が違うことがある所です。大会の規定と照らして確かめてください。各大会の規定が優先します。結果は、必ず人の目で確かめてください。</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="印刷の見出し">
+    <h2 class="ph">3. 印刷の見出し</h2>
+    <div class="fields">
+      <label class="mini">大会名・部門名（任意）<input class="in" id="set-title" type="text" maxlength="60" placeholder="例) 〇〇中学校 合唱コンクール 3年の部"></label>
+      <div class="grid2">
+        <label class="mini">作成日（空なら今日）<input class="in" id="set-date" type="date"></label>
+      </div>
+      <p class="hint">印刷は A4 縦です。総合順位、決まった経過、審査員の順位表の順に出ます。「印刷／PDF保存」を押し、送信先で「PDF に保存」を選ぶと、PDF として残せます。</p>
+    </div>
+  </section>
+
+  <p class="promise">入力した内容は外部に送信しません（この端末の中だけで動きます）。入力内容は、この端末のブラウザ内（localStorage）に自動で保存されます。共有のパソコンでは、使い終わったら「入力内容を消去」を押してください。印刷物とコピーした文字には、入れた団体名と順位がそのまま入ります。</p>
+</div>
+
+<div class="mdw-foot" id="about">
+  <h2>新増沢方式の計算・集計ツールでできること</h2>
+  <p>新増沢方式の計算・集計ツールは、コンクールの審査員が付けた順位の表から、新増沢方式で総合順位を計算する道具です。合唱コンクールの審査集計のほか、吹奏楽・ダンス・弁論など、審査員が順位を付けて決める大会で使えます。団体の数と審査員の数を決め、団体名と、審査員ごとの順位を入れると、総合順位と、1位から順に決まった経過が出ます。結果は A4 で印刷でき、文字としてコピーもできます。会員登録やインストールは要りません。</p>
+  <p class="box-warn"><strong>各大会の規定が優先します。結果は、必ず人の目で確かめてください。</strong>この道具は集計を助けるためのもので、大会の主催者や連盟が認めたものではありません。</p>
+
+  <h2>新増沢方式とは</h2>
+  <p>新増沢方式（しんますざわほうしき）は、審査員それぞれが付けた順位をもとに、多数決をくり返して総合順位を決める集計の方法です。「新増沢式採点法」「過半数方式」とも呼ばれます。全日本合唱連盟の解説によると、音楽評論家の増沢健美氏が音楽コンクールの集計のために考えた方法に、改良を加えたものです。全日本合唱コンクール全国大会の開催規程には、審査は原則として過半数方式（新増沢方式）で行うと書かれています（2024年5月改定の規程を、2027年1月2日に確認）。</p>
+  <p>審査員は、点数ではなく順位（1位、2位、3位…）だけを付けます。同じ順位を2つの団体に付けることはできません。</p>
+
+  <h3>なぜ、点数の合計や順位の合計ではないのか</h3>
+  <p>順位の合計（1位を1点、2位を2点…として足し、少ない順に並べる）や、点数の合計で決める方法は、計算が分かりやすい反面、1人の審査員の極端な評価で結果が動きます。たとえば審査員が5人で、A は4人が1位・1人が10位、B は4人が2位・1人が1位を付けたとします。順位の合計は A が14、B が9 となり、4人が1位にした A ではなく、B が上になります。</p>
+  <p>新増沢方式は、「審査員の過半数が、どちらを上にしたか」で決めます。上の例では、5人のうち4人が A を上にしているので、A が上です。1人の評価だけで順位が入れ替わりにくいことが、この方式が使われる理由とされています。</p>
+  <p>一方で、「決まった経過が分かりにくい」「1位を付けた審査員の数と、総合順位が合わないことがある」という指摘もあります。この道具は、経過を文章で出して、説明しやすくすることをねらっています。</p>
+
+  <h2>新増沢方式の手順</h2>
+  <p>この道具は、次の手順で計算します。全日本合唱連盟の解説（会報ハーモニーに載ったチャート表と計算例）に合わせています。</p>
+  <ol>
+    <li><strong>いちばん上にした団体を数えます。</strong>各審査員の順位表で、いちばん上にある団体を1つずつ数えます（はじめは、1位を付けた団体です）。</li>
+    <li><strong>過半数なら決定です。</strong>いちばん多い団体が1つで、その数が審査員の過半数（半分より多い人数。5人なら3人、7人なら4人、9人なら5人）なら、その団体に決まります。</li>
+    <li><strong>過半数に届かないときは、候補を広げます。</strong>数が多い順に、団体の組（同じ数の団体は同じ組）を足していき、合わせた数が過半数に届くところまでを候補にします。1人も「いちばん上」にしていない団体は、候補に入りません。</li>
+    <li><strong>候補を比べます。</strong>
+      <ul>
+        <li>いちばん多い組だけで過半数に届いたとき: その組が2団体なら、2団体を比べます。3団体以上なら、総当たりで比べます。</li>
+        <li>次に多い組まで足したとき: 次に多い組が1団体なら、いちばん多い団体と比べます。次に多い組が2団体以上なら、先にその中から代表を1つ選び（2団体なら比べ、3団体以上なら総当たり）、代表と、いちばん多い団体を比べます。いちばん多い組が2団体以上のときは、代表を加えた総当たりで比べます。</li>
+        <li>その次の組まで足したとき（審査員が10人以上のときだけ起こります）: 下の組から順に代表を選び、1つ上の組と比べて、勝ち上がっていきます。</li>
+      </ul>
+    </li>
+    <li><strong>2団体の比べ（決選）。</strong>審査員ごとに、2団体のどちらを上の順位にしているかを見て、上にした審査員が多いほうを上位とします。実際に投票をやり直すのではなく、提出された順位表から数えます。</li>
+    <li><strong>3団体以上の比べ（総当たり）。</strong>すべての組み合わせで 5 の比べを行い、勝った数（勝ち数）がいちばん多い団体を上位とします。</li>
+    <li><strong>決まった団体を除いて、くり返します。</strong>決まった団体を順位表から除き、1 に戻って次の順位を決めます。1位が決まっても、2位以下が自動で決まるわけではありません。最後の1団体まで、同じことをくり返します。</li>
+  </ol>
+
+  <h3>同数のときの、この道具の扱い</h3>
+  <ul>
+    <li>総当たりで、勝ち数がいちばん多い団体が2つのとき: その2団体の直接の比べで決めます。直接の比べも同数のとき（審査員が偶数のときに起こります）は、得票の合計を先に見るかどうかで資料の読み方が分かれるので、どちらの読み方でも同じ団体になるときだけ決めます。</li>
+    <li>総当たりで、勝ち数がいちばん多い団体が3つ以上のとき: 得票の合計（総当たりの各対戦で、その団体を上にした審査員の数を足したもの）で比べます。</li>
+    <li>得票の合計も同じとき、または、2団体の比べが同数のとき（審査員が偶数のときに起こります）: 順位の点数（各審査員が付けた順位の数字を足したもの。少ないほうが上位）で比べます。</li>
+    <li>それでも同じとき: 元にした資料では、審査委員長の順位で決めるとされています。この道具は、ここから先を決めません。</li>
+  </ul>
+  <p>また、同数のときの決まりは、元にした資料の読み方が分かれる所があります。この道具は、次の読み方をすべて試し、どの読み方でも同じ団体になるときだけ、その順位を決めます。読み方によって団体が変わるときは、決めずに、どの団体になりうるかを表示します。</p>
+  <ul>
+    <li>得票の合計を、総当たり全体で数えるか、勝ち数が同じ団体どうしの対戦だけで数えるか。</li>
+    <li>勝ち数が同じ団体が3つ以上のとき、その団体だけで総当たりをやり直すかどうか。</li>
+    <li>やり直しても3団体以上が並んだとき、やり直しは1回だけにするか、並ぶ団体が減らなくなるまで、さらにやり直すか。</li>
+    <li>得票の合計も同じ団体が2つのとき、その2団体の直接の比べで決めるかどうか。</li>
+    <li>順位の点数を、提出された順位のまま足すか、決まった団体を除いて詰めた順位で足すか。</li>
+    <li>審査員が偶数で引き分けがあるとき、引き分けを勝ち数に数えないか、半分の勝ちとして数えるか。</li>
+    <li>審査員が偶数で、勝ち数が同じ2団体の直接の比べも同数のとき、すぐに順位の点数で比べるか、先に得票の合計で比べるか。</li>
+  </ul>
+  <p>審査員が3人で団体が多いときは、同数が起きやすく、決められない順位が出やすくなります。審査員が偶数のときも同じです。</p>
+  <p>同数のときの決まりを使って決めた順位には、※ の印を付けます。決めなかった順位には、「第○位にする団体」を選ぶ欄が出ます。審査委員長の判断や大会の規定で決めた団体を選ぶと、続きの順位を計算します。選んだことは、経過にそのまま書かれます。順位を入れ直すと、選んだ内容は消えます。</p>
+
+  <h3>資料による決まりの違い</h3>
+  <ul>
+    <li><strong>全日本合唱連盟の解説</strong>: 総当たりは、勝ち数、得票の合計（勝ち数が同じ団体が2つのときは直接の対戦）、順位の点数、審査委員長の順位、の順で決めると説明しています。この道具は、この順に合わせています。</li>
+    <li><strong>埼玉県合唱連盟の説明</strong>: 三すくみなどのときは勝ち数をポイントにして比べ、同じなら順位の点数、それでも決まらなければ審査委員長の判断、と説明しています。過半数に届かないときは、次に多い団体をまとめて比べて候補を1つ選ぶ、という書き方です。</li>
+    <li><strong>ウィキペディアの説明</strong>: 総当たりで上位が並んだときは、その団体だけで総当たりをやり直し、それでも決まらないときの決め方（票の数の合計、順位の合計、審査委員長）は大会によって違う、と説明しています。NHK全国学校音楽コンクールの方式は、新増沢方式の一部を変えたものと説明されています。</li>
+  </ul>
+  <p>このように、同数のときの決め方は1つではありません。大会の実施要項や審査規定に決まりがあるときは、そちらに従ってください。</p>
+
+  <h2>見本での計算の流れ</h2>
+  <p>はじめに入っている見本（5団体・審査員5人）で、計算の流れを追ってみます。表の数字は、それぞれの審査員がその団体に付けた順位です。</p>
+  <div class="tw">
+    <table id="sample-table">
+      <thead><tr><th>団体</th><th>審査員1</th><th>審査員2</th><th>審査員3</th><th>審査員4</th><th>審査員5</th></tr></thead>
+      <tbody>
+        <tr><th>1組</th><td>5</td><td>4</td><td>4</td><td>2</td><td>1</td></tr>
+        <tr><th>2組</th><td>3</td><td>3</td><td>2</td><td>5</td><td>4</td></tr>
+        <tr><th>3組</th><td>1</td><td>1</td><td>1</td><td>3</td><td>2</td></tr>
+        <tr><th>4組</th><td>4</td><td>2</td><td>3</td><td>4</td><td>3</td></tr>
+        <tr><th>5組</th><td>2</td><td>5</td><td>5</td><td>1</td><td>5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol id="sample-flow">
+    <li><strong>第1位は 3組（過半数）。</strong>1位を付けた数は、3組が3人、5組が1人、1組が1人です。審査員5人の過半数は3人なので、3組に決まります。</li>
+    <li><strong>第2位は 4組（決選）。</strong>3組を除くと、いちばん上にした数は、5組が2人、1組・2組・4組が1人ずつです。5組だけでは過半数に届かないので、次に多い3団体を加えます。先に、この3団体の総当たりで代表を選びます。1組対2組は2対3で2組、1組対4組は2対3で4組、2組対4組は2対3で4組なので、2勝の4組が代表です。最後に5組と4組を比べると、4組を上にした審査員が3人、5組が2人で、4組に決まります。</li>
+    <li><strong>第3位は 2組（決選）。</strong>3組と4組を除くと、いちばん上にした数は、2組が2人、5組が2人、1組が1人です。いちばん多い2団体で過半数に届くので、2組と5組を比べます。2組を上にした審査員が3人、5組が2人で、2組に決まります。</li>
+    <li><strong>第4位は 1組（過半数）。</strong>残りは1組と5組です。いちばん上にした数は、1組が3人、5組が2人で、1組に決まります。</li>
+    <li><strong>第5位は 5組。</strong>残った1団体です。</li>
+  </ol>
+  <p>総合順位は、<span id="sample-order">3組、4組、2組、1組、5組</span> の順です。5組は、審査員4が1位、審査員1が2位を付けていますが、ほかの3人が5位を付けているため、2団体の比べでは過半数を得られず、第5位になります。なお、順位の合計で比べると、3組が8、1組と4組が16、2組が17、5組が18 となり、1組と4組が同じで、2組は1組より下になります。新増沢方式は、順位の差の大きさではなく、どちらを上にした審査員が多いかで決めるので、並び方が変わることがあります。</p>
+
+  <h2>使い方（3ステップ）</h2>
+  <ol>
+    <li><strong>団体と審査員の数を決めます。</strong>「団体の数」と「審査員の数」を合わせます。団体は 2〜30、審査員は 3〜15 人です。</li>
+    <li><strong>団体名と順位を入れます。</strong>表に、審査員ごとの順位を入れます。表計算ソフトの表を貼り付けて、まとめて入れることもできます。順位の重複や抜けがあると、どの審査員のどこかを表示します。誤りが無くなると、計算します。</li>
+    <li><strong>結果を確かめて、印刷やコピーをします。</strong>総合順位と経過を、審査員の順位表と照らして確かめます。「印刷／PDF保存」「結果をコピー」で、記録や説明に使える形にします。</li>
+  </ol>
+
+  <h2>計算を確かめた例</h2>
+  <p>この道具の計算は、公開されている次の3つの例で、発表された総合順位と同じ結果になることを確かめています（2027年1月2日）。</p>
+  <ul>
+    <li>全日本合唱連盟の解説にある計算例（16団体・審査員9人。第1位から第16位まで）</li>
+    <li>埼玉県合唱連盟の説明にある計算例（5団体・審査員5人）</li>
+    <li>2008年の関東合唱コンクール 一般Aの審査表（18団体・審査員5人。個人のブログに載っている順位表と総合順位）</li>
+  </ul>
+  <p>ただし、これらの例に出てこない形（得票の合計も同じになる場合や、審査員が偶数の場合など）は、例で確かめられていません。そのような所は、上に書いたとおり、決めずに表示するか、※ の印を付けています。</p>
+
+  <h2>よくある質問</h2>
+  <dl id="faq">
+    <dt>新増沢方式とは何ですか？</dt>
+    <dd>審査員それぞれが付けた順位をもとに、多数決をくり返して、総合順位を1位から順に決める集計の方法です。まず、各審査員がいちばん上にした団体を数え、審査員の過半数を得た団体があれば、その団体に決めます。過半数の団体が無いときは、上位の団体どうしを比べて決めます。決まった団体を除いて、同じことを最後の順位までくり返します。</dd>
+    <dt>なぜ順位の合計や点数の合計ではなく、新増沢方式を使うのですか？</dt>
+    <dd>合計で決める方法では、1人の審査員が極端に低い順位や点数を付けると、ほかの多くの審査員が1位にした団体が1位になれないことがあります。新増沢方式は、審査員の過半数がどちらを上にしたかで決めるので、1人の評価だけで結果が大きく動きにくいとされています。一方で、決まった経過が分かりにくいという指摘もあります。</dd>
+    <dt>審査員が偶数でも計算できますか？</dt>
+    <dd>計算はできますが、新増沢方式は、審査員が奇数であることを原則にしています。偶数のときは、2団体の比べが同数になることがあります。この道具は、同数になった所を表示し、元にした資料の決まりで決められない所は、決めずに示します。</dd>
+    <dt>同数になったときは、どうなりますか？</dt>
+    <dd>同数のときの決め方は、大会によって違います。この道具は、全日本合唱連盟の解説にある順（総当たりの勝ち数、2団体なら直接の比べ、得票の合計、順位の点数）で比べます。比べる順や数え方は資料の読み方が分かれる所があるので、7つの点で読み方を変えて計算し、どの読み方でも同じ団体になるときだけ決めます。読み方によって結果が変わる所と、それでも決まらない所は、決めずに表示します。審査委員長の判断などで決めた団体を選ぶと、続きの順位を計算できます。</dd>
+    <dt>入力した団体名や順位は、外部に送られますか？</dt>
+    <dd>送られません。入力した内容は、この端末のブラウザの中だけで計算し、外部へ送信しません。自動保存も、この端末のブラウザ内（localStorage）にだけ行います。共有のパソコンでは、使い終わったら「入力内容を消去」を押してください。</dd>
+    <dt>計算の結果は、そのまま発表に使えますか？</dt>
+    <dd>この道具は、集計を助けるためのものです。各大会の規定が優先します。同数のときの決め方などは大会によって違うことがあるので、結果は、表示された経過と審査員の順位表を照らし合わせて、必ず人の目で確かめてください。</dd>
+  </dl>
+
+  <h2>元にした資料</h2>
+  <ul>
+    <li><a href="https://jcanet.or.jp/event/concour/shinmasuzawa-kaisetu201001.htm" rel="noopener">全日本合唱連盟「新増沢方式を解明する」</a>（会報ハーモニー151号・2010年1月。手順の説明と、16団体・審査員9人の計算例）</li>
+    <li><a href="https://jcanet.or.jp/event/concour/shinmasu-chart-20100129.pdf" rel="noopener">全日本合唱連盟「新増沢方式について」（チャート表・PDF）</a>（手順の流れ図と、総当たりで上位を決める順）</li>
+    <li><a href="https://jcanet.or.jp/event/concour/kaisaikitei-20240518.pdf" rel="noopener">全日本合唱コンクール全国大会開催規程（PDF）</a>（第8条。審査は原則として過半数方式〔新増沢方式〕で行う）</li>
+    <li><a href="http://saicl.net/saicl_old/New_Masuzawa_200609.htm" rel="noopener">埼玉県合唱連盟「新増沢方式について」</a>（手順の説明と、5団体・審査員5人の計算例）</li>
+    <li><a href="https://ja.wikipedia.org/wiki/%E6%96%B0%E5%A2%97%E6%B2%A2%E5%BC%8F%E6%8E%A1%E7%82%B9%E6%B3%95" rel="noopener">ウィキペディア「新増沢式採点法」</a>（手順の説明と、大会による違い）</li>
+    <li><a href="https://bata64.hatenablog.jp/entry/20081014/1223972230" rel="noopener">個人のブログ「新増沢方式について」</a>（2008年の関東合唱コンクール 一般Aの順位表と総合順位）</li>
+  </ul>
+  <p>上の資料は、2027年1月2日に確認しました。この道具は、これらの資料をもとに まめどうぐ製作所 が作ったもので、資料を出している団体とは関係がありません。説明の文章は、資料にある決まりを、自分たちの言葉で書き直したものです。</p>
+
+  <h2>あわせて使える道具</h2>
+  <ul>
+    <li><a href="../">まめどうぐ製作所の道具一覧</a>: 登録なし・インストールなしで使える、ほかのブラウザ道具を置いています。</li>
+  </ul>
+
+  <p class="mdw-note">入力した内容は外部に送信しません（この端末の中だけで動きます）。<br>この道具は集計を補助するものです。各大会の規定が優先します。結果は、必ず人の目で確かめてください。<br>制作: <a href="../">まめどうぐ製作所</a></p>
+</div>
+
+<div id="print-root" aria-hidden="true"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // <CORE>
+  // ===================================================================
+  // 計算の部分（画面に触らない。同じ入力なら必ず同じ結果。乱数なし）
+  //
+  // 手順は、全日本合唱連盟「新増沢方式を解明する」（会報ハーモニー151号）と
+  // そのチャート表に合わせている。同数のときの決まりで、資料の読み方によって
+  // 結果が変わる所と、資料に決まりが無い所は、決めずに「未決定」として返す。
+  // ===================================================================
+  var MIN_TEAMS = 2, MAX_TEAMS = 30, MIN_JUDGES = 3, MAX_JUDGES = 15;
+  var NAME_MAX = 40, TITLE_MAX = 60, CELL_MAX = 4;
+  var CAUTION = "※ 同数のときの決め方は、大会によって違うことがあります。大会の規定を確かめてください。";
+  var DISCLAIMER = "各大会の規定が優先します。結果は、必ず人の目で確かめてください。";
+  var METHOD = { majority: "過半数", match: "決選（2団体の比べ）", league: "総当たり", last: "残りの1団体", stop: "未決定" };
+
+  function has(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
+  function str(v) { return (typeof v === "string") ? v : ((typeof v === "number" && isFinite(v)) ? String(v) : ""); }
+  function toHalf(s) {
+    return str(s).replace(/[０-９Ａ-Ｚａ-ｚ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/　/g, " ");
+  }
+  function clampInt(v, lo, hi, def) {
+    var n = parseInt(toHalf(str(v)), 10);
+    if (isNaN(n)) return def;
+    return n < lo ? lo : (n > hi ? hi : n);
+  }
+  function cleanText(v, max) { return str(v).replace(/[\u0000-\u001f\u007f]+/g, " ").slice(0, max); }
+  function defaultTeamName(i) { return "団体" + (i + 1); }
+  function defaultJudgeName(j) { return "審査員" + (j + 1); }
+  function q(name) { return "「" + name + "」"; }
+
+  // 順位の欄を読む（"3"・"３"・"3位" → 3）。読めなければ null
+  function parseRank(v) {
+    var s = toHalf(str(v)).replace(/\s+/g, "").replace(/位$/, "");
+    if (!/^\d{1,3}$/.test(s)) return null;
+    return parseInt(s, 10);
+  }
+
+  // ---- 状態（保存データ）の形 ----
+  function emptyCells(n, J) {
+    var rows = [], t, j, r;
+    for (t = 0; t < n; t++) { r = []; for (j = 0; j < J; j++) r.push(""); rows.push(r); }
+    return rows;
+  }
+  function blankList(n) { var a = [], i; for (i = 0; i < n; i++) a.push(""); return a; }
+  function defaultState() {
+    return { v: 1, title: "", date: "", teams: blankList(5), judges: blankList(5), cells: emptyCells(5, 5), picks: {}, sample: false };
+  }
+  // 見本: 5団体・審査員5人（1位＝過半数、2位＝代表を選んでから決選、3位＝決選、4位＝過半数）
+  function sampleState() {
+    var st = defaultState();
+    st.teams = ["1組", "2組", "3組", "4組", "5組"];
+    st.cells = [
+      ["5", "4", "4", "2", "1"],
+      ["3", "3", "2", "5", "4"],
+      ["1", "1", "1", "3", "2"],
+      ["4", "2", "3", "4", "3"],
+      ["2", "5", "5", "1", "5"]
+    ];
+    st.sample = true;
+    return st;
+  }
+  // 団体と審査員の数を変える（増やした所は空。減らした所は捨てる）
+  function resizeState(st, n, J) {
+    n = clampInt(n, MIN_TEAMS, MAX_TEAMS, st.teams.length);
+    J = clampInt(J, MIN_JUDGES, MAX_JUDGES, st.judges.length);
+    var teams = [], judges = [], cells = [], t, j, row;
+    for (t = 0; t < n; t++) teams.push(t < st.teams.length ? st.teams[t] : "");
+    for (j = 0; j < J; j++) judges.push(j < st.judges.length ? st.judges[j] : "");
+    for (t = 0; t < n; t++) {
+      row = [];
+      for (j = 0; j < J; j++) row.push((t < st.cells.length && j < st.cells[t].length) ? st.cells[t][j] : "");
+      cells.push(row);
+    }
+    st.teams = teams; st.judges = judges; st.cells = cells; st.picks = {};
+    return st;
+  }
+  // 減らすと消える所に、何か入っているか
+  function wouldLoseData(st, n, J) {
+    var t, j;
+    for (t = 0; t < st.teams.length; t++) {
+      if (t >= n && str(st.teams[t]).trim() !== "") return true;
+      for (j = 0; j < st.judges.length; j++) {
+        if ((t >= n || j >= J) && str(st.cells[t][j]).trim() !== "") return true;
+      }
+    }
+    for (j = J; j < st.judges.length; j++) { if (str(st.judges[j]).trim() !== "") return true; }
+    return false;
+  }
+  // d が保存データとして読めないときは null を返す。壊れたデータでも落ちない
+  function sanitizeState(d) {
+    if (!d || typeof d !== "object" || Array.isArray(d)) return null;
+    if (!Array.isArray(d.teams) || !Array.isArray(d.judges)) return null;
+    var n = d.teams.length, J = d.judges.length;
+    if (n < MIN_TEAMS || n > MAX_TEAMS || J < MIN_JUDGES || J > MAX_JUDGES) return null;
+    var st = defaultState(), t, j, row, src;
+    st.title = cleanText(d.title, TITLE_MAX);
+    st.date = /^\d{4}-\d{2}-\d{2}$/.test(str(d.date)) ? d.date : "";
+    st.sample = d.sample === true;
+    st.teams = []; st.judges = []; st.cells = [];
+    for (t = 0; t < n; t++) st.teams.push(cleanText(d.teams[t], NAME_MAX));
+    for (j = 0; j < J; j++) st.judges.push(cleanText(d.judges[j], NAME_MAX));
+    for (t = 0; t < n; t++) {
+      row = [];
+      src = (Array.isArray(d.cells) && Array.isArray(d.cells[t])) ? d.cells[t] : [];
+      for (j = 0; j < J; j++) row.push(cleanText(src[j], CELL_MAX));
+      st.cells.push(row);
+    }
+    st.picks = {};
+    if (d.picks && typeof d.picks === "object" && !Array.isArray(d.picks)) {
+      Object.keys(d.picks).slice(0, 200).forEach(function (k) {
+        var val = d.picks[k];
+        if (/^\d{1,2}:\d{1,2}(,\d{1,2})+$/.test(k) && typeof val === "number" && isFinite(val) && val >= 0 && val < n && Math.floor(val) === val) st.picks[k] = val;
+      });
+    }
+    return st;
+  }
+
+  // ---- 貼り付けた文字から表を作る（1行に1団体。左端が団体名、右に審査員ごとの順位） ----
+  function parsePaste(text) {
+    var raw = str(text).split(/\r\n|\r|\n/), rows = [], lineNo = [], i, line, cells;
+    for (i = 0; i < raw.length; i++) {
+      line = raw[i].replace(/^[ \u3000]+|[ \u3000]+$/g, "");
+      if (line.replace(/[\t,，、 \u3000]/g, "") === "") continue;
+      if (line.indexOf("\t") >= 0) cells = line.split("\t");
+      else if (/[,，、]/.test(line)) cells = line.split(/[,，、]/);
+      else {
+        // 空白区切り: 右から続く数字を順位、その左を団体名として読む
+        var toks = line.split(/[ \u3000]+/), k = toks.length;
+        while (k > 1 && parseRank(toks[k - 1]) !== null) k--;
+        cells = [toks.slice(0, k).join(" ")].concat(toks.slice(k));
+      }
+      cells = cells.map(function (c) {
+        c = c.replace(/^[ \u3000]+|[ \u3000]+$/g, "");
+        var m = /^"(.*)"$/.exec(c);
+        return m ? m[1].replace(/""/g, '"') : c;
+      });
+      while (cells.length > 1 && cells[cells.length - 1] === "") cells.pop();
+      rows.push(cells); lineNo.push(i + 1);
+    }
+    if (!rows.length) return { ok: false, error: "読み取れる行がありませんでした。1行に1団体で、団体名の右に審査員ごとの順位を並べてください。" };
+    // 1行目が見出しかどうか（2列目から右に、数字として読めるものが1つも無い）
+    var judges = null, header = false, first = rows[0], anyNum = false;
+    for (i = 1; i < first.length; i++) { if (parseRank(first[i]) !== null) anyNum = true; }
+    if (first.length >= 2 && !anyNum) { header = true; judges = first.slice(1); rows.shift(); lineNo.shift(); }
+    if (!rows.length) return { ok: false, error: "見出しの行しかありませんでした。2行目から、団体名と順位を入れてください。" };
+    var J = rows[0].length - 1;
+    for (i = 0; i < rows.length; i++) {
+      if (rows[i].length - 1 !== J) return { ok: false, error: lineNo[i] + " 行目は、順位の数が " + (rows[i].length - 1) + " つです（ほかの行は " + J + " つ）。すべての行で、審査員の数をそろえてください。" };
+    }
+    if (header && judges.length !== J) return { ok: false, error: "見出しの行の審査員の数（" + judges.length + "）と、順位の数（" + J + "）が合いません。" };
+    // 団体名の列が無い表（左端の列も順位）を、団体名として読んでしまわないための検査
+    if (rows.length >= 2) {
+      var leftSeen = {}, leftAll = true, lr;
+      for (i = 0; i < rows.length; i++) {
+        lr = parseRank(rows[i][0]);
+        if (lr === null || lr < 1 || lr > rows.length || has(leftSeen, lr)) { leftAll = false; break; }
+        leftSeen[lr] = true;
+      }
+      if (leftAll) return { ok: false, error: "左端の列が順位に見えます（1〜" + rows.length + " が1回ずつ入っています）。左端の列は団体名として読むので、団体名の列を左に足すか、表に直接入れてください。団体名が番号だけのときは、「1番」のように文字を足してください。" };
+    }
+    if (J < MIN_JUDGES || J > MAX_JUDGES) return { ok: false, error: "審査員の数が " + J + " 人と読めました。審査員は " + MIN_JUDGES + "〜" + MAX_JUDGES + " 人にしてください（左端の列は団体名として読みます）。" };
+    if (rows.length < MIN_TEAMS || rows.length > MAX_TEAMS) return { ok: false, error: "団体の数が " + rows.length + " と読めました。団体は " + MIN_TEAMS + "〜" + MAX_TEAMS + " にしてください。" };
+    var out = { ok: true, header: header, teams: [], judges: [], cells: [] };
+    for (i = 0; i < J; i++) out.judges.push(header ? cleanText(judges[i], NAME_MAX) : "");
+    rows.forEach(function (r) {
+      out.teams.push(cleanText(r[0], NAME_MAX));
+      out.cells.push(r.slice(1).map(function (c) { return cleanText(c, CELL_MAX); }));
+    });
+    return out;
+  }
+
+  // ---- 入力の検査（審査員ごとに、1位から団体の数まで、重複と抜けが無いか） ----
+  function validate(st) {
+    var n = st.teams.length, J = st.judges.length, t, j;
+    var names = [], judgeNames = [], errors = [], badCells = {}, badNames = {}, filled = 0;
+    for (t = 0; t < n; t++) names.push(str(st.teams[t]).trim() || defaultTeamName(t));
+    for (j = 0; j < J; j++) judgeNames.push(str(st.judges[j]).trim() || defaultJudgeName(j));
+    // 同じ団体名（経過の文章で区別できなくなるため、誤りとして扱う）
+    var seen = {}, dupNames = [];
+    for (t = 0; t < n; t++) {
+      var key = "n:" + toHalf(names[t]);
+      if (has(seen, key)) { badNames[t] = true; badNames[seen[key]] = true; if (dupNames.indexOf(names[t]) < 0) dupNames.push(names[t]); }
+      else seen[key] = t;
+    }
+    if (dupNames.length) errors.push("同じ団体名が2つ以上あります: " + dupNames.map(q).join("") + "。区別できる名前にしてください。");
+    var ranks = [];
+    for (j = 0; j < J; j++) {
+      var col = [], empties = [], invalid = [], byRank = {}, r;
+      for (t = 0; t < n; t++) {
+        var rawCell = str(st.cells[t][j]).trim();
+        if (rawCell === "") { empties.push(t); badCells[t + "," + j] = true; col.push(null); continue; }
+        filled++;
+        r = parseRank(rawCell);
+        if (r === null || r < 1 || r > n) { invalid.push(t); badCells[t + "," + j] = true; col.push(null); continue; }
+        col.push(r);
+        if (!has(byRank, r)) byRank[r] = [];
+        byRank[r].push(t);
+      }
+      var label = judgeNames[j] + (judgeNames[j] === defaultJudgeName(j) ? "" : "（" + (j + 1) + "人目）");
+      if (empties.length) errors.push(label + ": 順位が空の団体が " + empties.length + " あります（" + empties.map(function (x) { return q(names[x]); }).join("") + "）。");
+      invalid.forEach(function (x) { errors.push(label + ": " + q(names[x]) + " の欄「" + cleanText(st.cells[x][j], CELL_MAX) + "」は、1〜" + n + " の数字として読めません。"); });
+      var hasDup = false;
+      for (r = 1; r <= n; r++) {
+        if (has(byRank, r) && byRank[r].length > 1) {
+          hasDup = true;
+          byRank[r].forEach(function (x) { badCells[x + "," + j] = true; });
+          errors.push(label + ": " + r + "位が " + byRank[r].length + " 回あります（" + byRank[r].map(function (x) { return q(names[x]); }).join("") + "）。");
+        }
+      }
+      if (!empties.length && !invalid.length && hasDup) {
+        var missing = [];
+        for (r = 1; r <= n; r++) { if (!has(byRank, r)) missing.push(r + "位"); }
+        if (missing.length) errors.push(label + ": " + missing.join("・") + " がありません。");
+      }
+      ranks.push(col);
+    }
+    if (filled === 0) {
+      errors = dupNames.length ? [errors[0]] : [];
+      errors.push("まだ順位が入っていません。表に、審査員ごとの順位を入れてください。");
+    }
+    return { ok: errors.length === 0, names: names, judgeNames: judgeNames, ranks: ranks, errors: errors, badCells: badCells, badNames: badNames, filled: filled, total: n * J };
+  }
+
+  // ---- 新増沢方式の計算 ----
+  // 同数のときの決まりは、資料の読み方が分かれる所がある。読み方を7つの点で切り替え、
+  // 「どの読み方でも、同数をどちらに決めても、同じ団体になる」ときだけ、その順位を決める。
+  //   half     : 総当たりの引き分け（審査員が偶数のときだけ起こる）を、半分の勝ちとして数える
+  //   sub      : 勝ち数が同じ団体が3つ以上のとき、その団体だけで総当たりをやり直す
+  //   scopeSub : 得票の合計を、勝ち数が同じ団体どうしの対戦だけで数える
+  //   direct   : 得票の合計も同じ団体が2つのとき、直接の比べで決める
+  //   red      : 順位の点数を、決まった団体を除いて詰めた順位で足す
+  //   pfirst   : 総当たりで、勝ち数が同じ2団体の直接の比べも同数のとき（審査員が偶数のときだけ起こる）、
+  //              順位の点数の前に、得票の合計で比べる
+  //   subRep   : sub のやり直しで、並ぶ団体が減っても3つ以上残ったとき、その団体だけでさらにやり直す
+  //              （減らなくなるまで繰り返す。sub が false のときは、結果に関わらない）
+  // READINGS[0]（すべて false）が、全日本合唱連盟の解説を文字どおりに読んだもの。
+  var READINGS = (function () {
+    var a = [], i;
+    for (i = 0; i < 128; i++) {
+      a.push({ half: !!(i & 1), sub: !!(i & 2), scopeSub: !!(i & 4), direct: !!(i & 8), red: !!(i & 16), pfirst: !!(i & 32), subRep: !!(i & 64),
+        cost: (i & 1 ? 1 : 0) + (i & 2 ? 1 : 0) + (i & 4 ? 1 : 0) + (i & 8 ? 1 : 0) + (i & 16 ? 1 : 0) + (i & 32 ? 1 : 0) + (i & 64 ? 1 : 0) });
+    }
+    return a;
+  })();
+  function readingText(V) {
+    var a = [];
+    if (V.half) a.push("「総当たりの引き分けを、半分の勝ちとして数える」");
+    if (V.sub) a.push("「勝ち数が同じ団体だけで、総当たりをやり直す」");
+    if (V.sub && V.subRep) a.push("「やり直しても3団体以上が並んだら、その団体だけでさらにやり直す」");
+    if (V.scopeSub) a.push("「得票の合計を、勝ち数が同じ団体どうしの対戦だけで数える」");
+    if (V.direct) a.push("「得票の合計も同じ2団体は、直接の比べで決める」");
+    if (V.red) a.push("「順位の点数を、決まった団体を除いて詰めた順位で足す」");
+    if (V.pfirst) a.push("「勝ち数が同じ2団体の直接の比べも同数のときは、先に得票の合計で比べる」");
+    return a.join("") + "という読み方をした";
+  }
+
+  // names[t]: 団体名 ／ judgeNames[j]: 審査員の名前 ／ ranks[j][t]: 審査員 j が団体 t に付けた順位
+  // picks: 決めなかった順位に、人が入れた判断（鍵 → 団体の番号）
+  function compute(names, judgeNames, ranks, picks) {
+    var J = ranks.length, n = names.length;
+    var majority = Math.floor(J / 2) + 1;
+    picks = (picks && typeof picks === "object") ? picks : {};
+    var rem = [], i;
+    for (i = 0; i < n; i++) rem.push(i);
+    var places = [], order = [], stop = null, pickPoints = [], cautionCount = 0, manualCount = 0;
+
+    // PV[a][b]: 団体 a を 団体 b より上にした審査員の数（読み方を変えて何度も使うので、先に数えておく）
+    var PV = [], pa, pb, pj, pc;
+    for (pa = 0; pa < n; pa++) {
+      PV.push([]);
+      for (pb = 0; pb < n; pb++) {
+        pc = 0;
+        if (pa !== pb) { for (pj = 0; pj < J; pj++) { if (ranks[pj][pa] < ranks[pj][pb]) pc++; } }
+        PV[pa].push(pc);
+      }
+    }
+    function pv(a, b) { return PV[a][b]; }
+    function qn(t) { return q(names[t]); }
+    function qlist(arr) { return arr.map(qn).join(""); }
+    function byInput(arr) { return arr.slice().sort(function (a, b) { return a - b; }); }
+    function argmax(arr, f) {
+      var best = null, out = [];
+      arr.forEach(function (t) {
+        var v = f(t);
+        if (best === null || v > best) { best = v; out = [t]; }
+        else if (v === best) out.push(t);
+      });
+      return out;
+    }
+    // 順位の点数（少ないほうが上位）。red が true のときは、決まった団体を除いて詰めた順位で足す
+    function rankSum(t, red) {
+      var s = 0, j, k, above;
+      for (j = 0; j < J; j++) {
+        if (!red) { s += ranks[j][t]; continue; }
+        above = 0;
+        for (k = 0; k < rem.length; k++) { if (ranks[j][rem[k]] < ranks[j][t]) above++; }
+        s += above + 1;
+      }
+      return s;
+    }
+    function byRankPoints(cands, V, verbose) {
+      var pts = {}, lines = [];
+      cands.forEach(function (t) { pts[t] = rankSum(t, V.red); });
+      var tops = byInput(argmax(cands, function (t) { return -pts[t]; }));
+      if (verbose) {
+        var text = cands.map(function (t) { return qn(t) + pts[t] + "点"; }).join("、");
+        if (tops.length === 1) lines.push("順位の点数（各審査員が付けた順位の数字を足したもの。少ないほうが上位）で比べると、" + text + " → " + qn(tops[0]) + "。");
+        else lines.push("順位の点数（各審査員が付けた順位の数字を足したもの。少ないほうが上位）で比べても、" + text + " で、" + qlist(tops) + " が同じでした。");
+      }
+      return { tops: tops, lines: lines };
+    }
+    // 2団体の比べ（決選）。tops が2つのときは、同数で決まらない
+    function duel(a, b, V, verbose) {
+      var x = pv(a, b), y = pv(b, a), lines = [], data = { kind: "match", a: a, b: b, x: x, y: y }, r;
+      if (x !== y) {
+        if (verbose) lines.push(qn(a) + " と " + qn(b) + " を比べると、" + qn(a) + " を上にした審査員が " + x + "人、" + qn(b) + " を上にした審査員が " + y + "人 → " + qn(x > y ? a : b) + "。");
+        return { tops: [x > y ? a : b], lines: lines, tb: false, kind: "match", data: data };
+      }
+      if (verbose) lines.push(qn(a) + " と " + qn(b) + " を比べると、" + x + "人対" + y + "人の同数でした。");
+      r = byRankPoints([a, b], V, verbose);
+      return { tops: r.tops, lines: lines.concat(r.lines), tb: true, kind: "match", data: data };
+    }
+    // 3団体以上の比べ（総当たり）
+    function league(G, V, verbose) {
+      G = byInput(G);
+      var lines = [], W = {}, D = {}, P = {}, pairs = [], a, b, x, y, p, k, d, r;
+      G.forEach(function (t) { W[t] = 0; D[t] = 0; P[t] = 0; });
+      for (p = 0; p < G.length; p++) {
+        for (k = p + 1; k < G.length; k++) {
+          a = G[p]; b = G[k]; x = pv(a, b); y = pv(b, a);
+          P[a] += x; P[b] += y;
+          if (x > y) W[a]++; else if (y > x) W[b]++; else { D[a]++; D[b]++; }
+          if (verbose) pairs.push(x === y ? (qn(a) + "対" + qn(b) + "は" + x + "対" + y + "の同数") : (qn(a) + "対" + qn(b) + "は" + x + "対" + y + "で" + qn(x > y ? a : b)));
+        }
+      }
+      var data = { kind: "league", teams: G, wins: W, draws: D, points: P };
+      if (verbose) {
+        lines.push(G.length + "団体の総当たり（2団体ずつ、どちらを上にした審査員が多いかを比べます）: " + pairs.join("、") + "。");
+        var sorted = G.slice().sort(function (p1, p2) { return (W[p2] - W[p1]) || (p1 - p2); });
+        lines.push("勝ち数は、" + sorted.map(function (t) { return qn(t) + W[t] + "勝" + (D[t] ? D[t] + "分" : ""); }).join("、") + "。");
+      }
+      var T = byInput(argmax(G, function (t) { return 2 * W[t] + (V.half ? D[t] : 0); }));
+      if (T.length === 1) {
+        if (verbose) lines.push("勝ち数がいちばん多いのは " + qn(T[0]) + "。");
+        return { tops: T, lines: lines, tb: false, kind: "league", data: data };
+      }
+      // 得票の合計（scopeSub のときは、勝ち数が同じ団体どうしの対戦だけで数える）
+      var pts = P;
+      if (V.scopeSub && T.length < G.length) {
+        pts = {};
+        T.forEach(function (t1) { pts[t1] = 0; T.forEach(function (t2) { if (t1 !== t2) pts[t1] += pv(t1, t2); }); });
+      }
+      // pfirst: 直接の比べも同数の2団体は、順位の点数の前に、得票の合計で比べる
+      function pointsFirst(a2, b2) {
+        if (!V.pfirst || pv(a2, b2) !== pv(b2, a2) || pts[a2] === pts[b2]) return null;
+        return pts[a2] > pts[b2] ? a2 : b2;
+      }
+      var pf;
+      if (T.length === 2) {
+        if (verbose) lines.push("勝ち数がいちばん多い団体が2つ（" + qlist(T) + "）なので、この2団体の直接の比べで決めます。");
+        pf = pointsFirst(T[0], T[1]);
+        if (pf !== null) { data.direct = { kind: "match", a: T[0], b: T[1], x: pv(T[0], T[1]), y: pv(T[1], T[0]) }; return { tops: [pf], lines: lines, tb: true, kind: "league", data: data }; }
+        d = duel(T[0], T[1], V, verbose);
+        data.direct = d.data;
+        return { tops: d.tops, lines: lines.concat(d.lines), tb: true, kind: "league", data: data };
+      }
+      // 勝ち数がいちばん多い団体が3つ以上
+      var pool = T;
+      if (V.sub && T.length < G.length) {
+        // 並んだ団体だけで総当たりをやり直し、勝ち数がいちばん多い団体を残す
+        var redo = function (C) {
+          var SW = {}, SD = {}, p2, k2, x2, y2;
+          C.forEach(function (t) { SW[t] = 0; SD[t] = 0; });
+          for (p2 = 0; p2 < C.length; p2++) {
+            for (k2 = p2 + 1; k2 < C.length; k2++) {
+              x2 = pv(C[p2], C[k2]); y2 = pv(C[k2], C[p2]);
+              if (x2 > y2) SW[C[p2]]++; else if (y2 > x2) SW[C[k2]]++; else { SD[C[p2]]++; SD[C[k2]]++; }
+            }
+          }
+          return byInput(argmax(C, function (t) { return 2 * SW[t] + (V.half ? SD[t] : 0); }));
+        };
+        var cur = T;
+        pool = redo(cur);
+        // subRep: 減っても3団体以上が並んでいる間は、その団体だけでさらにやり直す
+        while (V.subRep && pool.length >= 3 && pool.length < cur.length) { cur = pool; pool = redo(cur); }
+        if (pool.length === 1) return { tops: pool, lines: lines, tb: true, kind: "league", data: data };
+        if (pool.length === 2) {
+          pf = pointsFirst(pool[0], pool[1]);
+          if (pf !== null) return { tops: [pf], lines: lines, tb: true, kind: "league", data: data };
+          d = duel(pool[0], pool[1], V, false);
+          return { tops: d.tops, lines: lines, tb: true, kind: "league", data: data };
+        }
+      }
+      var top2 = byInput(argmax(pool, function (t) { return pts[t]; }));
+      if (verbose) {
+        lines.push("勝ち数がいちばん多い団体が" + T.length + "つ（" + qlist(T) + "）あります。3団体以上のときは、得票の合計（総当たりの各対戦で、その団体を上にした審査員の数を足したもの）で比べます: " +
+          T.map(function (t) { return qn(t) + pts[t]; }).join("、") + (top2.length === 1 ? " → " + qn(top2[0]) + "。" : "。得票の合計も、" + qlist(top2) + " が同じでした。"));
+      }
+      if (top2.length === 1) return { tops: top2, lines: lines, tb: true, kind: "league", data: data };
+      if (top2.length === 2 && V.direct) {
+        x = pv(top2[0], top2[1]); y = pv(top2[1], top2[0]);
+        if (x !== y) return { tops: [x > y ? top2[0] : top2[1]], lines: lines, tb: true, kind: "league", data: data };
+      }
+      r = byRankPoints(top2, V, verbose);
+      return { tops: r.tops, lines: lines.concat(r.lines), tb: true, kind: "league", data: data };
+    }
+    // 1つの順位を、読み方 V で決める。同数で決まらない所は、それぞれの場合に枝分かれする。
+    // 返り値は、枝ごとの { winner, lines, ties（同数をどう決めたか）, tb（同数の決まりを使ったか）, kind, contests }
+    function leavesOf(tiers, V, verbose) {
+      var out = [];
+      function go(k, rep, repSingle, lines, ties, tb, kind, contests) {
+        var g, c;
+        while (k >= 0) {
+          g = tiers[k].concat(rep === null ? [] : [rep]);
+          if (g.length === 1) { rep = g[0]; repSingle = true; k--; continue; }
+          if (verbose) {
+            lines = lines.slice();
+            if (k > 0) {
+              if (rep === null) lines.push("まず、" + qlist(tiers[k]) + " の中から、代表を1つ選びます。");
+              else {
+                lines.push("次に、" + qlist(tiers[k]) + " と " + qn(rep) + " の中から、代表を1つ選びます。");
+                if (tiers[k].length >= 2) lines.push("※ この形（間の組が2団体以上）は、元にした資料に例がありません。いちばん多い組が2団体以上のときと同じやり方（下の組の代表を加えた総当たり）で計算しています。");
+              }
+            } else if (rep !== null) {
+              lines.push("最後に、いちばん多い " + qlist(tiers[0]) + " と、" + (repSingle ? "次に多い " : "代表の ") + qn(rep) + " を比べます。");
+            }
+          }
+          c = g.length === 2 ? duel(g[0], g[1], V, verbose) : league(g, V, verbose);
+          lines = lines.concat(c.lines); tb = tb || c.tb; kind = c.kind; contests = contests.concat([c.data]);
+          if (c.tops.length > 1) {
+            c.tops.forEach(function (t) {
+              go(k - 1, t, false, lines.concat(["〔同数の " + qlist(c.tops) + " のうち、" + qn(t) + " を上とした場合〕"]), ties.concat([{ among: c.tops, chosen: t }]), true, kind, contests);
+            });
+            return;
+          }
+          rep = c.tops[0]; repSingle = false;
+          if (k > 0 && verbose) lines.push("→ 代表は " + qn(rep) + "。");
+          k--;
+        }
+        out.push({ winner: rep, lines: lines, ties: ties, tb: tb, kind: kind, contests: contests });
+      }
+      go(tiers.length - 1, null, false, [], [], false, "match", []);
+      return out;
+    }
+    // 文字どおりの読み方の経過を、文章にする（枝分かれがあれば、場合ごとに書く）
+    function narrate(leaves) {
+      if (leaves.length === 1) return leaves[0].lines.slice();
+      var first = leaves[0].lines, p = 0, out;
+      while (p < first.length && leaves.every(function (l) { return l.lines.length > p && l.lines[p] === first[p]; })) p++;
+      out = first.slice(0, p);
+      if (leaves.every(function (l) { return l.lines.length - p <= 1; })) return out;
+      leaves.forEach(function (l) { out = out.concat(l.lines.slice(p)); out.push("→ この場合は " + qn(l.winner) + "。"); });
+      return out;
+    }
+    function caseText(b) {
+      var parts = [];
+      if (b.V.cost > 0) parts.push(readingText(b.V));
+      b.leaf.ties.forEach(function (tie) { parts.push("同数の " + qlist(tie.among) + " のうち " + qn(tie.chosen) + " を上とした"); });
+      if (!parts.length) return "資料を文字どおりに読んだ場合";
+      return parts.join("うえで、") + "場合";
+    }
+
+    while (rem.length > 0) {
+      var place = order.length + 1, lines = [], winner = null, method = "", caution = false, manual = false, contests = [];
+      if (rem.length === 1) {
+        lines.push("残った1団体なので、" + qn(rem[0]) + " が第" + place + "位です。");
+        places.push({ place: place, team: rem[0], method: "last", lines: lines, caution: false, manual: false, votes: {}, contests: [] });
+        order.push(rem[0]); rem = [];
+        break;
+      }
+      // 各審査員が、残っている団体の中でいちばん上にした団体を数える
+      var votes = {}, j, best, k;
+      rem.forEach(function (t) { votes[t] = 0; });
+      for (j = 0; j < J; j++) {
+        best = rem[0];
+        for (k = 1; k < rem.length; k++) { if (ranks[j][rem[k]] < ranks[j][best]) best = rem[k]; }
+        votes[best]++;
+      }
+      var voted = rem.filter(function (t) { return votes[t] > 0; }).sort(function (p1, p2) { return (votes[p2] - votes[p1]) || (p1 - p2); });
+      lines.push((place === 1 ? "各審査員が1位にした団体を数えると、" : "決まった団体を除いて、各審査員がいちばん上にした団体を数えると、") + voted.map(function (t) { return qn(t) + votes[t] + "人"; }).join("、") + "。");
+      // 数が多い順に組を足し、合わせて過半数に届くところまでを候補にする
+      var tiers = [], cums = [], cum = 0, c = -1, g = null;
+      for (k = 0; k < voted.length; k++) {
+        if (votes[voted[k]] !== c) {
+          if (cum >= majority) break;
+          c = votes[voted[k]]; g = []; tiers.push(g); cums.push(cum);
+        }
+        g.push(voted[k]); cum += c; cums[cums.length - 1] = cum;
+      }
+      var tierText = function (grp) { return qlist(grp) + "（" + (grp.length > 1 ? "各" : "") + votes[grp[0]] + "人）"; };
+      if (tiers.length === 1 && tiers[0].length === 1) {
+        winner = tiers[0][0]; method = "majority";
+        lines.push(qn(winner) + " が " + votes[winner] + "人で、過半数（" + majority + "人以上）です → 第" + place + "位は " + qn(winner) + "。");
+      } else {
+        if (tiers.length === 1) {
+          lines.push("いちばん多いのは " + tierText(tiers[0]) + " で、合わせて " + cums[0] + "人。過半数（" + majority + "人以上）に届くので、この" + tiers[0].length + "団体で比べます。");
+        } else {
+          var s = "いちばん多い " + tierText(tiers[0]) + " だけでは過半数（" + majority + "人以上）に届かないので、次に多い " + tierText(tiers[1]) + " を加えます（合わせて " + cums[1] + "人）。";
+          for (k = 2; k < tiers.length; k++) s += "それでも届かないので、その次に多い " + tierText(tiers[k]) + " も加えます（合わせて " + cums[k] + "人）。";
+          lines.push(s);
+        }
+        if (tiers.length >= 3) {
+          lines.push("※ 3つ以上の組を使う形は、資料によって書き方が少し違います。ここでは、下の組から順に代表を選んで勝ち上がるやり方（全日本合唱連盟の解説のチャート表）で計算しています。大会の規定を確かめてください。");
+          caution = true;
+        }
+        // すべての読み方で計算し、この順位になりうる団体を集める
+        var leaves0 = null, possible = [], cheapest = {};
+        READINGS.forEach(function (V, vi) {
+          var ls = leavesOf(tiers, V, vi === 0);
+          if (vi === 0) leaves0 = ls;
+          ls.forEach(function (l) {
+            var cost = V.cost * 10 + l.ties.length;
+            if (possible.indexOf(l.winner) < 0) possible.push(l.winner);
+            if (!has(cheapest, l.winner) || cost < cheapest[l.winner].cost) cheapest[l.winner] = { cost: cost, V: V, leaf: l };
+          });
+        });
+        possible = byInput(possible);
+        lines = lines.concat(narrate(leaves0));
+        contests = leaves0[0].contests;
+        method = leaves0[0].kind === "league" ? "league" : "match";
+        if (possible.length === 1) {
+          winner = possible[0];
+          if (leaves0.length > 1) lines.push("どの場合も " + qn(winner) + " になるので、第" + place + "位は " + qn(winner) + "。");
+          else lines.push("→ 第" + place + "位は " + qn(winner) + "。");
+          if (leaves0[0].tb || leaves0.length > 1) { caution = true; lines.push(CAUTION); }
+        } else {
+          // どの団体になるかが、同数の扱いや読み方で変わる → 決めない
+          var w0 = [];
+          leaves0.forEach(function (l) { if (w0.indexOf(l.winner) < 0) w0.push(l.winner); });
+          if (w0.length === 1) lines.push("資料を文字どおりに読むと " + qn(w0[0]) + " ですが、同数のときの決め方は、資料の読み方が分かれます。読み方によって、結果が変わります。");
+          else lines.push("元にした資料では、順位の点数も同じときは、審査委員長の順位で決めるとされています。");
+          lines.push("第" + place + "位は、同数の扱いや資料の読み方によって、" + qlist(possible) + " のどれかになります。");
+          possible.forEach(function (t) { lines.push("・" + qn(t) + " になるのは: " + caseText(cheapest[t]) + "。"); });
+          var ref = [];
+          for (j = 0; j < J; j++) ref.push(judgeNames[j] + " " + possible.map(function (t) { return qn(t) + ranks[j][t] + "位"; }).join("・"));
+          lines.push("参考（各審査員が付けた順位）: " + ref.join("／") + "。");
+          var key = place + ":" + possible.join(",");
+          var chosen = (has(picks, key) && possible.indexOf(picks[key]) >= 0) ? picks[key] : null;
+          pickPoints.push({ place: place, key: key, candidates: possible, chosen: chosen });
+          if (chosen === null) {
+            lines.push("ここは、この道具では決めません。審査委員長の判断や、大会の規定で決めてください。");
+            stop = { place: place, key: key, candidates: possible };
+            places.push({ place: place, team: null, method: "stop", lines: lines, caution: caution, manual: false, votes: votes, contests: contests });
+            break;
+          }
+          lines.push("ここは、この道具では決めていません。入力された判断（審査委員長の判断など）により、第" + place + "位を " + qn(chosen) + " としました。");
+          winner = chosen; manual = true; caution = true;
+        }
+      }
+      if (caution) cautionCount++;
+      if (manual) manualCount++;
+      places.push({ place: place, team: winner, method: method, lines: lines, caution: caution, manual: manual, votes: votes, contests: contests });
+      order.push(winner);
+      rem = rem.filter(function (t) { return t !== winner; });
+    }
+    return {
+      J: J, n: n, majority: majority, even: J % 2 === 0,
+      places: places, order: order, stop: stop, undecided: byInput(rem),
+      pickPoints: pickPoints, cautionCount: cautionCount, manualCount: manualCount
+    };
+  }
+
+  // ---- 結果を文字にする（画面・印刷・コピーで同じ文を使う） ----
+  function methodLabel(p) {
+    var s = METHOD[p.method] || "";
+    if (p.manual) s += "（判断を入力）";
+    else if (p.caution) s += " ※";
+    return s;
+  }
+  function placeHeading(p, names) {
+    if (p.team === null) return "第" + p.place + "位　未決定（この道具では決めません）";
+    return "第" + p.place + "位　" + names[p.team] + "　— " + methodLabel(p);
+  }
+  function summaryLines(res) {
+    var a = [];
+    a.push("団体 " + res.n + "・審査員 " + res.J + "人（過半数は " + res.majority + "人以上）");
+    if (res.stop === null) a.push("第1位から第" + res.n + "位まで、すべて決まりました。");
+    else a.push("第" + res.stop.place + "位から下は、まだ決まっていません（" + (res.stop.place - 1) + " 団体が決定・" + res.undecided.length + " 団体が未決定）。");
+    return a;
+  }
+  function noteLines(res) {
+    var a = [];
+    if (res.even) a.push("審査員が偶数（" + res.J + "人）です。新増沢方式は、審査員が奇数であることを原則にしています。2団体の比べが同数になることがあり、そのときは経過に表示します。");
+    if (res.stop !== null) a.push("第" + res.stop.place + "位は、この道具では決めていません（同数、または、同数のときの決め方によって結果が変わるため）。経過の説明を読み、審査委員長の判断や大会の規定で決めてください。決めた団体を選ぶと、続きの順位を計算します。");
+    if (res.manualCount > 0) a.push("人が入力した判断で決めた所が " + res.manualCount + " か所あります（経過に書いてあります）。順位を入れ直すと、入力した判断は消えます。");
+    if (res.cautionCount - res.manualCount > 0) a.push("同数のときの決まりなど、大会によって決め方が違うことがある所を使った順位が " + (res.cautionCount - res.manualCount) + " か所あります（※ の印）。大会の規定を確かめてください。");
+    return a;
+  }
+  function ranksOfTeam(ranks, t) { return ranks.map(function (col) { return col[t]; }); }
+  function formatDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str(iso));
+    if (!m) return "";
+    return parseInt(m[1], 10) + "年" + parseInt(m[2], 10) + "月" + parseInt(m[3], 10) + "日";
+  }
+  // 表計算ソフトに貼っても式として動かないようにする（先頭が = + - @ のとき ' を付ける）
+  function safeCell(v) {
+    var s = str(v).replace(/[\t\r\n]+/g, " ");
+    if (/^\s*[=+\-@＝＋－＠]/.test(s)) s = "'" + s;
+    return s;
+  }
+  function resultText(res, v, meta) {
+    var out = [], names = v.names;
+    out.push("新増沢方式による集計結果" + (meta && meta.title ? "（" + meta.title + "）" : ""));
+    if (meta && meta.date) out.push("作成日: " + meta.date);
+    summaryLines(res).forEach(function (s) { out.push(s); });
+    noteLines(res).forEach(function (s) { out.push("・" + s); });
+    out.push("");
+    out.push("【総合順位】");
+    res.places.forEach(function (p) {
+      if (p.team !== null) out.push("第" + p.place + "位　" + names[p.team] + "（" + methodLabel(p) + "）");
+    });
+    if (res.stop !== null) out.push("第" + res.stop.place + "位から下　未決定: " + res.undecided.map(function (t) { return names[t]; }).join("、"));
+    out.push("");
+    out.push("【決まった経過】");
+    res.places.forEach(function (p) {
+      out.push(placeHeading(p, names));
+      p.lines.forEach(function (s) { out.push("　" + s); });
+    });
+    out.push("");
+    out.push("【審査員の順位】");
+    out.push(["団体"].concat(v.judgeNames).map(safeCell).join("\t"));
+    names.forEach(function (nm, t) { out.push([safeCell(nm)].concat(ranksOfTeam(v.ranks, t)).join("\t")); });
+    out.push("");
+    out.push("※ " + DISCLAIMER);
+    out.push("（新増沢方式の計算・集計ツール／まめどうぐ製作所）");
+    return out.join("\n") + "\n";
+  }
+  // </CORE>
+
+  // ===================================================================
+  // 画面
+  // ===================================================================
+  var LS_KEY = "mame_shinmasuzawa_v1";   // 保存先（この端末の localStorage だけ）
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function todayIso() {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+
+  var state = defaultState();
+  var currentV = null;      // 入力の検査の結果
+  var current = null;       // 計算の結果（入力に誤りがあるときは null）
+  var cellInputs = [];      // cellInputs[t][j]
+  var nameInputs = [];      // nameInputs[t]
+
+  // ---- 保存・復元 ----
+  var saveTimer = null, dirty = false;
+  function flushSave() {
+    clearTimeout(saveTimer); saveTimer = null;
+    if (!dirty) return;
+    dirty = false;
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function save() {
+    dirty = true;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(flushSave, 300);
+  }
+  function restore() {
+    var raw = null, d = null, st = null;
+    try { raw = localStorage.getItem(LS_KEY); } catch (e) { raw = null; }
+    if (raw) { try { d = JSON.parse(raw); } catch (e) { d = null; } }
+    try { st = sanitizeState(d); } catch (e) { st = null; }
+    // はじめて開いたとき（保存データなし・読めないデータ）は見本を入れておく
+    state = st || sampleState();
+  }
+
+  // ---- 順位を入れる表 ----
+  function focusCell(t, j) {
+    var n = state.teams.length, J = state.judges.length;
+    if (t >= n) { t = 0; j++; }
+    if (j >= J) return;
+    var target = cellInputs[t] && cellInputs[t][j];
+    if (target) { try { target.focus(); target.select(); } catch (e) {} }
+  }
+  function renderTable() {
+    var box = $("grid-wrap"); box.textContent = "";
+    var n = state.teams.length, J = state.judges.length, t, j;
+    cellInputs = []; nameInputs = [];
+    var table = el("table", "grid"), thead = el("thead"), hr = el("tr"), tb = el("tbody");
+    var th0 = el("th", "tn", "団体名"); th0.scope = "col"; hr.appendChild(th0);
+    for (j = 0; j < J; j++) {
+      (function (j) {
+        var th = el("th"); th.scope = "col";
+        var inp = document.createElement("input");
+        inp.type = "text"; inp.className = "in jn"; inp.maxLength = NAME_MAX;
+        inp.value = state.judges[j]; inp.placeholder = defaultJudgeName(j);
+        inp.setAttribute("aria-label", (j + 1) + "人目の審査員の名前（任意）");
+        inp.addEventListener("input", function () { state.judges[j] = inp.value; nameEdited(); });
+        th.appendChild(inp); hr.appendChild(th);
+      })(j);
+    }
+    thead.appendChild(hr); table.appendChild(thead);
+    for (t = 0; t < n; t++) {
+      (function (t) {
+        var tr = el("tr"), td = el("td", "tn"), wrap = el("div", "tn-in");
+        wrap.appendChild(el("span", "no", String(t + 1)));
+        var nm = document.createElement("input");
+        nm.type = "text"; nm.className = "in"; nm.maxLength = NAME_MAX;
+        nm.value = state.teams[t]; nm.placeholder = defaultTeamName(t);
+        nm.setAttribute("aria-label", (t + 1) + " 行目の団体名");
+        nm.addEventListener("input", function () { state.teams[t] = nm.value; nameEdited(); });
+        wrap.appendChild(nm); td.appendChild(wrap); tr.appendChild(td);
+        nameInputs.push(nm);
+        var rowInputs = [];
+        for (var j2 = 0; j2 < J; j2++) {
+          (function (j) {
+            var c = el("td"), inp = document.createElement("input");
+            inp.type = "text"; inp.className = "in rk"; inp.maxLength = CELL_MAX;
+            inp.setAttribute("inputmode", "numeric"); inp.setAttribute("autocomplete", "off");
+            inp.value = state.cells[t][j];
+            inp.setAttribute("aria-label", (j + 1) + "人目の審査員が、" + (t + 1) + " 行目の団体に付けた順位");
+            inp.addEventListener("input", function () { state.cells[t][j] = inp.value; cellEdited(); });
+            inp.addEventListener("keydown", function (ev) {
+              if (ev.key === "Enter") { ev.preventDefault(); focusCell(t + 1, j); }
+            });
+            c.appendChild(inp); tr.appendChild(c);
+            rowInputs.push(inp);
+          })(j2);
+        }
+        cellInputs.push(rowInputs);
+        tb.appendChild(tr);
+      })(t);
+    }
+    table.appendChild(tb);
+    box.appendChild(table);
+    $("num-teams").value = String(n);
+    $("num-judges").value = String(J);
+    $("size-cap").textContent = n + " 団体 × 審査員 " + J + " 人";
+    $("btn-team-minus").disabled = (n <= MIN_TEAMS);
+    $("btn-team-plus").disabled = (n >= MAX_TEAMS);
+    $("btn-judge-minus").disabled = (J <= MIN_JUDGES);
+    $("btn-judge-plus").disabled = (J >= MAX_JUDGES);
+    $("sample-note").hidden = !state.sample;
+  }
+  function refreshMarks(v) {
+    var t, j;
+    for (t = 0; t < cellInputs.length; t++) {
+      if (nameInputs[t]) nameInputs[t].classList.toggle("bad", v.badNames[t] === true);
+      for (j = 0; j < cellInputs[t].length; j++) {
+        // まだ何も入れていない表では、空の欄を赤くしない
+        var bad = v.badCells[t + "," + j] === true && (v.filled > 0) && !(str(state.cells[t][j]).trim() === "" && v.filled < v.total / 2);
+        cellInputs[t][j].classList.toggle("bad", bad);
+        if (bad) cellInputs[t][j].setAttribute("aria-invalid", "true"); else cellInputs[t][j].removeAttribute("aria-invalid");
+      }
+    }
+  }
+
+  // ---- 結果 ----
+  function resultTableEl(res, v) {
+    var t = el("table", "out"), thead = el("thead"), tr = el("tr"), tb = el("tbody");
+    [["総合順位", "nw"], ["団体", ""], ["決まり方", ""]].forEach(function (h) { var th = el("th", h[1], h[0]); th.scope = "col"; tr.appendChild(th); });
+    v.judgeNames.forEach(function (nm) { var th = el("th", "", nm); th.scope = "col"; tr.appendChild(th); });
+    thead.appendChild(tr); t.appendChild(thead);
+    function addRow(rankText, team, how, cls) {
+      var row = el("tr", cls || "");
+      row.appendChild(el("td", "rank", rankText));
+      row.appendChild(el("td", "", v.names[team]));
+      row.appendChild(el("td", "", how));
+      ranksOfTeam(v.ranks, team).forEach(function (r) { row.appendChild(el("td", "num", String(r))); });
+      tb.appendChild(row);
+    }
+    res.places.forEach(function (p) { if (p.team !== null) addRow("第" + p.place + "位", p.team, methodLabel(p)); });
+    res.undecided.forEach(function (team) { addRow("未決定", team, "第" + res.stop.place + "位から下", "undecided"); });
+    t.appendChild(tb);
+    return t;
+  }
+  function pickEl(pp, v) {
+    var box = el("div", "pick");
+    var lab = el("label", "", "第" + pp.place + "位にする団体（" + pp.candidates.map(function (t) { return q(v.names[t]); }).join("") + " のどれか）: ");
+    var sel = document.createElement("select");
+    sel.className = "in";
+    var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "（決めていない）"; sel.appendChild(o0);
+    pp.candidates.forEach(function (t) {
+      var o = document.createElement("option"); o.value = String(t); o.textContent = v.names[t]; sel.appendChild(o);
+    });
+    sel.value = pp.chosen === null ? "" : String(pp.chosen);
+    sel.addEventListener("change", function () {
+      // この順位より後ろの選択は、前提が変わるので消す
+      var dropped = 0;
+      Object.keys(state.picks).forEach(function (k) {
+        if (k !== pp.key && parseInt(k, 10) > pp.place) { delete state.picks[k]; dropped++; }
+      });
+      if (sel.value === "") delete state.picks[pp.key];
+      else {
+        var idx = parseInt(sel.value, 10);
+        if (pp.candidates.indexOf(idx) >= 0) state.picks[pp.key] = idx;
+      }
+      $("out-msg").textContent = dropped ? "第" + pp.place + "位の選択を変えたので、それより後ろの順位で入力した判断（" + dropped + " か所）を消しました。" : "";
+      save(); renderNow();
+    });
+    lab.appendChild(sel);
+    box.appendChild(lab);
+    box.appendChild(el("span", "cap", "審査委員長の判断や、大会の規定で決めた団体を選びます。選ぶと、続きの順位を計算します。"));
+    return box;
+  }
+  function stepEl(p, res, v, forPrint) {
+    var box = el("div", (forPrint ? "p-step" : "step") + (p.team === null ? " stop" : ""));
+    box.appendChild(el("h3", "", placeHeading(p, v.names)));
+    p.lines.forEach(function (s) { box.appendChild(el("p", s.charAt(0) === "※" ? "ct" : "", s)); });
+    if (!forPrint) {
+      res.pickPoints.forEach(function (pp) { if (pp.place === p.place) box.appendChild(pickEl(pp, v)); });
+    }
+    return box;
+  }
+  function inputTableEl(v) {
+    var t = el("table", "out"), thead = el("thead"), tr = el("tr"), tb = el("tbody");
+    var th = el("th", "", "団体"); th.scope = "col"; tr.appendChild(th);
+    v.judgeNames.forEach(function (nm) { var h = el("th", "", nm); h.scope = "col"; tr.appendChild(h); });
+    thead.appendChild(tr); t.appendChild(thead);
+    v.names.forEach(function (nm, team) {
+      var row = el("tr");
+      row.appendChild(el("td", "", nm));
+      ranksOfTeam(v.ranks, team).forEach(function (r) { row.appendChild(el("td", "num", String(r))); });
+      tb.appendChild(row);
+    });
+    t.appendChild(tb);
+    return t;
+  }
+  function metaNow() { return { title: state.title.trim(), date: formatDate(state.date || todayIso()) }; }
+  function renderPrint() {
+    var pr = $("print-root"); pr.textContent = "";
+    if (!current || !currentV) return;
+    var res = current, v = currentV, meta = metaNow();
+    if (meta.title !== "") pr.appendChild(el("p", "p-org", meta.title));
+    pr.appendChild(el("p", "p-title", "新増沢方式による集計結果"));
+    pr.appendChild(el("p", "p-meta", "作成日: " + meta.date + "　／　" + summaryLines(res).join("　／　")));
+    pr.appendChild(el("p", "p-warn", DISCLAIMER));
+    var notes = noteLines(res);
+    if (notes.length) {
+      var ul = el("ul");
+      notes.forEach(function (s) { ul.appendChild(el("li", "", s)); });
+      pr.appendChild(ul);
+    }
+    pr.appendChild(el("h2", "", "総合順位"));
+    pr.appendChild(resultTableEl(res, v));
+    pr.appendChild(el("h2", "", "決まった経過（1位から順に）"));
+    res.places.forEach(function (p) { pr.appendChild(stepEl(p, res, v, true)); });
+    pr.appendChild(el("p", "p-note", "※ の付いた所は、同数のときの決まりなど、大会によって決め方が違うことがある所です。この結果は、全日本合唱連盟が公開している解説の手順に合わせて計算したものです。" + DISCLAIMER + "（新増沢方式の計算・集計ツール／まめどうぐ製作所）"));
+  }
+  var renderTimer = null;
+  function renderNow() {
+    clearTimeout(renderTimer); renderTimer = null;
+    var v = validate(state);
+    currentV = v;
+    refreshMarks(v);
+    var errs = $("errs"); errs.textContent = "";
+    v.errors.slice(0, 40).forEach(function (s) { errs.appendChild(el("li", "", s)); });
+    if (v.errors.length > 40) errs.appendChild(el("li", "", "ほかに " + (v.errors.length - 40) + " 件あります。"));
+    var sm = $("summary"), nt = $("notes"), tw = $("tbl-wrap"), steps = $("steps");
+    sm.textContent = ""; nt.textContent = ""; tw.textContent = ""; steps.textContent = "";
+    if (!v.ok) {
+      current = null;
+      sm.appendChild(el("li", "", "入力に誤りがあるため、まだ計算していません。上の表の、赤い欄と説明を確かめてください。"));
+      $("steps-title").hidden = true;
+      renderPrint();
+      return;
+    }
+    var res = compute(v.names, v.judgeNames, v.ranks, state.picks);
+    current = res;
+    summaryLines(res).forEach(function (s) { sm.appendChild(el("li", "", s)); });
+    noteLines(res).forEach(function (s) { nt.appendChild(el("li", "", s)); });
+    tw.appendChild(resultTableEl(res, v));
+    $("steps-title").hidden = false;
+    res.places.forEach(function (p) { steps.appendChild(stepEl(p, res, v, false)); });
+    renderPrint();
+  }
+  function scheduleRender() {
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(renderNow, 150);
+  }
+  function dropSample() {
+    if (state.sample) { state.sample = false; $("sample-note").hidden = true; }
+  }
+  // 順位を書き換えたとき: 人が入れた判断は、前の順位表に対するものなので消す
+  function cellEdited() {
+    dropSample();
+    if (Object.keys(state.picks).length) {
+      state.picks = {};
+      $("in-msg").textContent = "順位を書き換えたので、「第○位にする団体」で入力した判断を消しました。";
+      $("out-msg").textContent = "順位を書き換えたので、「第○位にする団体」で入力した判断を消しました。もう一度、選んでください。";
+    }
+    save(); scheduleRender();
+  }
+  function nameEdited() { dropSample(); save(); scheduleRender(); }
+
+  // ---- 団体と審査員の数 ----
+  function applySize(n, J) {
+    n = clampInt(n, MIN_TEAMS, MAX_TEAMS, state.teams.length);
+    J = clampInt(J, MIN_JUDGES, MAX_JUDGES, state.judges.length);
+    if (n === state.teams.length && J === state.judges.length) { renderTable(); return; }
+    if (!state.sample && wouldLoseData(state, n, J) && !confirm("数を減らすと、消える行や列に入っている内容も消えます。よろしいですか？")) { renderTable(); return; }
+    resizeState(state, n, J);
+    state.sample = false;
+    $("in-msg").textContent = "";
+    renderTable(); save(); renderNow();
+  }
+  function bindSize(id, isTeam) {
+    var e = $(id);
+    e.addEventListener("change", function () {
+      var val = parseInt(toHalf(e.value), 10);
+      if (isNaN(val)) { renderTable(); return; }
+      if (isTeam) applySize(val, state.judges.length); else applySize(state.teams.length, val);
+    });
+  }
+
+  // ---- 貼り付け ----
+  function hasInput() {
+    var t, j;
+    for (t = 0; t < state.teams.length; t++) {
+      if (str(state.teams[t]).trim() !== "") return true;
+      for (j = 0; j < state.judges.length; j++) { if (str(state.cells[t][j]).trim() !== "") return true; }
+    }
+    return false;
+  }
+  function doPaste() {
+    var msg = $("paste-msg");
+    var r = parsePaste($("paste-text").value);
+    if (!r.ok) { msg.textContent = r.error; return; }
+    if (!state.sample && hasInput() && !confirm("いまの表の内容を消して、貼り付けた内容で作り直します。よろしいですか？")) return;
+    state.teams = r.teams; state.judges = r.judges; state.cells = r.cells; state.picks = {}; state.sample = false;
+    renderTable(); save(); renderNow();
+    msg.textContent = r.teams.length + " 団体・審査員 " + r.judges.length + " 人の表を作りました。" + (r.header ? "（1行目は、審査員の名前として読みました）" : "") + (currentV && !currentV.ok ? "誤りのある欄があります。表の下の説明を確かめてください。" : "");
+  }
+  function emptyTable() {
+    if (!state.sample && hasInput() && !confirm("団体名・審査員の名前・順位を空にします。よろしいですか？（団体と審査員の数は残ります）")) return;
+    var n = state.teams.length, J = state.judges.length;
+    state.teams = blankList(n); state.judges = blankList(J); state.cells = emptyCells(n, J); state.picks = {}; state.sample = false;
+    renderTable(); save(); renderNow();
+    $("in-msg").textContent = "表を空にしました。";
+  }
+
+  // ---- 出力 ----
+  function doPrint() {
+    renderNow();
+    if (!current) { $("out-msg").textContent = "入力に誤りがあるため、まだ印刷できません。表の赤い欄と説明を確かめてください。"; return; }
+    $("out-msg").textContent = "";
+    window.print();
+  }
+  function doCopy() {
+    renderNow();
+    var out = $("out-msg");
+    if (!current) { out.textContent = "入力に誤りがあるため、まだコピーできません。表の赤い欄と説明を確かめてください。"; return; }
+    var text = resultText(current, currentV, metaNow());
+    function done(ok) {
+      out.textContent = ok ? "結果をコピーしました。メールや文書に貼り付けられます。" : "このブラウザではコピーできませんでした。「印刷／PDF保存」をお使いください。";
+    }
+    function fallback() {
+      var ok = false;
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.top = "-1000px";
+        document.body.appendChild(ta); ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      done(ok);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+        return;
+      }
+    } catch (e) {}
+    fallback();
+  }
+  function clearAll() {
+    if (!confirm("入力内容と保存データをすべて消去します。よろしいですか？")) return;
+    clearTimeout(saveTimer); saveTimer = null; dirty = false;
+    try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    state = defaultState();
+    $("paste-text").value = "";
+    ["paste-msg", "in-msg"].forEach(function (id) { $(id).textContent = ""; });
+    renderTable(); renderControls(); renderNow();
+    $("out-msg").textContent = "入力内容と、この端末に保存したデータを消去しました。";
+  }
+  function renderControls() {
+    $("set-title").value = state.title;
+    $("set-date").value = state.date;
+  }
+
+  // ---- 起動 ----
+  function init() {
+    restore();
+    renderTable(); renderControls(); renderNow();
+
+    $("btn-clear").addEventListener("click", clearAll);
+    $("btn-print").addEventListener("click", doPrint);
+    $("btn-copy").addEventListener("click", doCopy);
+    $("btn-paste").addEventListener("click", doPaste);
+    $("btn-empty").addEventListener("click", emptyTable);
+    $("btn-team-minus").addEventListener("click", function () { applySize(state.teams.length - 1, state.judges.length); });
+    $("btn-team-plus").addEventListener("click", function () { applySize(state.teams.length + 1, state.judges.length); });
+    $("btn-judge-minus").addEventListener("click", function () { applySize(state.teams.length, state.judges.length - 1); });
+    $("btn-judge-plus").addEventListener("click", function () { applySize(state.teams.length, state.judges.length + 1); });
+    bindSize("num-teams", true);
+    bindSize("num-judges", false);
+    $("set-title").addEventListener("input", function () { state.title = cleanText(this.value, TITLE_MAX); save(); scheduleRender(); });
+    $("set-date").addEventListener("change", function () { state.date = /^\d{4}-\d{2}-\d{2}$/.test(this.value) ? this.value : ""; save(); scheduleRender(); });
+
+    // ブラウザの印刷メニュー（Ctrl+P など）から刷るときも最新の内容にする
+    window.addEventListener("beforeprint", renderNow);
+    // ページを離れるときに、保存待ちの内容を書き込む
+    window.addEventListener("pagehide", flushSave);
+
+    // 検品用に中身を公開（見るだけ。外部へは何も送らない）
+    window.__mameShinmasuzawa = {
+      getState: function () { return state; },
+      getResult: function () { return current; },
+      getValidation: function () { return currentV; },
+      compute: compute, validate: validate, parsePaste: parsePaste, parseRank: parseRank,
+      sanitizeState: sanitizeState, sampleState: sampleState, defaultState: defaultState, resizeState: resizeState,
+      resultText: resultText, summaryLines: summaryLines, noteLines: noteLines, LS_KEY: LS_KEY
+    };
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
