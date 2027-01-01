@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>値札メーカー｜無料・登録不要｜同人イベントの値札をA4に並べて印刷（名刺サイズ10面）</title>
+<meta name="description" content="同人イベント・即売会・ハンドメイド出店の値札（プライスカード）を、ブラウザだけで作れる無料の道具です。名刺サイズ10面・A7の8面・二つ折り4面で、A4用紙に並べて印刷できます。登録不要・インストール不要で、入力内容は外部へ送信しません。">
+<link rel="canonical" href="https://setaro99.github.io/mamedougu-tools/nefuda/">
+<meta property="og:title" content="値札メーカー｜無料・登録不要｜同人イベントの値札をA4に並べて印刷（名刺サイズ10面）">
+<meta property="og:description" content="同人イベント・即売会・ハンドメイド出店の値札（プライスカード）を、ブラウザだけで作れる無料の道具です。名刺サイズ10面・A7の8面・二つ折り4面で、A4用紙に並べて印刷できます。登録不要・インストール不要で、入力内容は外部へ送信しません。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "値札メーカー",
+  "url": "https://setaro99.github.io/mamedougu-tools/nefuda/",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Web（ブラウザ）",
+  "inLanguage": "ja",
+  "description": "同人イベント・即売会・ハンドメイド出店の値札（プライスカード）を、ブラウザだけで作れる無料の道具。名刺サイズ10面・A7の8面・二つ折り4面で、A4用紙に並べて印刷できます。登録不要・インストール不要で、入力内容は外部へ送信しません。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+  "featureList": [
+    "品名・価格・種別・一言・枚数を入力するだけで値札になる",
+    "名刺サイズ10面・A7の8面・二つ折り4面でA4用紙に面付け",
+    "A4印刷（PDF保存）とPNG画像の保存",
+    "完売・お会計はこちら などの案内札も同じ用紙に並べられる",
+    "登録不要・インストール不要・入力内容を外部に送信しない"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "値札は何枚まで作れますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "値札は40種類まで入力でき、1種類につき30枚まで刷れます。1回に出力できるのは、案内札を含めて合計240枚までです。1枚の用紙に収まらない分は、自動で2ページ目以降に続きます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "印刷すると値札の大きさが合いません。どうすればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "印刷設定の倍率が「用紙に合わせる」などになっていると、大きさが変わります。用紙をA4、倍率を100%（拡大・縮小なし）にして印刷してください。余白の設定がある場合は「なし」を選びます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "お品書きメーカーで入力した内容を使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "使えます。同じブラウザでお品書きメーカーを使っている場合、「お品書きメーカーで入力した頒布品を読み込む」ボタンで、品名・種別・価格・一言を取り込めます。別の端末や別のブラウザで入力した内容は読み込めません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "入力した内容は外部に送信されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "送信されません。入力内容はこの端末のブラウザ内だけで処理し、外部へ送信しません。自動保存も、この端末のブラウザ内（localStorage）にだけ行います。"
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --ink: #3a2f28;
+    --accent: #b5651d;
+    --line: #e2d8cc;
+    --bg: #f3ede4;
+    --muted: #756a5d;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+  }
+  header.app {
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  header.app h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header.app .sub { font-size: 12px; opacity: .85; }
+  header.app .spacer { flex: 1; }
+  button {
+    font: inherit;
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  button.ghost { background: transparent; color: #efe6d9; border-color: #6a5b4c; }
+  button:hover { filter: brightness(1.06); }
+  button:disabled { opacity: .45; cursor: default; filter: none; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .container { max-width: 1160px; margin: 0 auto; padding: 18px; }
+  .wrap { display: grid; grid-template-columns: minmax(340px, 480px) 1fr; gap: 18px; align-items: start; }
+  .col-input { grid-column: 1; grid-row: 1; display: grid; gap: 14px; min-width: 0; }
+  .col-preview { grid-column: 2; grid-row: 1; position: sticky; top: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+  .panel { background: #fff; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; }
+  .panel .ph { padding: 12px 16px; font-weight: 600; background: #faf6f0; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 0; }
+  .panel .ph .spacer { flex: 1; }
+  .fields { padding: 14px 16px 16px; display: grid; gap: 12px; }
+  .hint { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 0; }
+  .cap { font-size: 12px; color: var(--muted); }
+  .sub-title { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+
+  /* ---- 値札の行 ---- */
+  .item-row {
+    border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fdfbf8;
+    display: grid; gap: 8px;
+  }
+  .item-row .r2 { display: grid; grid-template-columns: 1fr 1fr 68px; gap: 8px; }
+  .item-row .r3 { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+  .mini { display: grid; gap: 2px; font-size: 11px; color: var(--muted); min-width: 0; }
+  .mini input, .mini select, .num {
+    font: inherit; font-size: 15px; color: var(--ink);
+    border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; width: 100%; background: #fff; min-width: 0;
+  }
+  .row-btns { display: flex; gap: 8px; }
+  .row-btns button { padding: 9px 0; width: 44px; text-align: center; font-size: 14px; }
+  .row-btns button.del { color: var(--accent); }
+  #rows { display: grid; gap: 10px; }
+  .rows-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .rows-foot .spacer { flex: 1; }
+  .import-box { border-top: 1px dashed var(--line); padding-top: 12px; display: grid; gap: 6px; }
+  .import-box button { justify-self: start; text-align: left; }
+  .msg { font-size: 12px; color: var(--accent); min-height: 1em; margin: 0; line-height: 1.6; }
+
+  /* ---- サイズ・デザイン ---- */
+  .opts { display: grid; gap: 6px; }
+  .opt { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; background: #fff; line-height: 1.5; }
+  .opt input { margin-top: 4px; }
+  .opt b { display: block; font-size: 13px; }
+  .opt small { font-size: 12px; color: var(--muted); }
+  .check { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+  .swatch { width: 58px; padding: 4px 2px 3px; border: 2px solid transparent; border-radius: 8px; background: #fff; font-size: 11px; color: var(--ink); display: grid; gap: 3px; justify-items: center; }
+  .swatch i { display: block; width: 44px; height: 30px; border-radius: 5px; border: 1px solid #cfc6ba; }
+  .swatch.sel { border-color: var(--ink); }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; max-width: 320px; }
+  .seg button { flex: 1; border: none; border-radius: 0; background: #fff; color: var(--muted); }
+  .seg button.on { background: var(--accent); color: #fff; font-weight: 600; }
+  .signs { display: grid; gap: 6px; }
+  .sign-row { display: grid; grid-template-columns: 1fr 64px; gap: 8px; align-items: center; }
+  .sign-row .num { padding: 5px 8px; }
+
+  /* ---- プレビュー・出力 ---- */
+  .out-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .print-note { margin: 0; font-size: 12px; font-weight: 600; color: var(--accent); }
+  #pages { display: grid; gap: 14px; justify-items: center; max-height: calc(100vh - 150px); overflow: auto; padding: 4px; }
+  .pg {
+    width: 100%;
+    width: min(100%, max(300px, calc((100vh - 190px) * 0.7071)));
+    aspect-ratio: 210 / 297;
+    background: #fff; border: 1px solid var(--line); box-shadow: 0 2px 12px rgba(60,40,20,.10);
+  }
+  .pg svg { display: block; width: 100%; height: auto; }
+  #empty-note { display: none; font-size: 12px; color: var(--muted); background: #fff; border: 1px dashed var(--line); border-radius: 6px; padding: 8px 10px; margin: 0; }
+  .pv-head { display: flex; align-items: center; gap: 8px; }
+  .pv-head .cap { flex: 1; min-width: 0; line-height: 1.5; }
+  .pv-head button { padding: 4px 10px; font-size: 12px; white-space: nowrap; }
+  .only-narrow { display: none; }
+  #print-root { display: none; }
+  #png-canvas { display: none; }
+  .promise { font-size: 12px; color: var(--muted); line-height: 1.7; margin: 0; padding: 0 4px; }
+
+  /* ---- ページ下部の説明 ---- */
+  .mdw-foot { max-width: 900px; margin: 48px auto 32px; padding: 24px; border-top: 2px solid #d6dce6; font-size: 15px; line-height: 1.9; color: #3a4658; }
+  .mdw-foot h2 { font-size: 19px; margin: 28px 0 8px; color: #1a2b4a; }
+  .mdw-foot h2:first-child { margin-top: 0; }
+  .mdw-foot p { margin: 8px 0; }
+  .mdw-foot ul, .mdw-foot ol { margin: 8px 0 8px 1.4em; padding: 0; }
+  .mdw-foot dt { font-weight: 700; margin-top: 12px; }
+  .mdw-foot dd { margin: 2px 0 0; }
+  .mdw-foot a { color: #2554a3; }
+  .mdw-note { font-size: 13px; color: #6b7686; margin-top: 24px; }
+
+  @media (max-width: 940px) {
+    .wrap { grid-template-columns: 1fr; }
+    .col-input, .col-preview { grid-column: 1; grid-row: auto; position: static; }
+    .only-narrow { display: inline-block; }
+    .pv-head { order: 0; }
+    #empty-note { order: 1; }
+    #pages { order: 2; display: flex; justify-items: initial; overflow-x: auto; overflow-y: hidden; max-height: none; gap: 10px; }
+    .pg { flex: 0 0 auto; width: 200px; }
+    .out-tools { order: 3; }
+    .print-note { order: 4; }
+    #out-msg { order: 5; }
+    #out-msg:empty { display: none; }
+    .col-preview.zoomed #pages { display: grid; overflow: visible; }
+    .col-preview.zoomed .pg { width: 100%; }
+  }
+  @media (max-width: 520px) {
+    header.app { padding: 8px 12px; }
+    header.app .sub { display: none; }
+    header.app button { padding: 6px 10px; font-size: 13px; }
+    .container { padding: 10px 12px 18px; }
+    .pg { width: 124px; }
+    .out-tools button { flex: 1 1 auto; padding: 9px 8px; }
+    .fields { padding: 12px; }
+    .mini input, .mini select, .num { font-size: 16px; }
+    .mdw-foot { padding: 20px 16px; }
+  }
+
+  /* ---- 印刷（値札の面だけを実寸で出す） ---- */
+  @page { size: A4 portrait; margin: 0; }
+  @media print {
+    html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+    body > *:not(#print-root) { display: none !important; }
+    #print-root { display: block !important; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #print-root .p-page {
+      width: 210mm; height: 296.5mm; margin: 0; padding: 0; overflow: hidden;
+      page-break-after: always; break-after: page; page-break-inside: avoid; break-inside: avoid;
+    }
+    #print-root .p-page:last-child { page-break-after: auto; break-after: auto; }
+    #print-root .p-page svg { display: block; width: 210mm; height: 297mm; }
+  }
+</style>
+</head>
+<body>
+<header class="app">
+  <h1>値札メーカー</h1>
+  <span class="sub">無料・登録不要／入力はこの端末内のみ・外部に送信されません</span>
+  <div class="spacer"></div>
+  <button class="ghost" id="btn-clear" type="button">入力内容を消去</button>
+</header>
+
+<noscript><p style="padding:12px 18px">この道具は JavaScript を使います。ブラウザの設定で JavaScript を有効にしてください。</p></noscript>
+
+<div class="container">
+  <div class="wrap">
+
+    <!-- ============ プレビューと出力 ============ -->
+    <section class="col-preview" id="col-preview" aria-label="プレビューと出力">
+      <div class="out-tools">
+        <button class="primary" id="btn-print" type="button">印刷／PDF保存</button>
+        <button id="btn-png" type="button">PNG 画像で保存（1ページ目）</button>
+      </div>
+      <p class="print-note">拡大・縮小なし（100%）で印刷してください。</p>
+      <p class="msg" id="out-msg" role="status"></p>
+      <div class="pv-head">
+        <div class="cap" id="summary"></div>
+        <button id="btn-zoom" class="only-narrow" type="button" aria-pressed="false">プレビューを拡大</button>
+      </div>
+      <p id="empty-note">品名か価格を入力すると、ここに A4 用紙に並んだ値札が表示されます。</p>
+      <div id="pages" aria-label="A4 用紙のプレビュー"></div>
+    </section>
+
+    <!-- ============ 入力 ============ -->
+    <section class="col-input" aria-label="値札の入力と設定">
+      <div class="panel">
+        <h2 class="ph">値札の入力 <span class="spacer"></span><span class="cap" id="rows-count"></span></h2>
+        <div class="fields">
+          <div id="rows"></div>
+          <div class="rows-foot">
+            <button class="primary" id="btn-add" type="button">＋ 値札を追加</button>
+            <span class="hint" id="limit-note"></span>
+          </div>
+          <div class="import-box">
+            <button id="btn-import" type="button">お品書きメーカーで入力した頒布品を読み込む</button>
+            <p class="hint">同じブラウザで <a href="../oshinagaki/">お品書きメーカー</a> を使っている場合に、品名・種別・価格・一言を取り込みます。</p>
+            <p class="msg" id="import-msg" role="status"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="ph">サイズと面付け（A4 縦）</h2>
+        <div class="fields">
+          <div class="opts" id="layout-opts">
+            <label class="opt"><input type="radio" name="layout" value="meishi"><span><b>名刺サイズ 91×55mm・10面</b><small>2列×5段。小さめの札を数多く作るとき。</small></span></label>
+            <label class="opt"><input type="radio" name="layout" value="a7"><span><b>大きめ 105×74mm（A7）・8面</b><small>2列×4段。用紙の端まで札が並びます。</small></span></label>
+            <label class="opt"><input type="radio" name="layout" value="fold"><span><b>横長の卓上用 二つ折り 99×140mm・4面</b><small>2列×2段。半分に折って立てると 99×70mm。両側から読めます。左右の端にある短い線が折り目です。</small></span></label>
+          </div>
+          <label class="check"><input type="checkbox" id="chk-cut"> 切り取り線（薄い破線）を表示</label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="ph">デザイン</h2>
+        <div class="fields">
+          <div>
+            <p class="sub-title">配色</p>
+            <div class="swatches" id="swatches"></div>
+          </div>
+          <div>
+            <p class="sub-title">大きく見せるもの</p>
+            <div class="seg" id="seg-emphasis">
+              <button type="button" data-v="price">価格を大きく</button>
+              <button type="button" data-v="name">品名を大きく</button>
+            </div>
+          </div>
+          <div>
+            <p class="sub-title">価格の表記</p>
+            <div class="seg" id="seg-yen">
+              <button type="button" data-v="mark">¥500</button>
+              <button type="button" data-v="en">500円</button>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="chk-frame"> 飾り枠を付ける</label>
+          <p class="hint">フォントは端末の標準フォントを使います。長い品名は自動で折り返し、文字を小さくして札の中に収めます。一言は2行までで、入りきらない分は「…」で省略します。「税込」などの表記は自動では付きません。</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="ph">完売札・案内札</h2>
+        <div class="fields">
+          <div class="signs" id="signs"></div>
+          <p class="hint">チェックした札を、値札の後ろに同じ大きさで足します。右の数字は枚数です。</p>
+        </div>
+      </div>
+
+      <p class="promise">入力内容はこの端末のブラウザ内だけで処理し、外部へ送信しません。入力内容は、この端末のブラウザ内（localStorage）に自動で保存されます。共有のパソコンでは、使い終わったら「入力内容を消去」を押してください。</p>
+    </section>
+
+  </div>
+</div>
+
+<div class="mdw-foot">
+  <h2>値札メーカーでできること</h2>
+  <p>値札メーカーは、同人イベントや即売会、ハンドメイドの出店で机に置く値札（プライスカード）を、ブラウザだけで作る道具です。品名と価格を入力すると、A4 用紙に値札を並べた状態で印刷でき、1ページ目を PNG 画像として保存することもできます。サイズは、名刺サイズ（10面）・A7（8面）・二つ折りの卓上用（4面）の3種類です。「完売」「お会計はこちら」などの案内札も、同じ用紙に並べて刷れます。会員登録やインストールは要りません。</p>
+
+  <h2>同人イベントの値札の作り方（3ステップ）</h2>
+  <ol>
+    <li>品名と価格を入力します。種別（新刊・既刊・グッズなど）と一言、同じ札を刷る枚数も指定できます。<a href="../oshinagaki/">お品書きメーカー</a>を使っている場合は、入力済みの頒布品をボタン1つで読み込めます。</li>
+    <li>サイズと配色を選びます。プレビューで、A4 用紙に並んだ状態を確かめられます。</li>
+    <li>「印刷／PDF保存」を押し、拡大・縮小なし（100%）で印刷します。切り取り線に沿って切れば完成です。</li>
+  </ol>
+
+  <h2>サイズの選び方（名刺サイズ・A7・二つ折り）</h2>
+  <ul>
+    <li><strong>名刺サイズ（91×55mm・10面）</strong>: 一般的な名刺と同じ大きさです。小さめの札を数多く作りたいときに向きます。</li>
+    <li><strong>A7（105×74mm・8面）</strong>: A4 用紙をほぼ8等分した大きさです。品名が長いときや、文字を大きく見せたいときに向きます。用紙の端まで札が並ぶので、余白はほとんど出ません。</li>
+    <li><strong>二つ折り（99×140mm・4面）</strong>: 半分に折って机に立てる札で、折ったあとの面は 99×70mm です。折り目の上半分を上下逆に刷るので、立てたときに机の手前からも奥からも読めます。</li>
+  </ul>
+
+  <h2>きれいに印刷するコツ（100%で印刷・厚めの紙・切り取り線）</h2>
+  <ul>
+    <li>印刷の設定で、用紙を A4、倍率を 100%（拡大・縮小なし）にします。「用紙に合わせる」になっていると、札の大きさが変わります。余白の設定がある場合は「なし」を選びます。</li>
+    <li>スマホでは、印刷の画面に倍率や余白の項目が出ないことがあります。大きさがずれるときは、PDF に保存してから、パソコンやコンビニのプリンターで倍率 100% で印刷してください。</li>
+    <li>厚めの紙に刷ると反りにくく、二つ折りの札も立てやすくなります。お使いのプリンターが対応している厚さの紙を選んでください。</li>
+    <li>切り取り線は薄い破線です。線が要らないときは「切り取り線を表示」のチェックを外します。</li>
+    <li>プリンターによっては、用紙の端が印刷されないことがあります。A7（8面）で端の切り取り線が出ないときは、用紙の端をそのまま札の端として使ってください。A7 は用紙の端まで札が並ぶため、フチなし印刷でない場合、色付きの配色では外側の数mmが白く残ります（枠と文字は内側に寄せてあります）。色付きの配色をきれいに出したいときは、名刺サイズか二つ折りが確実です。色付きの配色で背景が刷られないときは、印刷設定で背景を印刷する項目をオンにします。</li>
+  </ul>
+
+  <h2>よくある質問</h2>
+  <dl>
+    <dt>値札は何枚まで作れますか？</dt>
+    <dd>値札は40種類まで入力でき、1種類につき30枚まで刷れます。1回に出力できるのは、案内札を含めて合計240枚までです。1枚の用紙に収まらない分は、自動で2ページ目以降に続きます。</dd>
+    <dt>印刷すると値札の大きさが合いません。どうすればいいですか？</dt>
+    <dd>印刷設定の倍率が「用紙に合わせる」などになっていると、大きさが変わります。用紙をA4、倍率を100%（拡大・縮小なし）にして印刷してください。余白の設定がある場合は「なし」を選びます。</dd>
+    <dt>お品書きメーカーで入力した内容を使えますか？</dt>
+    <dd>使えます。同じブラウザでお品書きメーカーを使っている場合、「お品書きメーカーで入力した頒布品を読み込む」ボタンで、品名・種別・価格・一言を取り込めます。別の端末や別のブラウザで入力した内容は読み込めません。</dd>
+    <dt>入力した内容は外部に送信されますか？</dt>
+    <dd>送信されません。入力内容はこの端末のブラウザ内だけで処理し、外部へ送信しません。自動保存も、この端末のブラウザ内（localStorage）にだけ行います。</dd>
+  </dl>
+
+  <h2>あわせて使える道具</h2>
+  <ul>
+    <li><a href="../oshinagaki/">お品書きメーカー</a>: 頒布品の一覧（お品書き）を、A4 印刷用と PNG 画像で作れます。</li>
+    <li><a href="../">まめどうぐ製作所の道具一覧</a></li>
+  </ul>
+
+  <p class="mdw-note">入力内容はこの端末のブラウザ内だけで処理し、外部へ送信しません。<br>制作: <a href="../">まめどうぐ製作所</a></p>
+</div>
+
+<div id="print-root" aria-hidden="true"></div>
+<canvas id="png-canvas" width="1240" height="1754"></canvas>
+
+<script>
+(function () {
+  "use strict";
+
+  // ===================================================================
+  // 定数
+  // ===================================================================
+  var LS_KEY = "mame_nefuda_v1";                 // 値札メーカー自身の保存先
+  var OSHINAGAKI_KEYS = ["mame_q001_v1"];        // お品書きメーカーの保存先（読むだけ）
+  var MAX_ROWS = 40;      // 値札の種類（行）の上限
+  var MAX_COUNT = 30;     // 1種類あたりの枚数の上限
+  var MAX_SIGN = 10;      // 案内札1種類あたりの枚数の上限
+  var MAX_FACES = 240;    // 1回に出力する札の合計の上限
+  var U = 10;             // 描画の単位: 1mm = 10
+  var PAGE_W = 210 * U, PAGE_H = 297 * U;   // A4 縦
+  var PNG_W = 1240, PNG_H = 1754;           // A4・150dpi 相当
+  var FONT = '"Segoe UI","Yu Gothic UI","Hiragino Sans","Noto Sans JP","Meiryo",sans-serif';
+  var SVGNS = "http://www.w3.org/2000/svg";  // SVG の名前空間（通信はしない）
+
+  // 面付け（単位 mm）。余白は (210 - w*cols)/2 と (297 - h*rows)/2 で左右・上下とも等しくなる
+  var LAYOUTS = {
+    meishi: { w: 91,  h: 55,  cols: 2, rows: 5, fold: false },
+    a7:     { w: 105, h: 74,  cols: 2, rows: 4, fold: false },
+    fold:   { w: 99,  h: 140, cols: 2, rows: 2, fold: true }
+  };
+
+  // 配色（自作の色の組み合わせ）
+  var PALETTES = {
+    mono:  { name: "白地に黒", bg: "#ffffff", ink: "#111111", sub: "#444444", accent: "#111111", price: "#111111", alert: "#c62828" },
+    cream: { name: "クリーム", bg: "#fdf7ee", ink: "#4a3b2a", sub: "#6f5f4c", accent: "#b5651d", price: "#8a3c10", alert: "#b23a1e" },
+    momo:  { name: "桃",       bg: "#fde8ee", ink: "#5a2a3a", sub: "#7d4c5b", accent: "#c65f83", price: "#a8325f", alert: "#b3124a" },
+    sora:  { name: "水色",     bg: "#e6f3fb", ink: "#20374d", sub: "#476079", accent: "#2e6da4", price: "#1f5a94", alert: "#c62828" },
+    kuro:  { name: "黒地に白", bg: "#151515", ink: "#ffffff", sub: "#d6d6d6", accent: "#ffd54a", price: "#ffd54a", alert: "#ff8a80" }
+  };
+  var PALETTE_ORDER = ["mono", "cream", "momo", "sora", "kuro"];
+
+  var KINDS = ["", "新刊", "既刊", "グッズ", "その他"];   // "" は「なし」
+
+  var SIGNS = [
+    { id: "soldout", label: "完売",                           lines: ["完売"],                 sub: "",                     alert: true },
+    { id: "few",     label: "残りわずか",                     lines: ["残りわずか"],           sub: "",                     alert: true },
+    { id: "new",     label: "新刊",                           lines: ["新刊"],                 sub: "",                     alert: false },
+    { id: "sample",  label: "見本誌（ご自由にご覧ください）", lines: ["見本誌"],               sub: "ご自由にご覧ください", alert: false },
+    { id: "pay",     label: "お会計はこちら",                 lines: ["お会計は", "こちら"],   sub: "",                     alert: false },
+    { id: "away",    label: "ただいま離席中です",             lines: ["ただいま", "離席中です"], sub: "",                   alert: false }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function has(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
+  function str(v) { return (typeof v === "string") ? v : ((typeof v === "number" && isFinite(v)) ? String(v) : ""); }
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+  function clampInt(v, lo, hi, def) {
+    var n = parseInt(v, 10);
+    if (isNaN(n)) return def;
+    return clamp(n, lo, hi);
+  }
+  function toHalf(s) {
+    return s.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // ===================================================================
+  // 状態
+  // ===================================================================
+  function newRow() { return { name: "", price: "", kind: "", tip: "", count: 1 }; }
+  function defaultState() {
+    var st = {
+      rows: [newRow()],
+      layout: "meishi", cut: true,
+      palette: "mono", emphasis: "price", yen: "mark", frame: true,
+      signs: {},
+      sample: false
+    };
+    SIGNS.forEach(function (s) { st.signs[s.id] = { on: false, n: 1 }; });
+    return st;
+  }
+  function sampleRows() {
+    return [
+      { name: "新刊「はじめての値札」", price: "700",  kind: "新刊",   tip: "B5・36P",   count: 1 },
+      { name: "既刊セット",             price: "1000", kind: "既刊",   tip: "2冊セット", count: 1 },
+      { name: "アクリルキーホルダー",   price: "500",  kind: "グッズ", tip: "",          count: 2 }
+    ];
+  }
+  function cleanRow(it) {
+    var kind = str(it.kind).trim().slice(0, 16);
+    if (kind === "なし") kind = "";
+    return {
+      name: str(it.name).slice(0, 60),
+      price: str(it.price).slice(0, 12),
+      kind: kind,
+      tip: str(it.tip).slice(0, 40),
+      count: clampInt(it.count, 1, MAX_COUNT, 1)
+    };
+  }
+
+  var state = defaultState();
+
+  // ---- 保存・復元（この端末の localStorage だけ） ----
+  var saveTimer = null, dirty = false;
+  function flushSave() {
+    clearTimeout(saveTimer); saveTimer = null;
+    if (!dirty) return;
+    dirty = false;
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function save() {
+    dirty = true;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(flushSave, 300);
+  }
+  function restore() {
+    var raw = null; try { raw = localStorage.getItem(LS_KEY); } catch (e) {}
+    var d = null; if (raw) { try { d = JSON.parse(raw); } catch (e) { d = null; } }
+    var st = defaultState();
+    if (d && typeof d === "object" && !Array.isArray(d)) {
+      if (Array.isArray(d.rows)) {
+        st.rows = d.rows.filter(function (it) { return it && typeof it === "object"; }).slice(0, MAX_ROWS).map(cleanRow);
+      }
+      if (typeof d.layout === "string" && has(LAYOUTS, d.layout)) st.layout = d.layout;
+      if (typeof d.palette === "string" && has(PALETTES, d.palette)) st.palette = d.palette;
+      if (d.emphasis === "name" || d.emphasis === "price") st.emphasis = d.emphasis;
+      if (d.yen === "mark" || d.yen === "en") st.yen = d.yen;
+      if (typeof d.cut === "boolean") st.cut = d.cut;
+      if (typeof d.frame === "boolean") st.frame = d.frame;
+      if (d.sample === true) st.sample = true;
+      if (d.signs && typeof d.signs === "object") {
+        SIGNS.forEach(function (s) {
+          var v = d.signs[s.id];
+          if (v && typeof v === "object") {
+            st.signs[s.id] = { on: v.on === true, n: clampInt(v.n, 1, MAX_SIGN, 1) };
+          }
+        });
+      }
+      if (!st.rows.length) st.rows = [newRow()];
+    } else {
+      // はじめて開いたとき（保存データなし）は見本を入れておく
+      st.rows = sampleRows();
+      st.sample = true;
+    }
+    state = st;
+  }
+
+  // ===================================================================
+  // 文字の幅を測る（画面に出さない canvas を使う。測れない環境では概算）
+  // ===================================================================
+  var mctx = null, mfont = "", cwCache = {};
+  function estimateEm(text) {
+    var n = 0;
+    Array.from(text).forEach(function (ch) { n += (ch.charCodeAt(0) < 0x2000) ? 0.6 : 1; });
+    return n;
+  }
+  function measure(text, fs, weight) {
+    if (!text) return 0;
+    try {
+      if (!mctx) mctx = document.createElement("canvas").getContext("2d");
+      var f = weight + " 100px " + FONT;
+      if (mfont !== f) { mctx.font = f; mfont = f; }
+      return mctx.measureText(text).width * fs / 100;
+    } catch (e) {
+      return estimateEm(text) * fs;
+    }
+  }
+  function charW(ch, weight) {   // 1文字の幅（フォントサイズ 100 のとき）
+    var k = weight + "|" + ch;
+    var v = cwCache[k];
+    if (v === undefined) { v = measure(ch, 100, weight); cwCache[k] = v; }
+    return v;
+  }
+
+  var NO_HEAD = "、。，．・：；？！）」』】〕｝〉》ー～…々ぁぃぅぇぉっゃゅょァィゥェォッャュョ,.!?)]}";
+  function isAscii(ch) { return /^[A-Za-z0-9]$/.test(ch); }
+
+  // 最大幅で折り返して行の配列を返す（行頭に来てはいけない記号と、英単語の途中での改行を避ける）
+  function wrapText(text, fs, weight, maxW) {
+    var limit = maxW * 100 / fs * 0.985;
+    var chars = Array.from(String(text).replace(/\s+/g, " ").trim());
+    var lines = [], cur = [], curW = 0;
+    function push(arr) { var s = arr.join("").trim(); if (s !== "") lines.push(s); }
+    function widthOf(arr) { var w = 0; for (var j = 0; j < arr.length; j++) w += charW(arr[j], weight); return w; }
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i], w = charW(ch, weight);
+      if (cur.length && curW + w > limit) {
+        var carry = [];
+        if (NO_HEAD.indexOf(ch) >= 0 && cur.length > 1) {
+          carry = [cur.pop()];
+        } else if (isAscii(ch) && isAscii(cur[cur.length - 1])) {
+          var sp = cur.lastIndexOf(" ");
+          if (sp > 0) carry = cur.splice(sp + 1);
+        }
+        push(cur);
+        cur = carry;
+        if (!(ch === " " && cur.length === 0)) cur.push(ch);
+        curW = widthOf(cur);
+      } else {
+        cur.push(ch); curW += w;
+      }
+    }
+    push(cur);
+    if (!lines.length) lines.push("");
+    return lines;
+  }
+
+  // 1行に収まらないときに末尾を「…」にする
+  function clipText(text, fs, weight, maxW) {
+    if (measure(text, fs, weight) <= maxW) return text;
+    var chars = Array.from(text);
+    while (chars.length > 1 && measure(chars.join("") + "…", fs, weight) > maxW) chars.pop();
+    return chars.join("") + "…";
+  }
+
+  // 文字を小さくしながら、決めた行数に収まる大きさを探す
+  //   plan: [[最大行数, 最小の倍率], ...] を前から順に試す
+  function fitLines(text, weight, maxFs, maxW, plan) {
+    var fs, lines, i;
+    for (i = 0; i < plan.length; i++) {
+      var minFs = maxFs * plan[i][1];
+      for (fs = maxFs; fs >= minFs - 0.001; fs *= 0.95) {
+        lines = wrapText(text, fs, weight, maxW);
+        if (lines.length <= plan[i][0]) return { fs: fs, lines: lines };
+      }
+    }
+    fs = maxFs * plan[plan.length - 1][1];
+    return { fs: fs, lines: wrapText(text, fs, weight, maxW) };   // 行数が多いぶんは、後の「高さ合わせ」で全体を縮める
+  }
+
+  // ===================================================================
+  // 価格
+  // ===================================================================
+  // 数字なら { num }、数字以外（「無料」など）なら { raw }、空欄なら null
+  function parsePrice(v) {
+    var s = toHalf(str(v)).trim();
+    if (s === "") return null;
+    var t = s.replace(/[,，\s]/g, "").replace(/^[¥￥]/, "").replace(/円$/, "");
+    if (/^\d{1,9}$/.test(t)) return { num: parseInt(t, 10) };
+    return { raw: s };
+  }
+  function formatNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function priceRuns(price, P, yen) {
+    if (has(price, "raw")) return [{ t: price.raw, fs: P, fw: 800 }];
+    var s = formatNum(price.num);
+    if (yen === "en") return [{ t: s, fs: P, fw: 800 }, { t: "円", fs: P * 0.5, fw: 800 }];
+    return [{ t: "¥", fs: P * 0.62, fw: 800 }, { t: s, fs: P, fw: 800 }];
+  }
+  function runsWidth(runs) {
+    var w = 0;
+    for (var i = 0; i < runs.length; i++) w += measure(runs[i].t, runs[i].fs, runs[i].fw);
+    return w;
+  }
+
+  // ===================================================================
+  // 札1面ぶんの描画命令を作る（面の左上を原点にした座標。画面・印刷・PNG で共通）
+  //   命令: rect / line / text（text は runs に大きさの違う文字を並べられる）
+  // ===================================================================
+  function faceBase(W, H, pal, frame) {
+    var prims = [{ k: "rect", x: 0, y: 0, w: W, h: H, fill: pal.bg }];
+    // A7（幅105mm）は用紙の端まで札が並ぶ。家庭用プリンターは用紙の端の数mmを刷れないので、
+    // A7 のときだけ枠と文字を内側に寄せる（札の切り寸は変えない）。
+    var edge = W > 100 * U;
+    var pad = (edge ? 7 : 4.5) * U;
+    if (frame) {
+      var ins = (edge ? 6 : 2.5) * U;
+      prims.push({ k: "rect", x: ins, y: ins, w: W - 2 * ins, h: H - 2 * ins, r: 1.5 * U, stroke: pal.accent, sw: 0.4 * U });
+      pad = (edge ? 8.5 : 5.5) * U;
+    }
+    return { prims: prims, pad: pad };
+  }
+
+  function layoutTag(card, W, H, pal, opt) {
+    var base = faceBase(W, H, pal, opt.frame);
+    var prims = base.prims, pad = base.pad;
+    var innerW = W - 2 * pad;
+    var top = pad, bottom = H - pad;
+
+    // 種別のラベル（左上）
+    if (card.kind) {
+      var bfs = clamp(H * 0.075, 3.2 * U, 4.6 * U);
+      var label = clipText(card.kind, bfs, 700, innerW - bfs * 1.3);
+      var bw = measure(label, bfs, 700) + bfs * 1.3;
+      var bh = bfs * 1.65;
+      var solid = (card.kind === "新刊");
+      prims.push({ k: "rect", x: pad, y: pad, w: bw, h: bh, r: bh / 2, fill: solid ? pal.accent : null, stroke: pal.accent, sw: 0.3 * U });
+      prims.push({ k: "text", x: pad + bw / 2, y: pad + bh / 2 + bfs * 0.36, anchor: "middle", fill: solid ? pal.bg : pal.accent, runs: [{ t: label, fs: bfs, fw: 700 }] });
+      top = pad + bh + 1.2 * U;
+    }
+
+    var avail = bottom - top;
+    var big = (opt.emphasis === "name");
+    var nameMax = H * (big ? 0.2 : 0.128);
+    var priceMax = H * (big ? 0.2 : 0.31);
+    var tipFs = clamp(H * 0.066, 3 * U, 4.4 * U);
+    var gap = H * 0.025;
+    var blocks = [];
+
+    if (card.name) {
+      var nf = fitLines(card.name, 700, nameMax, innerW, big ? [[1, 0.7], [2, 0.6], [3, 0.42]] : [[1, 0.75], [2, 0.6], [3, 0.45]]);
+      blocks.push({ type: "lines", lines: nf.lines, fs: nf.fs, fw: 700, lh: 1.26, fill: pal.ink });
+    }
+    if (card.price) {
+      var runs = priceRuns(card.price, priceMax, opt.yen);
+      var pw = runsWidth(runs);
+      var pk = (pw > innerW) ? innerW / pw * 0.985 : 1;
+      blocks.push({ type: "price", runs: runs, fs: priceMax, k: pk, fill: pal.price });
+    }
+    if (card.tip) {
+      var tl = wrapText(card.tip, tipFs, 400, innerW);
+      if (tl.length > 2) { tl = [tl[0], clipText(tl[1] + "…", tipFs, 400, innerW)]; }
+      blocks.push({ type: "lines", lines: tl, fs: tipFs, fw: 400, lh: 1.3, fill: pal.sub });
+    }
+
+    // 高さを合計し、入りきらないときは全体を同じ比率で縮める（幅は縮む方向なので折り返しは変わらない）
+    function blockH(b) { return b.type === "price" ? b.fs * b.k : b.lines.length * b.fs * b.lh; }
+    var total = 0, i;
+    for (i = 0; i < blocks.length; i++) total += blockH(blocks[i]);
+    if (blocks.length > 1) total += gap * (blocks.length - 1);
+    var k = (total > avail && total > 0) ? avail / total : 1;
+
+    var y = top + (avail - total * k) / 2;
+    var cx = W / 2;
+    for (i = 0; i < blocks.length; i++) {
+      var b = blocks[i];
+      if (b.type === "price") {
+        var P = b.fs * b.k * k;
+        var scaled = [];
+        for (var r = 0; r < b.runs.length; r++) scaled.push({ t: b.runs[r].t, fs: b.runs[r].fs * b.k * k, fw: b.runs[r].fw });
+        prims.push({ k: "text", x: cx, y: y + P * 0.86, anchor: "middle", fill: b.fill, runs: scaled });
+        y += P;
+      } else {
+        var fs = b.fs * k;
+        for (var L = 0; L < b.lines.length; L++) {
+          prims.push({ k: "text", x: cx, y: y + fs * ((b.lh - 1) / 2 + 0.86), anchor: "middle", fill: b.fill, runs: [{ t: b.lines[L], fs: fs, fw: b.fw }] });
+          y += fs * b.lh;
+        }
+      }
+      y += gap * k;
+    }
+    return prims;
+  }
+
+  function layoutSign(sign, W, H, pal, opt) {
+    var base = faceBase(W, H, pal, opt.frame);
+    var prims = base.prims, pad = base.pad;
+    var innerW = W - 2 * pad, avail = H - 2 * pad;
+    var lh = 1.18, n = sign.lines.length, i;
+    var subFs = 0, subH = 0, subText = "";
+    if (sign.sub) {
+      subFs = clamp(H * 0.08, 3.4 * U, 5.4 * U);
+      var sw = measure(sign.sub, subFs, 600);
+      if (sw > innerW) subFs = subFs * innerW / sw * 0.985;
+      subText = sign.sub;
+      subH = subFs * 1.4 + H * 0.03;
+    }
+    var widest = 0;
+    for (i = 0; i < n; i++) widest = Math.max(widest, measure(sign.lines[i], 100, 800));
+    var fs = Math.min(widest > 0 ? innerW / widest * 100 * 0.985 : H, (avail - subH) / (n * lh), H * 0.42);
+    var total = n * fs * lh + subH;
+    var y = pad + (avail - total) / 2;
+    var cx = W / 2;
+    for (i = 0; i < n; i++) {
+      prims.push({ k: "text", x: cx, y: y + fs * ((lh - 1) / 2 + 0.86), anchor: "middle", fill: sign.alert ? pal.alert : pal.ink, runs: [{ t: sign.lines[i], fs: fs, fw: 800 }] });
+      y += fs * lh;
+    }
+    if (subText) {
+      y += H * 0.03;
+      prims.push({ k: "text", x: cx, y: y + subFs * 1.06, anchor: "middle", fill: pal.sub, runs: [{ t: subText, fs: subFs, fw: 600 }] });
+    }
+    return prims;
+  }
+
+  var faceCache = {}, faceCacheSize = 0;
+  function facePrims(face, W, H) {
+    var opt = { frame: state.frame, emphasis: state.emphasis, yen: state.yen };
+    var key = JSON.stringify([face.type === "sign" ? face.sign.id : face, W, H, state.palette, opt.frame, opt.emphasis, opt.yen]);
+    if (has(faceCache, key)) return faceCache[key];
+    var pal = PALETTES[state.palette] || PALETTES.mono;
+    var prims = (face.type === "sign") ? layoutSign(face.sign, W, H, pal, opt) : layoutTag(face, W, H, pal, opt);
+    if (faceCacheSize > 600) { faceCache = {}; faceCacheSize = 0; }
+    faceCache[key] = prims; faceCacheSize++;
+    return prims;
+  }
+
+  // ===================================================================
+  // 札の並び（値札 → 案内札）とページ分け
+  // ===================================================================
+  function cardFromRow(r) {
+    var name = str(r.name).replace(/\s+/g, " ").trim();
+    var tip = str(r.tip).replace(/\s+/g, " ").trim();
+    var price = parsePrice(r.price);
+    if (!name && !price && !tip) return null;   // 品名・価格・一言がすべて空の行は刷らない
+    return { type: "tag", name: name, price: price, kind: str(r.kind).trim(), tip: tip };
+  }
+  function buildFaces() {
+    var faces = [], tags = 0, signs = 0, truncated = false, i;
+    state.rows.forEach(function (r) {
+      var c = cardFromRow(r);
+      if (!c) return;
+      var n = clampInt(r.count, 1, MAX_COUNT, 1);
+      for (i = 0; i < n; i++) {
+        if (faces.length >= MAX_FACES) { truncated = true; return; }
+        faces.push(c); tags++;
+      }
+    });
+    SIGNS.forEach(function (s) {
+      var v = state.signs[s.id];
+      if (!v || !v.on) return;
+      var n = clampInt(v.n, 1, MAX_SIGN, 1);
+      for (i = 0; i < n; i++) {
+        if (faces.length >= MAX_FACES) { truncated = true; return; }
+        faces.push({ type: "sign", sign: s }); signs++;
+      }
+    });
+    return { faces: faces, tags: tags, signs: signs, truncated: truncated };
+  }
+
+  // 面付けの余白（mm）。左右・上下とも同じ値になる
+  function margins(L) {
+    return { x: (210 - L.w * L.cols) / 2, y: (297 - L.h * L.rows) / 2 };
+  }
+
+  function buildPage(faces, L) {
+    var W = L.w * U, cellH = L.h * U;
+    var m = margins(L);
+    var mx = m.x * U, my = m.y * U;
+    var groups = [], overlay = [], segs = {};
+    function seg(x1, y1, x2, y2) {
+      var key = [Math.round(x1), Math.round(y1), Math.round(x2), Math.round(y2)].join(",");
+      if (has(segs, key)) return;
+      segs[key] = true;
+      overlay.push({ k: "line", x1: x1, y1: y1, x2: x2, y2: y2, stroke: "#a8a8a8", sw: 0.2 * U, dash: [2 * U, 1.5 * U] });
+    }
+    faces.forEach(function (face, i) {
+      var col = i % L.cols, row = Math.floor(i / L.cols);
+      var x = mx + col * W, y = my + row * cellH;
+      if (L.fold) {
+        // 二つ折り: 上半分は上下逆、下半分はそのまま。折って立てると両側から読める
+        var fh = cellH / 2;
+        var prims = facePrims(face, W, fh);
+        groups.push({ x: x, y: y, W: W, H: fh, rot: true, prims: prims });
+        groups.push({ x: x, y: y + fh, W: W, H: fh, rot: false, prims: prims });
+        var tick = 2 * U;   // 折り目の目印（左右の端に短い線）
+        overlay.push({ k: "line", x1: x, y1: y + fh, x2: x + tick, y2: y + fh, stroke: "#8c8c8c", sw: 0.2 * U });
+        overlay.push({ k: "line", x1: x + W - tick, y1: y + fh, x2: x + W, y2: y + fh, stroke: "#8c8c8c", sw: 0.2 * U });
+      } else {
+        groups.push({ x: x, y: y, W: W, H: cellH, rot: false, prims: facePrims(face, W, cellH) });
+      }
+      if (state.cut) {
+        seg(x, y, x + W, y);
+        seg(x, y + cellH, x + W, y + cellH);
+        seg(x, y, x, y + cellH);
+        seg(x + W, y, x + W, y + cellH);
+      }
+    });
+    return { groups: groups, overlay: overlay };
+  }
+
+  function buildPages() {
+    var L = LAYOUTS[state.layout] || LAYOUTS.meishi;
+    var fb = buildFaces();
+    var per = L.cols * L.rows;
+    var pages = [];
+    for (var i = 0; i < fb.faces.length; i += per) pages.push(buildPage(fb.faces.slice(i, i + per), L));
+    if (!pages.length) pages.push(buildPage([], L));   // 札が無いときは白紙1ページ
+    return { pages: pages, info: fb, per: per };
+  }
+
+  // ===================================================================
+  // SVG で描く（画面のプレビューと印刷。文字は textContent で入れる）
+  // ===================================================================
+  function num(v) { return String(Math.round(v * 100) / 100); }
+  function svgEl(name, attrs) {
+    var e = document.createElementNS(SVGNS, name);
+    for (var k in attrs) { if (has(attrs, k)) e.setAttribute(k, attrs[k]); }
+    return e;
+  }
+  function primSvg(p) {
+    if (p.k === "rect") {
+      var a = { x: num(p.x), y: num(p.y), width: num(p.w), height: num(p.h), fill: p.fill || "none" };
+      if (p.r) { a.rx = num(p.r); a.ry = num(p.r); }
+      if (p.stroke) { a.stroke = p.stroke; a["stroke-width"] = num(p.sw); }
+      return svgEl("rect", a);
+    }
+    if (p.k === "line") {
+      var b = { x1: num(p.x1), y1: num(p.y1), x2: num(p.x2), y2: num(p.y2), stroke: p.stroke, "stroke-width": num(p.sw) };
+      if (p.dash) b["stroke-dasharray"] = num(p.dash[0]) + " " + num(p.dash[1]);
+      return svgEl("line", b);
+    }
+    var t = svgEl("text", { x: num(p.x), y: num(p.y), "text-anchor": p.anchor === "middle" ? "middle" : "start", fill: p.fill, "font-family": FONT });
+    for (var i = 0; i < p.runs.length; i++) {
+      var ts = svgEl("tspan", { "font-size": num(p.runs[i].fs), "font-weight": String(p.runs[i].fw) });
+      ts.textContent = p.runs[i].t;
+      t.appendChild(ts);
+    }
+    return t;
+  }
+  function renderSvg(page, index, count) {
+    var svg = svgEl("svg", { viewBox: "0 0 " + PAGE_W + " " + PAGE_H, role: "img", "aria-label": "値札のプレビュー " + (index + 1) + " / " + count + " ページ" });
+    svg.appendChild(svgEl("rect", { x: "0", y: "0", width: String(PAGE_W), height: String(PAGE_H), fill: "#ffffff" }));
+    page.groups.forEach(function (g) {
+      var tr = g.rot ? ("translate(" + num(g.x + g.W) + "," + num(g.y + g.H) + ") rotate(180)") : ("translate(" + num(g.x) + "," + num(g.y) + ")");
+      var ge = svgEl("g", { transform: tr });
+      g.prims.forEach(function (p) { ge.appendChild(primSvg(p)); });
+      svg.appendChild(ge);
+    });
+    page.overlay.forEach(function (p) { svg.appendChild(primSvg(p)); });
+    return svg;
+  }
+
+  // ===================================================================
+  // canvas で描く（PNG 保存用。SVG と同じ描画命令を使う）
+  // ===================================================================
+  function roundRectPath(ctx, x, y, w, h, r) {
+    if (r > w / 2) r = w / 2; if (r > h / 2) r = h / 2; if (r < 0) r = 0;
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function primCanvas(ctx, p) {
+    var i;
+    if (p.k === "rect") {
+      if (p.r) roundRectPath(ctx, p.x, p.y, p.w, p.h, p.r);
+      else { ctx.beginPath(); ctx.rect(p.x, p.y, p.w, p.h); }
+      if (p.fill) { ctx.fillStyle = p.fill; ctx.fill(); }
+      if (p.stroke) { ctx.setLineDash([]); ctx.strokeStyle = p.stroke; ctx.lineWidth = p.sw; ctx.stroke(); }
+      return;
+    }
+    if (p.k === "line") {
+      ctx.setLineDash(p.dash ? p.dash : []);
+      ctx.strokeStyle = p.stroke; ctx.lineWidth = p.sw;
+      ctx.beginPath(); ctx.moveTo(p.x1, p.y1); ctx.lineTo(p.x2, p.y2); ctx.stroke();
+      ctx.setLineDash([]);
+      return;
+    }
+    ctx.textBaseline = "alphabetic"; ctx.textAlign = "left"; ctx.fillStyle = p.fill;
+    var widths = [], total = 0;
+    for (i = 0; i < p.runs.length; i++) {
+      ctx.font = p.runs[i].fw + " " + num(p.runs[i].fs) + "px " + FONT;
+      widths.push(ctx.measureText(p.runs[i].t).width);
+      total += widths[i];
+    }
+    var x = (p.anchor === "middle") ? p.x - total / 2 : p.x;
+    for (i = 0; i < p.runs.length; i++) {
+      ctx.font = p.runs[i].fw + " " + num(p.runs[i].fs) + "px " + FONT;
+      ctx.fillText(p.runs[i].t, x, p.y);
+      x += widths[i];
+    }
+  }
+  function drawCanvas(page) {
+    var canvas = $("png-canvas");
+    canvas.width = PNG_W; canvas.height = PNG_H;
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, PNG_W, PNG_H);
+    var s = PNG_W / PAGE_W;
+    page.groups.forEach(function (g) {
+      ctx.setTransform(s, 0, 0, s, 0, 0);
+      if (g.rot) { ctx.translate(g.x + g.W, g.y + g.H); ctx.rotate(Math.PI); }
+      else { ctx.translate(g.x, g.y); }
+      g.prims.forEach(function (p) { primCanvas(ctx, p); });
+    });
+    ctx.setTransform(s, 0, 0, s, 0, 0);
+    page.overlay.forEach(function (p) { primCanvas(ctx, p); });
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    return canvas;
+  }
+
+  // ===================================================================
+  // 画面の更新
+  // ===================================================================
+  var current = null, renderTimer = null;
+  function renderNow() {
+    clearTimeout(renderTimer); renderTimer = null;
+    var built = buildPages();
+    current = built;
+    var box = $("pages"), pr = $("print-root");
+    box.textContent = ""; pr.textContent = "";
+    built.pages.forEach(function (pg, i) {
+      var svg = renderSvg(pg, i, built.pages.length);
+      var d = el("div", "pg"); d.appendChild(svg); box.appendChild(d);
+      var pd = el("div", "p-page"); pd.appendChild(svg.cloneNode(true)); pr.appendChild(pd);   // 印刷用の写し
+    });
+    var info = built.info, total = info.faces.length;
+    var text = "値札 " + info.tags + " 枚";
+    if (info.signs) text += " ＋ 案内札 " + info.signs + " 枚";
+    text += " ／ 全 " + built.pages.length + " ページ（1ページに " + built.per + " 面）";
+    if (info.truncated) text += " ※ 合計が " + MAX_FACES + " 枚を超えたため、" + (MAX_FACES + 1) + " 枚目以降は出力されません。";
+    $("summary").textContent = text;
+    $("empty-note").style.display = total ? "none" : "block";
+  }
+  function scheduleRender() {
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(renderNow, 80);
+  }
+  function changed() { save(); scheduleRender(); }
+  function edited() { state.sample = false; changed(); }
+
+  // ---- 値札の行 ----
+  function mkField(caption, input) {
+    var lab = el("label", "mini");
+    lab.appendChild(document.createTextNode(caption));
+    lab.appendChild(input);
+    return lab;
+  }
+  function mkInput(val, ph, max) {
+    var e = document.createElement("input");
+    e.type = "text"; e.value = val || ""; e.placeholder = ph; e.maxLength = max;
+    return e;
+  }
+  function mkBtn(text, label, cls, fn) {
+    var b = el("button", cls, text);
+    b.type = "button"; b.title = label; b.setAttribute("aria-label", label);
+    b.addEventListener("click", fn);
+    return b;
+  }
+  function updateRowsInfo() {
+    var n = state.rows.length;
+    $("rows-count").textContent = n + " / " + MAX_ROWS + " 種類";
+    $("btn-add").disabled = n >= MAX_ROWS;
+    $("limit-note").textContent = n >= MAX_ROWS ? "値札は " + MAX_ROWS + " 種類までです。" : "";
+  }
+  function renderRows(focus) {
+    var box = $("rows"); box.textContent = "";
+    state.rows.forEach(function (r, idx) {
+      var row = el("div", "item-row");
+
+      var nm = mkInput(r.name, "例) 新刊「〇〇」", 60);
+      nm.addEventListener("input", function () { r.name = nm.value; edited(); });
+      row.appendChild(mkField("品名（" + (idx + 1) + "）", nm));
+
+      var r2 = el("div", "r2");
+      var pr = mkInput(r.price, "例) 500", 12);
+      pr.addEventListener("input", function () { r.price = pr.value; edited(); });
+      pr.addEventListener("change", function () { r.price = toHalf(pr.value).trim(); pr.value = r.price; edited(); });
+      r2.appendChild(mkField("価格（数字・「無料」も可）", pr));
+
+      var kd = document.createElement("select");
+      var kinds = KINDS.slice();
+      if (kinds.indexOf(r.kind) < 0) kinds.push(r.kind);   // 読み込んだ独自の種別はそのまま選べるようにする
+      kinds.forEach(function (kv) {
+        var o = document.createElement("option");
+        o.value = kv; o.textContent = kv === "" ? "なし" : kv;
+        kd.appendChild(o);
+      });
+      kd.value = r.kind;
+      kd.addEventListener("change", function () { r.kind = kd.value; edited(); });
+      r2.appendChild(mkField("種別", kd));
+
+      var ct = document.createElement("input");
+      ct.type = "number"; ct.min = "1"; ct.max = String(MAX_COUNT); ct.step = "1"; ct.value = String(r.count);
+      ct.setAttribute("inputmode", "numeric");
+      ct.addEventListener("input", function () { r.count = clampInt(ct.value, 1, MAX_COUNT, 1); edited(); });
+      ct.addEventListener("change", function () { r.count = clampInt(ct.value, 1, MAX_COUNT, 1); ct.value = String(r.count); edited(); });
+      r2.appendChild(mkField("枚数", ct));
+      row.appendChild(r2);
+
+      var r3 = el("div", "r3");
+      var tp = mkInput(r.tip, "例) B5・36P", 40);
+      tp.addEventListener("input", function () { r.tip = tp.value; edited(); });
+      r3.appendChild(mkField("一言（任意）", tp));
+      var btns = el("div", "row-btns");
+      var up = mkBtn("↑", (idx + 1) + " 番目の値札を上へ", "mv-up", function () { moveRow(idx, -1); });
+      var dn = mkBtn("↓", (idx + 1) + " 番目の値札を下へ", "mv-down", function () { moveRow(idx, 1); });
+      var del = mkBtn("✕", (idx + 1) + " 番目の値札を削除", "del", function () { deleteRow(idx); });
+      up.disabled = (idx === 0);
+      dn.disabled = (idx === state.rows.length - 1);
+      btns.appendChild(up); btns.appendChild(dn); btns.appendChild(del);
+      r3.appendChild(btns);
+      row.appendChild(r3);
+
+      box.appendChild(row);
+    });
+    updateRowsInfo();
+    if (focus) {
+      var rows = box.children;
+      var target = rows[focus.idx] ? rows[focus.idx].querySelector(focus.sel) : null;
+      if (target && !target.disabled) { try { target.focus(); } catch (e) {} }
+    }
+  }
+  function moveRow(idx, dir) {
+    var to = idx + dir;
+    if (to < 0 || to >= state.rows.length) return;
+    var tmp = state.rows[idx]; state.rows[idx] = state.rows[to]; state.rows[to] = tmp;
+    renderRows({ idx: to, sel: dir < 0 ? ".mv-up" : ".mv-down" });
+    edited();
+  }
+  function deleteRow(idx) {
+    var cur = state.rows[idx];
+    // 中身のある行は、押し間違いで消えないよう確かめる
+    if (cur && (String(cur.name || "").trim() || String(cur.price || "").trim()) &&
+        !window.confirm("この値札を削除します。よろしいですか？")) return;
+    state.rows.splice(idx, 1);
+    if (!state.rows.length) state.rows.push(newRow());   // 行が0にならないよう、空の1行を残す
+    renderRows();
+    edited();
+  }
+  function addRow() {
+    if (state.rows.length >= MAX_ROWS) return;
+    state.rows.push(newRow());
+    renderRows({ idx: state.rows.length - 1, sel: "input" });
+    edited();
+  }
+
+  // ---- サイズ・デザイン・案内札 ----
+  function renderControls() {
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="layout"]'), function (rd) {
+      rd.checked = (rd.value === state.layout);
+    });
+    $("chk-cut").checked = !!state.cut;
+    $("chk-frame").checked = !!state.frame;
+    var sw = $("swatches"); sw.textContent = "";
+    PALETTE_ORDER.forEach(function (key) {
+      var p = PALETTES[key];
+      var b = el("button", "swatch" + (state.palette === key ? " sel" : ""));
+      b.type = "button"; b.setAttribute("aria-pressed", state.palette === key ? "true" : "false");
+      var chip = document.createElement("i");
+      chip.style.background = p.bg; chip.style.boxShadow = "inset 0 -9px 0 " + p.price;
+      b.appendChild(chip);
+      b.appendChild(document.createTextNode(p.name));
+      b.addEventListener("click", function () { state.palette = key; renderControls(); changed(); });
+      sw.appendChild(b);
+    });
+    setSeg("seg-emphasis", state.emphasis);
+    setSeg("seg-yen", state.yen);
+  }
+  function setSeg(id, val) {
+    Array.prototype.forEach.call($(id).children, function (b) {
+      var on = b.getAttribute("data-v") === val;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function bindSeg(id, key) {
+    $(id).addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-v]") : null;
+      if (!b) return;
+      state[key] = b.getAttribute("data-v");
+      setSeg(id, state[key]);
+      changed();
+    });
+  }
+  function renderSigns() {
+    var box = $("signs"); box.textContent = "";
+    SIGNS.forEach(function (s) {
+      var v = state.signs[s.id];
+      var row = el("div", "sign-row");
+      var lab = el("label", "check");
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!v.on;
+      lab.appendChild(cb); lab.appendChild(document.createTextNode(" " + s.label));
+      var n = document.createElement("input");
+      n.type = "number"; n.className = "num"; n.min = "1"; n.max = String(MAX_SIGN); n.step = "1"; n.value = String(v.n);
+      n.setAttribute("inputmode", "numeric");
+      n.setAttribute("aria-label", "「" + s.label + "」の枚数");
+      n.disabled = !v.on;
+      cb.addEventListener("change", function () { v.on = cb.checked; n.disabled = !v.on; changed(); });
+      n.addEventListener("input", function () { v.n = clampInt(n.value, 1, MAX_SIGN, 1); changed(); });
+      n.addEventListener("change", function () { v.n = clampInt(n.value, 1, MAX_SIGN, 1); n.value = String(v.n); changed(); });
+      row.appendChild(lab); row.appendChild(n);
+      box.appendChild(row);
+    });
+  }
+
+  // ===================================================================
+  // お品書きメーカーのデータを読み込む（同じブラウザの localStorage を読むだけ。書き換えない）
+  // ===================================================================
+  function extractItems(d) {
+    if (!d || typeof d !== "object") return null;
+    var arr = null;
+    if (Array.isArray(d.items)) arr = d.items;
+    else if (d.state && typeof d.state === "object" && Array.isArray(d.state.items)) arr = d.state.items;
+    if (!arr) return null;
+    var out = [];
+    arr.forEach(function (it) {
+      if (!it || typeof it !== "object") return;
+      var row = cleanRow({ name: str(it.name).trim(), price: str(it.price).trim(), kind: it.kind, tip: str(it.tip).trim(), count: 1 });
+      if (!row.name && !row.price && !row.tip) return;
+      out.push(row);
+    });
+    return out;
+  }
+  function readKey(key) {
+    var raw = null;
+    try { raw = localStorage.getItem(key); } catch (e) { return null; }
+    if (!raw) return null;
+    var d = null;
+    try { d = JSON.parse(raw); } catch (e) { return null; }
+    var items = null;
+    try { items = extractItems(d); } catch (e) { items = null; }
+    return (items && items.length) ? items : null;
+  }
+  function readOshinagaki() {
+    var i, r;
+    for (i = 0; i < OSHINAGAKI_KEYS.length; i++) {
+      r = readKey(OSHINAGAKI_KEYS[i]);
+      if (r) return r;
+    }
+    // 保存先の名前が変わっていた場合に備えて、お品書きメーカーのものと分かる名前も探す
+    try {
+      for (i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k === LS_KEY || OSHINAGAKI_KEYS.indexOf(k) >= 0) continue;
+        if (/^mame_q001|oshinagaki/i.test(k)) {
+          r = readKey(k);
+          if (r) return r;
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+  function rowIsBlank(r) { return !str(r.name).trim() && !str(r.price).trim() && !str(r.tip).trim(); }
+  function sameRow(a, b) {
+    return a.name.trim() === b.name.trim() && a.price.trim() === b.price.trim() && a.kind === b.kind && a.tip.trim() === b.tip.trim();
+  }
+  function importOshinagaki() {
+    var msg = $("import-msg");
+    var items = null;
+    try { items = readOshinagaki(); } catch (e) { items = null; }
+    if (!items || !items.length) {
+      msg.textContent = "お品書きメーカーのデータが見つかりませんでした";
+      return;
+    }
+    // 見本のまま・空の行だけのときは置き換え、入力済みのときは後ろに足す
+    var keep = state.sample ? [] : state.rows.filter(function (r) { return !rowIsBlank(r); });
+    var added = 0, skipped = 0, over = 0;
+    items.forEach(function (it) {
+      var dup = false;
+      for (var j = 0; j < keep.length; j++) { if (sameRow(keep[j], it)) { dup = true; break; } }
+      if (dup) { skipped++; return; }
+      if (keep.length >= MAX_ROWS) { over++; return; }
+      keep.push(it); added++;
+    });
+    if (!keep.length) keep.push(newRow());
+    state.rows = keep;
+    state.sample = false;
+    renderRows();
+    changed();
+    var text = "お品書きメーカーから " + added + " 件を読み込みました。";
+    if (skipped) text += "（同じ内容の " + skipped + " 件は重複のため除きました）";
+    if (over) text += "（上限 " + MAX_ROWS + " 種類のため、" + over + " 件は読み込めませんでした）";
+    msg.textContent = text;
+  }
+
+  // ===================================================================
+  // 出力
+  // ===================================================================
+  function fileStamp() {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes());
+  }
+  function hasFaces() { return !!(current && current.info.faces.length); }
+  function doPrint() {
+    renderNow();
+    if (!hasFaces()) { $("out-msg").textContent = "値札がまだありません。品名か価格を入力してください。"; return; }
+    $("out-msg").textContent = "";
+    window.print();
+  }
+  function doPng() {
+    renderNow();
+    var out = $("out-msg");
+    if (!hasFaces()) { out.textContent = "値札がまだありません。品名か価格を入力してください。"; return; }
+    var canvas;
+    try { canvas = drawCanvas(current.pages[0]); }
+    catch (e) { out.textContent = "このブラウザでは PNG 画像を作れませんでした。「印刷／PDF保存」をお使いください。"; return; }
+    var name = "nefuda_" + fileStamp() + ".png";
+    function trigger(url, revoke) {
+      var a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      if (revoke) setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }
+    try {
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (!blob) { trigger(canvas.toDataURL("image/png"), false); return; }
+          trigger(URL.createObjectURL(blob), true);
+        }, "image/png");
+      } else {
+        trigger(canvas.toDataURL("image/png"), false);
+      }
+    } catch (e) {
+      out.textContent = "このブラウザでは PNG 画像を保存できませんでした。「印刷／PDF保存」をお使いください。";
+      return;
+    }
+    out.textContent = current.pages.length > 1
+      ? "PNG 画像は 1 ページ目だけを保存します（全 " + current.pages.length + " ページ）。2 ページ目以降は「印刷／PDF保存」をお使いください。"
+      : "";
+  }
+  function clearAll() {
+    if (!confirm("入力内容と保存データをすべて消去します。よろしいですか？")) return;
+    clearTimeout(saveTimer); saveTimer = null; dirty = false;
+    try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    state = defaultState();
+    faceCache = {}; faceCacheSize = 0;
+    $("import-msg").textContent = "";
+    $("out-msg").textContent = "";
+    renderRows(); renderControls(); renderSigns(); renderNow();
+  }
+
+  // ===================================================================
+  // 起動
+  // ===================================================================
+  function init() {
+    restore();
+    renderRows(); renderControls(); renderSigns(); renderNow();
+
+    $("btn-add").addEventListener("click", addRow);
+    $("btn-import").addEventListener("click", importOshinagaki);
+    $("btn-print").addEventListener("click", doPrint);
+    $("btn-png").addEventListener("click", doPng);
+    $("btn-clear").addEventListener("click", clearAll);
+    $("btn-zoom").addEventListener("click", function () {
+      var on = $("col-preview").classList.toggle("zoomed");
+      this.textContent = on ? "プレビューを小さく" : "プレビューを拡大";
+      this.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="layout"]'), function (rd) {
+      rd.addEventListener("change", function () {
+        if (rd.checked && has(LAYOUTS, rd.value)) { state.layout = rd.value; changed(); }
+      });
+    });
+    $("chk-cut").addEventListener("change", function () { state.cut = this.checked; changed(); });
+    $("chk-frame").addEventListener("change", function () { state.frame = this.checked; changed(); });
+    bindSeg("seg-emphasis", "emphasis");
+    bindSeg("seg-yen", "yen");
+
+    // ブラウザの印刷メニュー（Ctrl+P など）から刷るときも最新の内容にする
+    window.addEventListener("beforeprint", renderNow);
+    // ページを離れるときに、保存待ちの内容を書き込む
+    window.addEventListener("pagehide", flushSave);
+
+    // 検品用に中身を公開（見るだけ。外部へは何も送らない）
+    window.__mameNefuda = {
+      getState: function () { return state; },
+      LAYOUTS: LAYOUTS, margins: margins, buildFaces: buildFaces, buildPages: buildPages,
+      wrapText: wrapText, parsePrice: parsePrice, readOshinagaki: readOshinagaki, drawCanvas: drawCanvas,
+      LS_KEY: LS_KEY
+    };
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
